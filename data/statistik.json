@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T18:16:08.870Z",
+  "diperiksa": "2026-12-22T18:27:48.529Z",
   "repo": {
     "audacity__audacity": {
       "nama": "audacity/audacity",
@@ -40,7 +40,7 @@
     "genymobile__scrcpy": {
       "nama": "Genymobile/scrcpy",
       "url": "https://github.com/Genymobile/scrcpy",
-      "bintang": 158857,
+      "bintang": 158858,
       "bahasa": "C",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -72,6 +72,21 @@
       "arsip": false,
       "diperbarui": "2026-12-22T10:42:32Z"
     },
+    "jgraph__drawio-desktop": {
+      "nama": "jgraph/drawio-desktop",
+      "url": "https://github.com/jgraph/drawio-desktop",
+      "bintang": 64571,
+      "bahasa": "JavaScript",
+      "lisensi": "GPL-3.0",
+      "topik": [
+        "diagram-editor",
+        "electron-app",
+        "graphics",
+        "javascript-applications"
+      ],
+      "arsip": false,
+      "diperbarui": "2026-12-20T20:02:07Z"
+    },
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
@@ -90,7 +105,7 @@
     "mifi__lossless-cut": {
       "nama": "mifi/lossless-cut",
       "url": "https://github.com/mifi/lossless-cut",
-      "bintang": 47432,
+      "bintang": 47433,
       "bahasa": "TypeScript",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -116,7 +131,7 @@
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:09:50Z"
+      "diperbarui": "2026-12-22T18:23:35Z"
     },
     "musa-cmyk__artiin": {
       "nama": "musa-cmyk/artiin",
@@ -167,7 +182,7 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:15:14Z"
+      "diperbarui": "2026-12-22T18:24:49Z"
     },
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
@@ -194,7 +209,7 @@
     "ollama__ollama": {
       "nama": "ollama/ollama",
       "url": "https://github.com/ollama/ollama",
-      "bintang": 191069,
+      "bintang": 191070,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -229,7 +244,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 80939,
+      "bintang": 80940,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
