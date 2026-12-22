@@ -89,9 +89,10 @@ function gambar(tambah = false) {
   $('status').textContent = `${angka.format(hasil.length)} ${jenis} ditemukan, berbintang ${angka.format(minimal)}+.`;
   $('lebih').hidden = hasil.length <= batas;
   $('lebih').querySelector('span').textContent = `Tampilkan ${angka.format(Math.min(PER_HALAMAN, hasil.length - batas))} lagi`;
+  const sisa = Math.round(bagian.slice(termuat[jenis]).reduce((n, p) => n + p.ukuran, 0) * 0.42 / 1048576);
   const terendah = Math.min(...bagian.map((p) => p.min));
   $('perluas').hidden = minimal <= terendah;
-  $('perluas').querySelector('span').textContent = `Cari di semua ${angka.format(bagian.reduce((n, p) => n + p.jumlah, 0))} ${jenis}`;
+  $('perluas').querySelector('span').textContent = `Cari di semua ${angka.format(bagian.reduce((n, p) => n + p.jumlah, 0))} ${jenis}${sisa ? ` (unduh ±${sisa} MB)` : ''}`;
   $('kosong').hidden = hasil.length > 0;
   return isi[0];
 }

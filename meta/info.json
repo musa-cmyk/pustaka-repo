@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-23-jelajah",
+      "type": "info",
+      "title": "Baru: Jelajah dan filter pencarian",
+      "body": "Cari di puluhan ribu repo dan skill AI berbintang 1.000 ke atas. Saring menurut bintang, kategori, bahasa kode, lisensi, dan waktu pembaruan.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/jelajah/",
+      "date": "2026-12-23",
+      "pinned": false
+    },
+    {
       "id": "2026-12-23-seratus-repo",
       "type": "info",
       "title": "Lebih dari 140 repo baru",
