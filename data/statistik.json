@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T19:09:24.419Z",
+  "diperiksa": "2026-12-22T19:14:20.501Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -53,7 +53,7 @@
         "personal-finance"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T17:44:20Z"
+      "diperbarui": "2026-12-22T19:12:37Z"
     },
     "addyosmani__agent-skills": {
       "nama": "addyosmani/agent-skills",
@@ -90,7 +90,7 @@
     "anjok07__ultimatevocalremovergui": {
       "nama": "Anjok07/ultimatevocalremovergui",
       "url": "https://github.com/Anjok07/ultimatevocalremovergui",
-      "bintang": 28236,
+      "bintang": 28237,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -290,7 +290,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 348785,
+      "bintang": 348788,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -368,7 +368,7 @@
     "blader__humanizer": {
       "nama": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
-      "bintang": 83521,
+      "bintang": 83525,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -423,7 +423,7 @@
     "blender__blender": {
       "nama": "blender/blender",
       "url": "https://github.com/blender/blender",
-      "bintang": 24144,
+      "bintang": 24145,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -523,7 +523,7 @@
     "coreyhaines31__marketingskills": {
       "nama": "coreyhaines31/marketingskills",
       "url": "https://github.com/coreyhaines31/marketingskills",
-      "bintang": 67814,
+      "bintang": 67815,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -681,7 +681,7 @@
     "facebook__react": {
       "nama": "react/react",
       "url": "https://github.com/react/react",
-      "bintang": 251582,
+      "bintang": 251583,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -698,7 +698,7 @@
     "ffmpeg__ffmpeg": {
       "nama": "FFmpeg/FFmpeg",
       "url": "https://github.com/FFmpeg/FFmpeg",
-      "bintang": 70167,
+      "bintang": 70168,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -719,7 +719,7 @@
         "webm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T15:58:54Z"
+      "diperbarui": "2026-12-22T19:12:02Z"
     },
     "files-community__files": {
       "nama": "files-community/Files",
@@ -755,7 +755,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 223030,
+      "bintang": 223031,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -834,7 +834,7 @@
     "flutter__flutter": {
       "nama": "flutter/flutter",
       "url": "https://github.com/flutter/flutter",
-      "bintang": 181770,
+      "bintang": 181771,
       "bahasa": "Dart",
       "lisensi": "BSD-3-Clause",
       "topik": [
@@ -1081,7 +1081,7 @@
         "raspberry-pi"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:05:18Z"
+      "diperbarui": "2026-12-22T19:12:17Z"
     },
     "hoppscotch__hoppscotch": {
       "nama": "hoppscotch/hoppscotch",
@@ -1115,7 +1115,7 @@
     "huggingface__transformers": {
       "nama": "huggingface/transformers",
       "url": "https://github.com/huggingface/transformers",
-      "bintang": 170154,
+      "bintang": 170155,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1197,7 +1197,7 @@
         "open-source-software"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:37:27Z"
+      "diperbarui": "2026-12-22T19:10:16Z"
     },
     "immich-app__immich": {
       "nama": "immich-app/immich",
@@ -1224,7 +1224,7 @@
         "videos"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:03:14Z"
+      "diperbarui": "2026-12-22T19:10:35Z"
     },
     "imranr98__obtainium": {
       "nama": "ImranR98/Obtainium",
@@ -1320,7 +1320,7 @@
     "jwasham__coding-interview-university": {
       "nama": "jwasham/coding-interview-university",
       "url": "https://github.com/jwasham/coding-interview-university",
-      "bintang": 366019,
+      "bintang": 366020,
       "bahasa": null,
       "lisensi": "CC-BY-SA-4.0",
       "topik": [
@@ -1441,7 +1441,7 @@
         "ubuntu-touch"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:53:57Z"
+      "diperbarui": "2026-12-22T19:10:46Z"
     },
     "kovidgoyal__calibre": {
       "nama": "kovidgoyal/calibre",
@@ -1467,7 +1467,7 @@
     "langchain-ai__langchain": {
       "nama": "langchain-ai/langchain",
       "url": "https://github.com/langchain-ai/langchain",
-      "bintang": 151098,
+      "bintang": 151099,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1621,7 +1621,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 105606,
+      "bintang": 105607,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1653,7 +1653,7 @@
         "pkm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:52:49Z"
+      "diperbarui": "2026-12-22T19:10:29Z"
     },
     "louislam__uptime-kuma": {
       "nama": "louislam/uptime-kuma",
@@ -1676,7 +1676,7 @@
         "websocket"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:04:20Z"
+      "diperbarui": "2026-12-22T19:13:27Z"
     },
     "lucide-icons__lucide": {
       "nama": "lucide-icons/lucide",
@@ -1741,7 +1741,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 355340,
+      "bintang": 355342,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -1784,7 +1784,7 @@
     "microsoft__generative-ai-for-beginners": {
       "nama": "microsoft/generative-ai-for-beginners",
       "url": "https://github.com/microsoft/generative-ai-for-beginners",
-      "bintang": 125840,
+      "bintang": 125841,
       "bahasa": "Jupyter Notebook",
       "lisensi": "MIT",
       "topik": [
@@ -1809,7 +1809,7 @@
     "microsoft__markitdown": {
       "nama": "microsoft/markitdown",
       "url": "https://github.com/microsoft/markitdown",
-      "bintang": 203684,
+      "bintang": 203685,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1899,7 +1899,7 @@
     "microsoft__terminal": {
       "nama": "microsoft/terminal",
       "url": "https://github.com/microsoft/terminal",
-      "bintang": 105737,
+      "bintang": 105736,
       "bahasa": "C++",
       "lisensi": "MIT",
       "topik": [
@@ -1921,7 +1921,7 @@
     "microsoft__vscode": {
       "nama": "microsoft/vscode",
       "url": "https://github.com/microsoft/vscode",
-      "bintang": 194659,
+      "bintang": 194660,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -1932,7 +1932,7 @@
         "visual-studio-code"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:06:35Z"
+      "diperbarui": "2026-12-22T19:11:28Z"
     },
     "microsoft__web-dev-for-beginners": {
       "nama": "microsoft/Web-Dev-For-Beginners",
@@ -2106,7 +2106,7 @@
     "n8n-io__n8n": {
       "nama": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
-      "bintang": 214983,
+      "bintang": 214984,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2188,12 +2188,12 @@
         "ux"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:25:46Z"
+      "diperbarui": "2026-12-22T19:13:56Z"
     },
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 167093,
+      "bintang": 167097,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2352,7 +2352,7 @@
     "obra__superpowers": {
       "nama": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
-      "bintang": 342275,
+      "bintang": 342278,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -2393,7 +2393,7 @@
     "ollama__ollama": {
       "nama": "ollama/ollama",
       "url": "https://github.com/ollama/ollama",
-      "bintang": 191074,
+      "bintang": 191075,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -2469,7 +2469,7 @@
     "openai__codex": {
       "nama": "openai/codex",
       "url": "https://github.com/openai/codex",
-      "bintang": 139655,
+      "bintang": 139656,
       "bahasa": "Rust",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -2516,7 +2516,7 @@
     "openhands__openhands": {
       "nama": "OpenHands/OpenHands",
       "url": "https://github.com/OpenHands/OpenHands",
-      "bintang": 96133,
+      "bintang": 96134,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -2582,7 +2582,7 @@
         "travelers"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:06:46Z"
+      "diperbarui": "2026-12-22T19:12:13Z"
     },
     "ossu__computer-science": {
       "nama": "ossu/computer-science",
@@ -2680,7 +2680,7 @@
     "penpot__penpot": {
       "nama": "penpot/penpot",
       "url": "https://github.com/penpot/penpot",
-      "bintang": 63692,
+      "bintang": 63691,
       "bahasa": "Clojure",
       "lisensi": "MPL-2.0",
       "topik": [
@@ -2717,7 +2717,7 @@
     "public-apis__public-apis": {
       "nama": "public-apis/public-apis",
       "url": "https://github.com/public-apis/public-apis",
-      "bintang": 505931,
+      "bintang": 505932,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2761,7 +2761,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 80950,
+      "bintang": 80952,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2923,7 +2923,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 556843,
+      "bintang": 556844,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3027,7 +3027,7 @@
         "typescript"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:09:13Z"
+      "diperbarui": "2026-12-22T19:12:23Z"
     },
     "streetcomplete__streetcomplete": {
       "nama": "streetcomplete/StreetComplete",
@@ -3117,7 +3117,7 @@
         "websockets"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:03:06Z"
+      "diperbarui": "2026-12-22T19:11:36Z"
     },
     "sveltejs__svelte": {
       "nama": "sveltejs/svelte",
@@ -3351,7 +3351,7 @@
         "workspace"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:03:10Z"
+      "diperbarui": "2026-12-22T19:13:09Z"
     },
     "tryghost__ghost": {
       "nama": "TryGhost/Ghost",
@@ -3375,7 +3375,7 @@
     "twbs__bootstrap": {
       "nama": "twbs/bootstrap",
       "url": "https://github.com/twbs/bootstrap",
-      "bintang": 175328,
+      "bintang": 175329,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -3636,7 +3636,7 @@
     "yt-dlp__yt-dlp": {
       "nama": "yt-dlp/yt-dlp",
       "url": "https://github.com/yt-dlp/yt-dlp",
-      "bintang": 217539,
+      "bintang": 217540,
       "bahasa": "Python",
       "lisensi": "Unlicense",
       "topik": [
