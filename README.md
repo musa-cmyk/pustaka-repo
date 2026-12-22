@@ -22,13 +22,14 @@ Buka [formulir Tambah repo](../../issues/new?template=1-tambah-repo.yml), tempel
 
 ### Menyetujui kiriman
 
-Buka issue-nya, dari HP juga bisa, lalu beri salah satu label. Hanya label dari pemilik repo yang diproses.
+Buka issue-nya, dari HP juga bisa, lalu balas dengan salah satu perintah ini. Label `setuju`, `tolak`, dan `buat-panduan` juga berfungsi. Hanya perintah dan label dari pemilik repo yang diproses.
 
-| Label | Akibatnya |
+| Balasan | Akibatnya |
 |---|---|
-| `setuju` | Repo masuk pustaka dan situs diperbarui |
-| `tolak` | Kiriman ditutup dengan balasan sopan |
-| `buat-panduan` | AI menulis draf dari README sebagai komentar. Edit komentar itu bila perlu, lalu beri label `setuju` |
+| `/setuju` | Repo masuk pustaka dan situs diperbarui |
+| `/setuju Deskripsi baru` | Sama, sekaligus mengganti deskripsinya |
+| `/tolak` | Kiriman ditutup dengan balasan sopan |
+| `/panduan` | AI menulis draf dari README sebagai komentar. Edit komentar itu bila perlu, lalu balas `/setuju` |
 
 ### Mengubah isi
 
@@ -69,6 +70,7 @@ Kode: **GPL-3.0-or-later** ([LICENSE](LICENSE)) dengan ketentuan atribusi di [NO
 | Komponen | Lisensi |
 |---|---|
 | Astro, marked, sanitize-html | MIT |
+| satori (gambar pratinjau tautan) | MPL-2.0 |
 | Lucide (ikon) | ISC |
 | Red Hat Display, Red Hat Text | OFL-1.1 |
-| sharp (hanya untuk membuat ikon) | Apache-2.0 |
+| sharp (ikon dan gambar pratinjau) | Apache-2.0 |

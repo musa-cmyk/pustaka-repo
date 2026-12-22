@@ -1,3 +1,5 @@
+import { daftarFavorit } from './simpanan.js';
+
 const $ = (id) => document.getElementById(id);
 const baris = [...$('daftar').children];
 const buku = [...document.querySelectorAll('.buku')];
@@ -14,17 +16,23 @@ const urutan = {
 
 function tampilkan() {
   const kata = keadaan.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const favorit = daftarFavorit();
+  const cocok = (b) => (keadaan.kategori === 'favorit' ? favorit.includes(b.dataset.slug) : !keadaan.kategori || b.dataset.kategori === keadaan.kategori);
+  const jumlahFavorit = baris.filter((b) => favorit.includes(b.dataset.slug)).length;
   let nomor = 0;
   baris.sort(urutan[keadaan.urut]);
   for (const b of baris) {
-    b.hidden = !((!keadaan.kategori || b.dataset.kategori === keadaan.kategori) && kata.every((k) => b.dataset.cari.includes(k)));
+    b.hidden = !(cocok(b) && kata.every((k) => b.dataset.cari.includes(k)));
     if (!b.hidden) b.querySelector('.nomor').textContent = nomor += 1;
   }
   $('daftar').append(...baris);
   for (const b of buku) b.setAttribute('aria-pressed', String(b.dataset.kategori === keadaan.kategori));
   const nama = buku.find((b) => b.dataset.kategori === keadaan.kategori).querySelector('span').textContent;
   $('judul-daftar').textContent = `${keadaan.kategori ? nama : 'Semua repo'}${kata.length ? `, ${nomor} hasil` : ''}`;
-  $('kosong').hidden = nomor > 0;
+  const tanpaFavorit = keadaan.kategori === 'favorit' && !jumlahFavorit;
+  $('jumlah-favorit').textContent = jumlahFavorit;
+  $('kosong').hidden = nomor > 0 || tanpaFavorit;
+  $('kosong-favorit').hidden = !tanpaFavorit;
   const q = new URLSearchParams();
   if (keadaan.kategori) q.set('kategori', keadaan.kategori);
   if (keadaan.urut !== 'populer') q.set('urut', keadaan.urut);
@@ -37,4 +45,5 @@ $('cari').addEventListener('input', (e) => { keadaan.q = e.target.value; tampilk
 $('form-cari').addEventListener('submit', (e) => { e.preventDefault(); $('cari').blur(); });
 $('urut').addEventListener('change', (e) => { keadaan.urut = e.target.value; tampilkan(); });
 for (const b of buku) b.addEventListener('click', () => { keadaan.kategori = b.dataset.kategori; tampilkan(); });
+document.addEventListener('favorit', tampilkan);
 tampilkan();

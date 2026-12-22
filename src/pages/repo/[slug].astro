@@ -7,14 +7,18 @@ import situs from '../../situs.mjs';
 export const getStaticPaths = () => daftar.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 const { r } = Astro.props;
 ---
-<Dasar judul={r.judul} deskripsi={r.deskripsi}>
+<Dasar judul={r.judul} deskripsi={r.deskripsi} gambar={r.slug}>
   <article class="wadah detail">
     <a class="kembali" href={`${situs.dasar}?kategori=${r.kategori}`}><Ikon nama="arrow-left" ukuran={18} />{r.kat.nama}</a>
     <header>
       <span class="lambang-kategori"><Ikon nama={r.kat.ikon} ukuran={30} /></span>
       <h1>{r.judul}</h1>
       <p class="pengantar">{r.deskripsi}</p>
+      <div class="tombol-tombol">
       <a class="tombol utama besar" href={r.url} target="_blank" rel="noopener" data-buka-repo><Ikon nama="external-link" ukuran={18} />Buka di GitHub</a>
+      <button class="tombol besar" type="button" data-favorit={r.slug} aria-pressed="false"><Ikon nama="bookmark" ukuran={18} /><span>Simpan</span></button>
+      <button class="tombol besar" type="button" id="bagikan" data-judul={r.judul} data-teks={`${r.judul}: ${r.deskripsi}`} data-url={`${situs.alamat}repo/${r.slug}/`}><Ikon nama="share-2" ukuran={18} />Bagikan</button>
+      </div>
     </header>
     {r.peringatan.map((p) => <p class="kotak-awas"><Ikon nama={p.ikon} /><span><strong>{p.teks}.</strong> {p.arti}</span></p>)}
     <div class="dua-kolom">
@@ -37,4 +41,12 @@ const { r } = Astro.props;
       </aside>
     </div>
   </article>
+  <dialog id="panel-bagikan" aria-labelledby="judul-bagikan">
+    <div class="kepala-dialog"><h2 id="judul-bagikan">Bagikan {r.judul}</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+    <div class="pilihan-bagikan">
+      <a class="tombol utama besar" href={`https://wa.me/?text=${encodeURIComponent(`${r.judul}: ${r.deskripsi}\n${situs.alamat}repo/${r.slug}/`)}`} target="_blank" rel="noopener"><Ikon nama="message-circle" ukuran={18} />Kirim lewat WhatsApp</a>
+      <button class="tombol besar" type="button" id="salin"><Ikon nama="link" ukuran={18} /><span aria-live="polite">Salin link</span></button>
+    </div>
+  </dialog>
+  <script>import '../../scripts/bagikan.js';</script>
 </Dasar>

@@ -42,7 +42,10 @@ button { cursor: pointer; }
 .nomor { align-self: start; font: 800 1.35rem/1.45 var(--judul); color: var(--redup); font-variant-numeric: tabular-nums; } .isi-baris h3 { font-size: 1.35rem; font-weight: 750; letter-spacing: -.01em; }
 .isi-baris h3 a { color: inherit; text-decoration: none; } .isi-baris h3 a::after { content: ''; position: absolute; inset: 0; } .daftar > li:hover h3 a { text-decoration: underline; text-decoration-color: var(--lime-tua); text-decoration-thickness: 3px; }
 .isi-baris > p { margin-top: .35rem; max-width: 60ch; } .ciri { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; padding: 0; margin-top: .6rem; list-style: none; font-size: .925rem; color: var(--redup); } .ciri li { display: inline-flex; align-items: center; gap: .4rem; } .ciri .awas { color: var(--awas); }
-.bintang { display: inline-flex; align-items: center; gap: .4rem; font-weight: 650; font-variant-numeric: tabular-nums; } .ke-github { z-index: 1; color: var(--redup); }
+.bintang { display: inline-flex; align-items: center; gap: .4rem; font-weight: 650; font-variant-numeric: tabular-nums; } .aksi { z-index: 1; display: flex; color: var(--redup); }
+[data-favorit][aria-pressed='true'] .ikon { fill: var(--lime); stroke: var(--navy); }
+@media (prefers-color-scheme: dark) { [data-favorit][aria-pressed='true'] .ikon { stroke: var(--lime); } }
+.tombol-tombol { display: flex; flex-wrap: wrap; gap: .6rem; } .pilihan-bagikan { display: grid; gap: .6rem; } .pilihan-bagikan .tombol { white-space: normal; overflow-wrap: anywhere; }
 .kosong { display: grid; justify-items: center; gap: 1rem; padding: 4rem 0; border-top: 1px solid var(--garis); text-align: center; } .catatan { display: flex; align-items: center; gap: .5rem; padding-top: 1.5rem; border-top: 1px solid var(--garis); font-size: .925rem; }
 .detail { padding-block: 1.5rem 5rem; } .kembali { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--redup); text-decoration: none; } .kembali:hover { color: var(--tinta); }
 .detail header { padding-block: 2rem 3rem; } .lambang-kategori { display: inline-grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: 1.5rem; border-radius: 14px; background: var(--navy); color: var(--lime); }
@@ -61,6 +64,6 @@ dialog { width: min(100% - 2rem, 28rem); max-height: 80dvh; margin: 5rem auto au
 @media (max-width: 40rem) {
   .tautan-nav { display: none; } .atas nav .tombol { width: 2.75rem; padding: 0; } .atas nav .tombol span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .buku-buku { width: 100%; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; } .buku { flex-basis: 3.9rem; height: 14rem; } .buku span { font-size: .98rem; } .buku:nth-child(3n + 2) { height: 14.75rem; } .buku:nth-child(4n + 3) { height: 13.5rem; } .buku[aria-pressed='true'] { height: 15.5rem; }
-  .daftar > li { grid-template-columns: 1.9rem 1fr auto; gap: .5rem .75rem; } .nomor { font-size: 1.15rem; } .bintang { grid-column: 2; } .ke-github { grid-column: 3; grid-row: 1; align-self: start; } .dukung { grid-template-columns: 1fr; } .dukung img { max-width: 11rem; }
+  .daftar > li { grid-template-columns: 1.9rem 1fr auto; gap: .5rem .75rem; } .nomor { font-size: 1.15rem; } .bintang { grid-column: 2; } .aksi { grid-column: 3; grid-row: 1; align-self: start; flex-direction: column; } .dukung { grid-template-columns: 1fr; } .dukung img { max-width: 11rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

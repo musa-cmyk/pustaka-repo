@@ -2,10 +2,17 @@ name: Kiriman
 on:
   issues:
     types: [opened, edited, labeled]
+  issue_comment:
+    types: [created]
 permissions: {}
 jobs:
   periksa:
-    if: github.event.action != 'labeled' || (github.event.sender.login == github.repository_owner && contains(fromJSON('["setuju", "tolak", "buat-panduan"]'), github.event.label.name))
+    if: >-
+      github.event.action == 'opened' || github.event.action == 'edited' ||
+      (github.event.sender.login == github.repository_owner && (
+        (github.event_name == 'issue_comment' && !github.event.issue.pull_request && startsWith(github.event.comment.body, '/')) ||
+        (github.event.action == 'labeled' && contains(fromJSON('["setuju", "tolak", "buat-panduan"]'), github.event.label.name))
+      ))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: { contents: write, issues: write }

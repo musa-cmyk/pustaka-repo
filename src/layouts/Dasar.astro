@@ -5,7 +5,7 @@ import '../styles/utama.css';
 import Ikon from '../components/Ikon.astro';
 import Lambang from '../components/Lambang.astro';
 import situs from '../situs.mjs';
-const { judul, deskripsi = situs.slogan } = Astro.props;
+const { judul, deskripsi = situs.slogan, gambar = 'beranda' } = Astro.props;
 const judulPenuh = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: ${situs.slogan}`;
 const b = situs.dasar;
 ---
@@ -19,7 +19,13 @@ const b = situs.dasar;
     <link rel="canonical" href={new URL(Astro.url.pathname, situs.asal)} />
     <meta property="og:title" content={judulPenuh} />
     <meta property="og:description" content={deskripsi} />
-    <meta property="og:image" content={`${situs.alamat}ikon/ikon-512.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={situs.nama} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, situs.asal)} />
+    <meta property="og:image" content={`${situs.alamat}bagikan/${gambar}.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#081326" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={`${b}favicon.ico`} sizes="32x32" />

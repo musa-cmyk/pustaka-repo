@@ -17,6 +17,7 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
   <section class="rak" aria-label="Kategori">
     <div class="buku-buku" role="group" aria-label="Pilih kategori">
       <button class="buku" type="button" data-kategori="" aria-pressed="true"><Ikon nama="library-big" /><span>Semua</span><small>{daftar.length}</small></button>
+      <button class="buku" type="button" data-kategori="favorit" aria-pressed="false"><Ikon nama="bookmark" /><span>Favorit</span><small id="jumlah-favorit">0</small></button>
       {kategori.map((k) => <button class="buku" type="button" data-kategori={k.id} aria-pressed="false"><Ikon nama={k.ikon} /><span>{k.nama}</span><small>{jumlah(k.id)}</small></button>)}
     </div>
   </section>
@@ -27,7 +28,7 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
     </div>
     <ol class="daftar" id="daftar">
       {daftar.map((r, i) => (
-        <li data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
+        <li data-slug={r.slug} data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
           <span class="nomor" aria-hidden="true">{i + 1}</span>
           <div class="isi-baris">
             <h3><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h3>
@@ -39,7 +40,10 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
             </ul>
           </div>
           <span class="bintang" title="Bintang di GitHub"><Ikon nama="star" ukuran={16} label="Bintang" />{formatAngka(r.bintang)}</span>
-          <a class="tombol-ikon ke-github" href={r.url} target="_blank" rel="noopener" data-buka-repo aria-label={`Buka ${r.judul} di GitHub`} title="Buka di GitHub"><Ikon nama="external-link" ukuran={18} /></a>
+          <span class="aksi">
+          <button class="tombol-ikon" type="button" data-favorit={r.slug} aria-pressed="false" aria-label={`Simpan ${r.judul} ke favorit`} title="Simpan ke favorit"><Ikon nama="bookmark" ukuran={18} /></button>
+          <a class="tombol-ikon" href={r.url} target="_blank" rel="noopener" data-buka-repo aria-label={`Buka ${r.judul} di GitHub`} title="Buka di GitHub"><Ikon nama="external-link" ukuran={18} /></a>
+          </span>
         </li>
       ))}
     </ol>
@@ -47,6 +51,10 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
       <Ikon nama="search-x" ukuran={32} />
       <p>Belum ada repo yang cocok. Tahu repo yang pas?</p>
       <a class="tombol utama" href={situs.tambah}><Ikon nama="plus" ukuran={18} />Tambah repo</a>
+    </div>
+    <div class="kosong" id="kosong-favorit" hidden>
+      <Ikon nama="bookmark" ukuran={32} />
+      <p>Belum ada favorit. Tekan ikon penanda di samping repo untuk menyimpannya di perangkat ini.</p>
     </div>
     <p class="redup catatan"><Ikon nama="clock" ukuran={15} />{diperiksa ? `Jumlah bintang diperbarui ${formatTanggal(diperiksa)}.` : 'Jumlah bintang sedang disiapkan.'}</p>
   </section>

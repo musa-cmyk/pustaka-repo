@@ -1,10 +1,8 @@
+import { simpanan, tandaiFavorit, ubahFavorit } from './simpanan.js';
+
 const { dasar, ajakan: batas } = document.body.dataset;
 const ENAM_JAM = 6 * 3600000;
 const $ = (id) => document.getElementById(id);
-const simpanan = {
-  baca(kunci, bawaan) { try { return JSON.parse(localStorage.getItem(`pustaka:${kunci}`)) ?? bawaan; } catch { return bawaan; } },
-  tulis(kunci, nilai) { try { localStorage.setItem(`pustaka:${kunci}`, JSON.stringify(nilai)); } catch { /* penyimpanan dimatikan */ } },
-};
 const elemen = (tag, isi, kelas) => Object.assign(document.createElement(tag), { textContent: isi, className: kelas ?? '' });
 
 // Lonceng
@@ -51,6 +49,17 @@ ambilInfo().then(() => {
   gambarInfo();
   if (urutkan(info).some((i) => i.type === 'penting' && !simpanan.baca('dibaca', []).includes(i.id))) bukaPanel();
 });
+
+// Favorit
+tandaiFavorit();
+document.addEventListener('click', (e) => {
+  const tombol = e.target.closest('[data-favorit]');
+  if (!tombol) return;
+  ubahFavorit(tombol.dataset.favorit);
+  tandaiFavorit();
+  document.dispatchEvent(new CustomEvent('favorit'));
+});
+addEventListener('storage', (e) => { if (e.key === 'pustaka:favorit') { tandaiFavorit(); document.dispatchEvent(new CustomEvent('favorit')); } });
 
 // Ajakan dukung: sekali setelah sejumlah repo dibuka
 const kotakAjakan = $('ajakan');

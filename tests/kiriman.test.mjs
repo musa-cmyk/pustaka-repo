@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { tangani } from '../scripts/kiriman.mjs';
+import { bacaPerintah, tangani } from '../scripts/kiriman.mjs';
 import { bacaFormulir } from '../scripts/lib/formulir.mjs';
 import { pisahkanDraf } from '../scripts/lib/gemini.mjs';
 import { dirSementara, ghTiruan, isiForm, repoContoh } from './bantu.mjs';
@@ -87,3 +87,31 @@ test('mention di kiriman dinetralkan', async () => {
   assert.ok(!g.komentar[0].body.includes('<b>'));
 });
 test('draf tanpa baris deskripsi tetap terbaca', () => assert.deepEqual(pisahkanDraf('### Untuk apa\nx'), { deskripsi: '', panduan: '### Untuk apa\nx' }));
+
+const balas = (g, dir, isi, oleh = 'musa') => tangani({ kejadian: { ...kejadian('created', isiForm(), { oleh }), comment: { id: 99, body: isi } }, gh: g.gh, dir, hariIni: '2026-12-23' });
+test('perintah komentar terbaca', () => {
+  assert.deepEqual(bacaPerintah('/setuju'), { nama: 'setuju', teks: '' });
+  assert.deepEqual(bacaPerintah(' /Setuju Buat diagram. \r\nbaris lain'), { nama: 'setuju', teks: 'Buat diagram.' });
+  assert.equal(bacaPerintah('/panduan').nama, 'buat-panduan');
+  for (const t of ['/setujui', 'setuju', 'kalau /setuju', '/', '']) assert.equal(bacaPerintah(t), null, t);
+});
+test('/setuju menerbitkan dan bisa mengganti deskripsi', async () => {
+  const g = ada(), dir = dirSementara();
+  await kirim(g, dir);
+  assert.equal((await balas(g, dir, '/setuju Buat diagram di laptop.')).aksi, 'terbit');
+  assert.equal(JSON.parse(readFileSync(join(dir, 'repos/budi__alat.json'))).deskripsi, 'Buat diagram di laptop.');
+  assert.ok(!g.catatan.some((c) => c.metode === 'DELETE'));
+});
+test('perintah dari orang lain dan obrolan biasa diabaikan', async () => {
+  const g = ada(), dir = dirSementara();
+  await kirim(g, dir);
+  assert.equal((await balas(g, dir, '/setuju', 'siti')).aksi, 'abaikan');
+  assert.equal((await balas(g, dir, 'terima kasih')).aksi, 'abaikan');
+  assert.ok(!existsSync(join(dir, 'repos/budi__alat.json')));
+});
+test('/tolak menutup kiriman', async () => {
+  const g = ada(), dir = dirSementara();
+  await kirim(g, dir);
+  assert.equal((await balas(g, dir, '/tolak')).aksi, 'tolak');
+  assert.ok(g.catatan.some((c) => c.isi?.state === 'closed'));
+});
