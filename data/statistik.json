@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T18:41:50.821Z",
+  "diperiksa": "2026-12-22T18:43:51.265Z",
   "repo": {
     "addyosmani__agent-skills": {
       "nama": "addyosmani/agent-skills",
@@ -54,7 +54,7 @@
     "anthropics__skills": {
       "nama": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
-      "bintang": 210849,
+      "bintang": 210850,
       "bahasa": "Python",
       "lisensi": null,
       "topik": [
@@ -353,7 +353,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 355331,
+      "bintang": 355332,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -456,12 +456,12 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:35:19Z"
+      "diperbarui": "2026-12-22T18:43:49Z"
     },
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 167073,
+      "bintang": 167074,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -508,7 +508,7 @@
     "obra__superpowers": {
       "nama": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
-      "bintang": 342269,
+      "bintang": 342270,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -584,7 +584,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 80944,
+      "bintang": 80945,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
