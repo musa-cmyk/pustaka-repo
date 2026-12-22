@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-23-seratus-repo",
+      "type": "info",
+      "title": "Lebih dari 140 repo baru",
+      "body": "Pustaka kini berisi lebih dari 180 repo pilihan. Ada juga koleksi baru untuk laptop, HP Android, belajar coding, dan keamanan akun.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/koleksi/",
+      "date": "2026-12-23",
+      "pinned": false
+    },
+    {
       "id": "2026-12-23-daftar-skill",
       "type": "info",
       "title": "Baru: daftar skill AI",

@@ -94,5 +94,137 @@
         "alasan": "Sambungkan AI ke layanan lain dan otomatiskan pekerjaan."
       }
     ]
+  },
+  {
+    "id": "siapkan-laptop-baru",
+    "judul": "Siapkan laptop baru",
+    "ikon": "laptop",
+    "deskripsi": "Aplikasi gratis yang layak dipasang pertama kali di laptop Windows.",
+    "isi": [
+      {
+        "repo": "onlyoffice__desktopeditors",
+        "alasan": "Buka dan sunting berkas Word, Excel, dan PowerPoint."
+      },
+      {
+        "repo": "videolan__vlc",
+        "alasan": "Putar hampir semua format video dan audio."
+      },
+      {
+        "repo": "sumatrapdfreader__sumatrapdf",
+        "alasan": "Baca PDF tanpa membebani laptop."
+      },
+      {
+        "repo": "microsoft__powertoys",
+        "alasan": "Tambahkan alat bantu resmi untuk Windows."
+      },
+      {
+        "repo": "sharex__sharex",
+        "alasan": "Tangkap dan rekam layar."
+      },
+      {
+        "repo": "keepassxreboot__keepassxc",
+        "alasan": "Simpan kata sandi dengan aman."
+      },
+      {
+        "repo": "localsend__localsend",
+        "alasan": "Pindahkan berkas dari HP."
+      }
+    ]
+  },
+  {
+    "id": "hp-android-lebih-berguna",
+    "judul": "HP Android lebih berguna",
+    "ikon": "smartphone",
+    "deskripsi": "Aplikasi terbuka tanpa iklan untuk dipakai sehari-hari.",
+    "isi": [
+      {
+        "repo": "imranr98__obtainium",
+        "alasan": "Pasang ini lebih dulu untuk memperbarui aplikasi dari GitHub."
+      },
+      {
+        "repo": "organicmaps__organicmaps",
+        "alasan": "Peta dan navigasi tanpa internet."
+      },
+      {
+        "repo": "musa-cmyk__konverta",
+        "alasan": "Ubah format berkas langsung di HP."
+      },
+      {
+        "repo": "musa-cmyk__artiin",
+        "alasan": "Terjemahkan dokumen dan komik secara offline."
+      },
+      {
+        "repo": "beemdevelopment__aegis",
+        "alasan": "Simpan kode verifikasi dua langkah."
+      },
+      {
+        "repo": "antennapod__antennapod",
+        "alasan": "Dengarkan podcast."
+      },
+      {
+        "repo": "breezy-weather__breezy-weather",
+        "alasan": "Lihat cuaca dan kualitas udara."
+      }
+    ]
+  },
+  {
+    "id": "belajar-coding-dari-nol",
+    "judul": "Belajar coding dari nol",
+    "ikon": "code",
+    "deskripsi": "Urutan belajar dari memilih arah sampai membuat proyek sendiri.",
+    "isi": [
+      {
+        "repo": "nilbuild__developer-roadmap",
+        "alasan": "Mulai dengan melihat peta belajarnya."
+      },
+      {
+        "repo": "freecodecamp__freecodecamp",
+        "alasan": "Ikuti latihan dasar langsung di browser."
+      },
+      {
+        "repo": "microsoft__vscode",
+        "alasan": "Pasang editor untuk menulis kode."
+      },
+      {
+        "repo": "microsoft__web-dev-for-beginners",
+        "alasan": "Lanjutkan dengan kursus web 12 minggu."
+      },
+      {
+        "repo": "thealgorithms__python",
+        "alasan": "Pelajari cara kerja algoritma."
+      },
+      {
+        "repo": "codecrafters-io__build-your-own-x",
+        "alasan": "Tantang diri dengan membuat ulang teknologi terkenal."
+      }
+    ]
+  },
+  {
+    "id": "akun-dan-data-lebih-aman",
+    "judul": "Akun dan data lebih aman",
+    "ikon": "shield-check",
+    "deskripsi": "Melindungi kata sandi, percakapan, dan berkas penting.",
+    "isi": [
+      {
+        "repo": "bitwarden__clients",
+        "alasan": "Kata sandi yang sama di HP dan laptop."
+      },
+      {
+        "repo": "keepassxreboot__keepassxc",
+        "alasan": "Pilihan bila kata sandi ingin disimpan di laptop saja."
+      },
+      {
+        "repo": "beemdevelopment__aegis",
+        "alasan": "Tambahkan verifikasi dua langkah di HP."
+      },
+      {
+        "repo": "signalapp__signal-android",
+        "alasan": "Percakapan dan panggilan yang lebih privat."
+      },
+      {
+        "repo": "veracrypt__veracrypt",
+        "alasan": "Kunci berkas penting di laptop atau USB."
+      }
+    ]
   }
 ]
