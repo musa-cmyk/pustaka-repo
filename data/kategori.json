@@ -1,0 +1,12 @@
+[
+  { "id": "video", "nama": "Video", "ikon": "clapperboard" },
+  { "id": "gambar-desain", "nama": "Gambar & Desain", "ikon": "palette" },
+  { "id": "audio", "nama": "Audio", "ikon": "audio-lines" },
+  { "id": "ai", "nama": "AI", "ikon": "sparkles" },
+  { "id": "pendidikan", "nama": "Pendidikan", "ikon": "graduation-cap" },
+  { "id": "android", "nama": "Aplikasi Android", "ikon": "smartphone" },
+  { "id": "desktop", "nama": "Aplikasi Desktop", "ikon": "monitor" },
+  { "id": "web", "nama": "Web", "ikon": "globe" },
+  { "id": "otomasi", "nama": "Otomasi", "ikon": "workflow" },
+  { "id": "lainnya", "nama": "Lainnya", "ikon": "shapes" }
+]

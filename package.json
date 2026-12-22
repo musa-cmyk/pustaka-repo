@@ -1,0 +1,29 @@
+{
+  "name": "pustaka-repo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "ikon": "node scripts/buat-ikon.mjs",
+    "statistik": "node scripts/statistik.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/red-hat-display": "^5.3.1",
+    "@fontsource-variable/red-hat-text": "^5.3.1",
+    "astro": "^7.5.3",
+    "lucide-static": "^1.95.0",
+    "marked": "^18.4.4",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
