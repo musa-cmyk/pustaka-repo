@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["scripts/jelajah/**", ".github/workflows/jelajah.yml"]
 permissions: {}
-concurrency: { group: jelajah, cancel-in-progress: true }
+concurrency: { group: jelajah, cancel-in-progress: false }
 jobs:
   kumpulkan:
     runs-on: ubuntu-latest

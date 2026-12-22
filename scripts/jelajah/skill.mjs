@@ -1,5 +1,5 @@
-import { execFile } from 'node:child_process';
-import { lstatSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFile, spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -10,6 +10,15 @@ const jalankan = promisify(execFile);
 const LINGKUNGAN = { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1', GIT_CONFIG_NOSYSTEM: '1' };
 delete LINGKUNGAN.GITHUB_TOKEN;
 const git = (arg, waktu = 90000) => jalankan('git', arg, { env: LINGKUNGAN, timeout: waktu, maxBuffer: 256 * 1024 * 1024 });
+
+/** Mengunduh semua isi berkas dalam satu permintaan. Tanpa ini git mengambilnya satu per satu. */
+const unduhSekaligus = (dir, oid) => new Promise((selesai, gagal) => {
+  const p = spawn('git', ['-C', dir, '-c', 'fetch.negotiationAlgorithm=noop', 'fetch', 'origin', '-q', '--no-tags', '--no-write-fetch-head', '--recurse-submodules=no', '--filter=blob:none', '--stdin'], { env: LINGKUNGAN, stdio: ['pipe', 'ignore', 'ignore'], timeout: 180000 });
+  p.on('error', gagal);
+  p.stdin.on('error', () => {});
+  p.on('close', (kode) => (kode === 0 ? selesai() : gagal(new Error(`git fetch ${kode}`))));
+  p.stdin.end(`${oid.join('\n')}\n`);
+});
 
 export const mungkinSkill = (r) => /skill|claude|codex|agentic|cursor|copilot|openclaw|opencode|gemini[- ]cli|\bagents?\b|\bmcp\b|prompt/i.test([r.full_name.replace(/[-_/]/g, ' '), r.description ?? '', (r.topics ?? []).join(' ')].join(' '));
 
@@ -28,19 +37,18 @@ async function bacaRepo(nama) {
   const dir = mkdtempSync(join(tmpdir(), 'skill-'));
   try {
     await git(['clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', '--single-branch', `https://github.com/${nama}.git`, dir]);
-    const { stdout } = await git(['-C', dir, 'ls-tree', '-r', '-z', '--name-only', 'HEAD']);
-    const skill = daftarSkill(stdout.split('\0'), nama.split('/')[1], 5000);
+    const { stdout } = await git(['-C', dir, 'ls-tree', '-r', '-z', 'HEAD']);
+    const isi = new Map(stdout.split('\0').filter(Boolean).map((b) => { const [info, jalur] = b.split('\t'); return [jalur, info.split(' ')]; }));
+    const skill = daftarSkill([...isi.keys()], nama.split('/')[1], 5000);
     if (!skill.length) return [];
-    await git(['-C', dir, '-c', 'core.hooksPath=/dev/null', '-c', 'core.symlinks=false', 'checkout', '-q', 'HEAD', '--', ':(glob)**/SKILL.md'], 240000);
-    return skill.map((s) => {
-      try {
-        const berkas = join(dir, s.folder, 'SKILL.md');
-        const info = lstatSync(berkas);
-        if (!info.isFile() || info.size > 512000) return { ...s, deskripsi: '' };
-        const k = bacaKepala(readFileSync(berkas, 'utf8'));
-        return { nama: s.nama, folder: s.folder, deskripsi: k.deskripsi };
-      } catch { return { ...s, deskripsi: '' }; }
-    });
+    const biasa = skill.map((x) => ({ ...x, oid: isi.get(x.folder ? `${x.folder}/SKILL.md` : 'SKILL.md') })).map((x) => ({ ...x, oid: x.oid?.[0].startsWith('100') ? x.oid[2] : null }));
+    const teks = new Map();
+    try {
+      const oid = [...new Set(biasa.map((x) => x.oid).filter(Boolean))];
+      await unduhSekaligus(dir, oid);
+      for (const o of oid) teks.set(o, (await git(['-C', dir, 'cat-file', 'blob', o], 20000)).stdout.slice(0, 20000));
+    } catch { /* deskripsi dikosongkan, nama skill tetap dipakai */ }
+    return biasa.map(({ oid, ...x }) => ({ ...x, deskripsi: bacaKepala(teks.get(oid) ?? '').deskripsi }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
