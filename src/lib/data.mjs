@@ -8,6 +8,8 @@ const tanggal = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 
 const katalog = bukaKatalog(join(process.cwd(), 'data'));
 const statistik = katalog.statistik();
 const riwayat = katalog.riwayat();
+const skill = katalog.skill();
+const keterangan = katalog.keteranganSkill();
 
 export const formatAngka = (n) => (n == null ? '–' : angka.format(n));
 export const formatTanggal = (t) => (t ? tanggal.format(new Date(t)) : 'Belum tercatat');
@@ -26,7 +28,7 @@ export function peringatan(r, sekarang = Date.now()) {
 export const daftar = katalog.entri()
   .map((e) => ({ ...e, ...statistik.repo?.[e.slug] }))
   .filter((e) => !e.sembunyi)
-  .map((e) => ({ ...e, url: `https://github.com/${e.repo}`, kat: kategori.find((k) => k.id === e.kategori) ?? kategori.at(-1), panduan: katalog.panduan(e.slug), peringatan: peringatan(e), tren: hitungTren(riwayat[e.slug]) }))
+  .map((e) => ({ ...e, url: `https://github.com/${e.repo}`, kat: kategori.find((k) => k.id === e.kategori) ?? kategori.at(-1), panduan: katalog.panduan(e.slug), peringatan: peringatan(e), tren: hitungTren(riwayat[e.slug]), skill: (skill[e.slug] ?? []).map((s) => ({ ...s, arti: keterangan[e.slug]?.[s.nama] ?? '', url: `https://github.com/${e.repo}${s.folder ? `/tree/HEAD/${s.folder.split('/').map(encodeURIComponent).join('/')}` : ''}` })) }))
   .sort((a, b) => (b.bintang ?? -1) - (a.bintang ?? -1) || a.judul.localeCompare(b.judul, 'id'));
 
 export const adaTren = daftar.some((r) => r.tren?.naik > 0);
@@ -35,3 +37,6 @@ export const adaTren = daftar.some((r) => r.tren?.naik > 0);
 export const koleksi = katalog.koleksi()
   .map((k) => ({ ...k, isi: k.isi.map((i) => ({ ...i, r: daftar.find((r) => r.slug === i.repo) })).filter((i) => i.r) }))
   .filter((k) => k.isi.length);
+
+export const repoSkill = daftar.filter((r) => r.skill.length);
+export const jumlahSkill = repoSkill.reduce((n, r) => n + r.skill.length, 0);

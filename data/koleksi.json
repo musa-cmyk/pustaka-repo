@@ -5,12 +5,42 @@
     "ikon": "school",
     "deskripsi": "Menyiapkan materi, merekam pelajaran, dan memindahkan file di kelas.",
     "isi": [
-      { "repo": "excalidraw__excalidraw", "alasan": "Gambar bagan dan penjelasan langsung dari browser, tanpa memasang apa pun." },
-      { "repo": "obsproject__obs-studio", "alasan": "Rekam layar untuk membuat video pelajaran." },
-      { "repo": "musa-cmyk__konverta", "alasan": "Ubah format materi, misalnya PDF ke Word atau foto ke PDF." },
-      { "repo": "localsend__localsend", "alasan": "Kirim file dari HP ke laptop di jaringan yang sama, tanpa internet." },
-      { "repo": "genymobile__scrcpy", "alasan": "Tampilkan layar HP Android di laptop saat mengajar." },
-      { "repo": "scratchfoundation__scratch-editor", "alasan": "Ajarkan dasar pemrograman dengan balok. Siswa cukup membuka situsnya." }
+      {
+        "repo": "excalidraw__excalidraw",
+        "alasan": "Gambar bagan dan penjelasan langsung dari browser, tanpa memasang apa pun."
+      },
+      {
+        "repo": "obsproject__obs-studio",
+        "alasan": "Rekam layar untuk membuat video pelajaran."
+      },
+      {
+        "repo": "musa-cmyk__konverta",
+        "alasan": "Ubah format materi, misalnya PDF ke Word atau foto ke PDF."
+      },
+      {
+        "repo": "localsend__localsend",
+        "alasan": "Kirim file dari HP ke laptop di jaringan yang sama, tanpa internet."
+      },
+      {
+        "repo": "genymobile__scrcpy",
+        "alasan": "Tampilkan layar HP Android di laptop saat mengajar."
+      },
+      {
+        "repo": "scratchfoundation__scratch-editor",
+        "alasan": "Ajarkan dasar pemrograman dengan balok. Siswa cukup membuka situsnya."
+      },
+      {
+        "repo": "gcompris__gcompris-qt",
+        "alasan": "Permainan belajar untuk anak usia 2 sampai 10 tahun."
+      },
+      {
+        "repo": "stellarium__stellarium",
+        "alasan": "Tunjukkan langit malam dan planet saat pelajaran tata surya."
+      },
+      {
+        "repo": "learningequality__kolibri",
+        "alasan": "Platform belajar untuk kelas atau lab yang internetnya terbatas."
+      }
     ]
   },
   {
@@ -19,11 +49,26 @@
     "ikon": "video",
     "deskripsi": "Dari merekam sampai siap dibagikan, urut sesuai langkahnya.",
     "isi": [
-      { "repo": "obsproject__obs-studio", "alasan": "Mulai dengan merekam layar atau siaran." },
-      { "repo": "mifi__lossless-cut", "alasan": "Buang bagian yang tidak perlu tanpa menurunkan kualitas." },
-      { "repo": "audacity__audacity", "alasan": "Rekam narasi dan sunting suaranya." },
-      { "repo": "openai__whisper", "alasan": "Ubah ucapan di video menjadi teks." },
-      { "repo": "handbrake__handbrake", "alasan": "Ubah hasilnya ke format yang bisa diputar di perangkat tujuan." }
+      {
+        "repo": "obsproject__obs-studio",
+        "alasan": "Mulai dengan merekam layar atau siaran."
+      },
+      {
+        "repo": "mifi__lossless-cut",
+        "alasan": "Buang bagian yang tidak perlu tanpa menurunkan kualitas."
+      },
+      {
+        "repo": "audacity__audacity",
+        "alasan": "Rekam narasi dan sunting suaranya."
+      },
+      {
+        "repo": "openai__whisper",
+        "alasan": "Ubah ucapan di video menjadi teks."
+      },
+      {
+        "repo": "handbrake__handbrake",
+        "alasan": "Ubah hasilnya ke format yang bisa diputar di perangkat tujuan."
+      }
     ]
   },
   {
@@ -32,10 +77,22 @@
     "ikon": "cpu",
     "deskripsi": "Mencoba AI langsung di laptop. Sebagian butuh kartu grafis yang memadai.",
     "isi": [
-      { "repo": "ollama__ollama", "alasan": "Jalankan model AI terbuka lewat satu perintah." },
-      { "repo": "upscayl__upscayl", "alasan": "Perbesar gambar kecil dengan tampilan yang mudah dipakai." },
-      { "repo": "openai__whisper", "alasan": "Ubah rekaman suara menjadi teks." },
-      { "repo": "n8n-io__n8n", "alasan": "Sambungkan AI ke layanan lain dan otomatiskan pekerjaan." }
+      {
+        "repo": "ollama__ollama",
+        "alasan": "Jalankan model AI terbuka lewat satu perintah."
+      },
+      {
+        "repo": "upscayl__upscayl",
+        "alasan": "Perbesar gambar kecil dengan tampilan yang mudah dipakai."
+      },
+      {
+        "repo": "openai__whisper",
+        "alasan": "Ubah rekaman suara menjadi teks."
+      },
+      {
+        "repo": "n8n-io__n8n",
+        "alasan": "Sambungkan AI ke layanan lain dan otomatiskan pekerjaan."
+      }
     ]
   }
 ]

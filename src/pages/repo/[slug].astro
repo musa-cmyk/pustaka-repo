@@ -1,5 +1,6 @@
 ---
 import Ikon from '../../components/Ikon.astro';
+import DaftarSkill from '../../components/DaftarSkill.astro';
 import Dasar from '../../layouts/Dasar.astro';
 import { daftar, koleksi, formatAngka, formatTanggal } from '../../lib/data.mjs';
 import { jadikanHtml } from '../../lib/panduan.mjs';
@@ -27,6 +28,7 @@ const masuk = koleksi.filter((k) => k.isi.some((i) => i.repo === r.slug));
         {r.panduan
           ? <Fragment set:html={jadikanHtml(r.panduan)} />
           : <><h3>Panduan belum tersedia</h3><p>Baca dulu <a href={`${r.url}#readme`} target="_blank" rel="noopener">README aslinya</a>. Kalau kamu sudah paham cara memakainya, <a href={situs.lapor}>kirim panduan singkat</a> untuk repo ini.</p></>}
+        {r.skill.length > 0 && <><h3 id="skill">{r.skill.length} skill di dalamnya</h3><DaftarSkill r={r} /></>}
       </div>
       <aside class="keterangan">
         <dl>

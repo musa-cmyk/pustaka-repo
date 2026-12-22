@@ -37,6 +37,7 @@ Buka issue-nya, dari HP juga bisa, lalu balas dengan salah satu perintah ini. La
 |---|---|
 | Judul, deskripsi, kategori repo | `data/repos/<pemilik>__<repo>.json` |
 | Panduan | `data/panduan/<pemilik>__<repo>.md` |
+| Penjelasan tiap skill | `data/keterangan-skill.json`. Daftar skill-nya sendiri (`data/skill.json`) diisi robot setiap hari dari semua repo berkategori Skill AI |
 | Koleksi tematik | `data/koleksi.json`; `repo` berisi nama berkas di `data/repos/` tanpa `.json`, dan urutannya diikuti situs |
 | Kategori | `data/kategori.json`, dan pilihan yang sama di `.github/ISSUE_TEMPLATE/1-tambah-repo.yml` |
 | Pengumuman lonceng dan link donasi | `meta/info.json` |

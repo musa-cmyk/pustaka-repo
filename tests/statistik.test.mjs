@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { hitungTren } from '../src/lib/tren.mjs';
+import { daftarSkill } from '../scripts/lib/skill.mjs';
 import { tanggalWib } from '../scripts/lib/waktu.mjs';
 import { perbaruiStatistik } from '../scripts/statistik.mjs';
 import { dirSementara, ghTiruan, repoContoh } from './bantu.mjs';
@@ -55,3 +56,17 @@ test('tren butuh minimal 7 hari dan memberi peluang pada repo kecil', () => {
   assert.equal(hitungTren({ '2026-10-01': 1, '2026-12-01': 50, '2026-12-23': 60 }).naik, 10);
 });
 test('tanggal mengikuti WIB', () => assert.equal(tanggalWib(new Date('2026-12-22T18:25:00Z')), '2026-12-23'));
+test('daftar skill membuang templat dan salinan', () => {
+  assert.deepEqual(daftarSkill(['README.md', 'template/SKILL.md', 'skills/pdf/SKILL.md', 'plugins/x/skills/pdf/SKILL.md', 'skills/in-progress/a/SKILL.md', 'skills/docx/SKILL.md', 'skills/pdf/BUKANSKILL.md'], 'r'), [{ nama: 'docx', folder: 'skills/docx' }, { nama: 'pdf', folder: 'skills/pdf' }]);
+  assert.deepEqual(daftarSkill(['SKILL.md'], 'humanizer'), [{ nama: 'humanizer', folder: '' }]);
+});
+test('daftar skill lama bertahan saat GitHub terganggu', async () => {
+  const dir = dirSementara([{ ...entri[0], kategori: 'skill' }]);
+  const baca2 = () => JSON.parse(readFileSync(join(dir, 'skill.json')));
+  const data = repoContoh({ default_branch: 'main' });
+  const pohon = { '/repos/Budi/Alat/git/trees/main?recursive=1': { status: 200, data: { truncated: false, tree: [{ path: 'skills/a/SKILL.md' }] } } };
+  await perbaruiStatistik({ gh: ghTiruan({ '/repos/Budi/Alat': { status: 200, data }, ...pohon }).gh, dir });
+  assert.deepEqual(baca2(), { budi__alat: [{ nama: 'a', folder: 'skills/a' }] });
+  await perbaruiStatistik({ gh: ghTiruan({ '/repositories/42': { status: 200, data } }).gh, dir });
+  assert.equal(baca2().budi__alat.length, 1);
+});

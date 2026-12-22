@@ -1,0 +1,12 @@
+---
+import Ikon from './Ikon.astro';
+const { r, dengan = false } = Astro.props;
+---
+<ul class="daftar-skill">
+  {r.skill.map((s) => (
+    <li data-cari={[s.nama, s.nama.replace(/-/g, ' '), s.arti, r.judul].join(' ').toLowerCase()} data-sumber={r.slug}>
+      <a href={s.url} target="_blank" rel="noopener"><strong>{s.nama}</strong><span>{s.arti || 'Buka untuk membaca penjelasannya.'}</span>{dengan && <small>{r.judul}</small>}</a>
+      <Ikon nama="arrow-up-right" ukuran={16} />
+    </li>
+  ))}
+</ul>

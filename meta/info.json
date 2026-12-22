@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-23-daftar-skill",
+      "type": "info",
+      "title": "Baru: daftar skill AI",
+      "body": "Cari skill untuk Claude dan asisten AI lain, lengkap dengan penjelasan bahasa Indonesia. Ada juga 14 repo baru di Audio, Pendidikan, Web, Otomasi, dan Lainnya.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/skill/",
+      "date": "2026-12-23",
+      "pinned": false
+    },
+    {
       "id": "2026-12-23-koleksi-favorit",
       "type": "info",
       "title": "Baru: koleksi, favorit, dan tombol Bagikan",

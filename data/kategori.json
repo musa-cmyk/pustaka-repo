@@ -3,6 +3,7 @@
   { "id": "gambar-desain", "nama": "Gambar & Desain", "ikon": "palette" },
   { "id": "audio", "nama": "Audio", "ikon": "audio-lines" },
   { "id": "ai", "nama": "AI", "ikon": "sparkles" },
+  { "id": "skill", "nama": "Skill AI", "ikon": "wand-sparkles" },
   { "id": "pendidikan", "nama": "Pendidikan", "ikon": "graduation-cap" },
   { "id": "android", "nama": "Aplikasi Android", "ikon": "smartphone" },
   { "id": "desktop", "nama": "Aplikasi Desktop", "ikon": "monitor" },

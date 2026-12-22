@@ -13,7 +13,7 @@ body:
     id: kategori
     attributes:
       label: Kategori
-      options: [Video, Gambar & Desain, Audio, AI, Pendidikan, Aplikasi Android, Aplikasi Desktop, Web, Otomasi, Lainnya]
+      options: [Video, Gambar & Desain, Audio, AI, Skill AI, Pendidikan, Aplikasi Android, Aplikasi Desktop, Web, Otomasi, Lainnya]
     validations:
       required: true
   - type: textarea

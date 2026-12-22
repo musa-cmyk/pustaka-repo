@@ -1,0 +1,27 @@
+---
+import DaftarSkill from '../components/DaftarSkill.astro';
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { formatAngka, jumlahSkill, repoSkill } from '../lib/data.mjs';
+import situs from '../situs.mjs';
+---
+<Dasar judul="Daftar skill AI" deskripsi="Skill untuk Claude dan asisten AI lain, dengan penjelasan bahasa Indonesia." gambar="daftar-skill">
+  <article class="wadah daftar-koleksi">
+    <h1>Daftar skill AI</h1>
+    <p class="pengantar">Skill adalah petunjuk siap pakai yang membuat AI lebih mahir mengerjakan satu hal, misalnya mengolah PDF atau menulis iklan. Ada {formatAngka(jumlahSkill)} skill dari {repoSkill.length} repo.</p>
+    <div class="saring">
+      <form class="cari" role="search" id="form-skill"><Ikon nama="search" /><input id="cari-skill" type="search" placeholder="Misalnya: video, desain, bug" aria-label="Cari skill" autocomplete="off" /></form>
+      <label>Sumber <select id="sumber-skill"><option value="">Semua repo</option>{repoSkill.map((r) => <option value={r.slug}>{r.judul}</option>)}</select></label>
+    </div>
+    <p class="kotak-awas"><Ikon nama="shield-alert" /><span><strong>Baca dulu sebelum memasang.</strong> Skill bisa berisi skrip dan perintah yang dijalankan AI di komputermu.</span></p>
+    <p class="redup" id="hasil-skill" aria-live="polite">{formatAngka(jumlahSkill)} skill</p>
+    {repoSkill.map((r) => (
+      <section class="kelompok-skill" data-sumber={r.slug}>
+        <h2><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a><small><Ikon nama="star" ukuran={15} label="Bintang" />{formatAngka(r.bintang)}</small></h2>
+        <DaftarSkill r={r} />
+      </section>
+    ))}
+    <div class="kosong" id="kosong-skill" hidden><Ikon nama="search-x" ukuran={32} /><p>Belum ada skill yang cocok. Coba kata lain, atau kata bahasa Inggrisnya.</p></div>
+  </article>
+  <script>import '../scripts/skill.js';</script>
+</Dasar>
