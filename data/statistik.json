@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T17:47:00.781Z",
+  "diperiksa": "2026-12-22T18:08:59.116Z",
   "repo": {
     "audacity__audacity": {
       "nama": "audacity/audacity",
@@ -75,7 +75,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 105599,
+      "bintang": 105603,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -90,7 +90,7 @@
     "mifi__lossless-cut": {
       "nama": "mifi/lossless-cut",
       "url": "https://github.com/mifi/lossless-cut",
-      "bintang": 47431,
+      "bintang": 47432,
       "bahasa": "TypeScript",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -167,7 +167,7 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T17:31:05Z"
+      "diperbarui": "2026-12-22T18:06:54Z"
     },
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
@@ -194,7 +194,7 @@
     "ollama__ollama": {
       "nama": "ollama/ollama",
       "url": "https://github.com/ollama/ollama",
-      "bintang": 191067,
+      "bintang": 191069,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -214,12 +214,12 @@
         "qwen"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T17:44:30Z"
+      "diperbarui": "2026-12-22T18:08:23Z"
     },
     "openai__whisper": {
       "nama": "openai/whisper",
       "url": "https://github.com/openai/whisper",
-      "bintang": 115342,
+      "bintang": 115343,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [],
@@ -229,7 +229,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 80936,
+      "bintang": 80937,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -238,7 +238,7 @@
         "video"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T17:36:19Z"
+      "diperbarui": "2026-12-22T18:07:14Z"
     },
     "scratchfoundation__scratch-editor": {
       "nama": "scratchfoundation/scratch-editor",
@@ -253,7 +253,7 @@
     "upscayl__upscayl": {
       "nama": "upscayl/upscayl",
       "url": "https://github.com/upscayl/upscayl",
-      "bintang": 54730,
+      "bintang": 54731,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -275,7 +275,7 @@
     "withastro__astro": {
       "nama": "withastro/astro",
       "url": "https://github.com/withastro/astro",
-      "bintang": 64815,
+      "bintang": 64814,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
