@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T18:27:48.529Z",
+  "diperiksa": "2026-12-22T18:28:59.417Z",
   "repo": {
     "audacity__audacity": {
       "nama": "audacity/audacity",
@@ -90,7 +90,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 105604,
+      "bintang": 105605,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -131,7 +131,7 @@
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:23:35Z"
+      "diperbarui": "2026-12-22T18:28:09Z"
     },
     "musa-cmyk__artiin": {
       "nama": "musa-cmyk/artiin",
@@ -182,7 +182,7 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:24:49Z"
+      "diperbarui": "2026-12-22T18:28:08Z"
     },
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
@@ -234,7 +234,7 @@
     "openai__whisper": {
       "nama": "openai/whisper",
       "url": "https://github.com/openai/whisper",
-      "bintang": 115343,
+      "bintang": 115344,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [],
@@ -253,7 +253,7 @@
         "video"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:07:14Z"
+      "diperbarui": "2026-12-22T18:28:26Z"
     },
     "scratchfoundation__scratch-editor": {
       "nama": "scratchfoundation/scratch-editor",
