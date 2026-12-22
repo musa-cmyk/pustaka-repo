@@ -21,7 +21,7 @@ export function peringatan(r, sekarang = Date.now()) {
   if (!r.diperbarui) return hasil;
   if (r.arsip) hasil.push({ ikon: 'archive', teks: 'Diarsipkan', arti: 'Pemiliknya sudah berhenti mengembangkan repo ini.' });
   else if (sekarang - Date.parse(r.diperbarui) > SETAHUN) hasil.push({ ikon: 'clock-alert', teks: 'Lama tidak diperbarui', arti: 'Tidak ada perubahan selama lebih dari 12 bulan.' });
-  if (!r.lisensi) hasil.push({ ikon: 'triangle-alert', teks: 'Tanpa lisensi', arti: 'Izin memakai ulang kodenya tidak dinyatakan.' });
+  if (!r.lisensi) hasil.push({ ikon: 'triangle-alert', teks: 'Lisensi tidak terdeteksi', arti: 'GitHub tidak menemukan berkas lisensinya. Periksa README sebelum memakai ulang kodenya.' });
   return hasil;
 }
 

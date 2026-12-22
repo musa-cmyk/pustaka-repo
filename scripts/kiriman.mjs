@@ -83,7 +83,7 @@ export async function tangani({ kejadian, gh, dir, kunciGemini, modelGemini, bua
       `| Repo | [${repo.full_name}](${repo.html_url}) |`,
       `| Kategori | ${kategori.nama} |`,
       `| Bintang | ${repo.stargazers_count.toLocaleString('id-ID')} |`,
-      `| Lisensi | ${repo.license?.spdx_id ?? 'Tidak ada'} |`,
+      `| Lisensi | ${repo.license?.spdx_id ?? 'Tidak terdeteksi'} |`,
       `| Diarsipkan | ${repo.archived ? 'Ya' : 'Tidak'} |`, '',
       form.deskripsi ? `**Deskripsi kiriman**\n\n${kutip(form.deskripsi)}` : `**Deskripsi** belum diisi. Kalau disetujui sekarang, yang dipakai deskripsi asli:\n\n${kutip(repo.description ?? 'Belum ada deskripsi.')}`,
       '', form.panduan ? '**Panduan** disertakan pengirim.' : '**Panduan** belum ada.', '',
