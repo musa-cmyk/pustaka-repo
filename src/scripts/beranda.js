@@ -10,6 +10,7 @@ if (![...$('urut').options].some((o) => o.value === keadaan.urut)) keadaan.urut 
 const judul = (a, b) => a.dataset.judul.localeCompare(b.dataset.judul, 'id');
 const urutan = {
   populer: (a, b) => b.dataset.bintang - a.dataset.bintang || judul(a, b),
+  naik: (a, b) => b.dataset.naik - a.dataset.naik || judul(a, b),
   baru: (a, b) => b.dataset.baru.localeCompare(a.dataset.baru) || judul(a, b),
   segar: (a, b) => b.dataset.segar.localeCompare(a.dataset.segar) || judul(a, b),
 };

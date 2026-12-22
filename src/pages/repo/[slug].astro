@@ -1,11 +1,12 @@
 ---
 import Ikon from '../../components/Ikon.astro';
 import Dasar from '../../layouts/Dasar.astro';
-import { daftar, formatAngka, formatTanggal } from '../../lib/data.mjs';
+import { daftar, koleksi, formatAngka, formatTanggal } from '../../lib/data.mjs';
 import { jadikanHtml } from '../../lib/panduan.mjs';
 import situs from '../../situs.mjs';
 export const getStaticPaths = () => daftar.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 const { r } = Astro.props;
+const masuk = koleksi.filter((k) => k.isi.some((i) => i.repo === r.slug));
 ---
 <Dasar judul={r.judul} deskripsi={r.deskripsi} gambar={r.slug}>
   <article class="wadah detail">
@@ -30,12 +31,14 @@ const { r } = Astro.props;
       <aside class="keterangan">
         <dl>
           <div><dt><Ikon nama="star" ukuran={17} />Bintang</dt><dd>{formatAngka(r.bintang)}</dd></div>
+          {r.tren?.naik > 0 && <div><dt><Ikon nama="trending-up" ukuran={17} />Naik {r.tren.rentang} hari</dt><dd>+{formatAngka(r.tren.naik)}</dd></div>}
           <div><dt><Ikon nama="scale" ukuran={17} />Lisensi</dt><dd>{r.diperbarui ? r.lisensi ?? 'Tidak ada' : 'Belum tercatat'}</dd></div>
           <div><dt><Ikon nama="clock" ukuran={17} />Diperbarui</dt><dd>{formatTanggal(r.diperbarui)}</dd></div>
           {r.bahasa && <div><dt><Ikon nama="code" ukuran={17} />Bahasa kode</dt><dd>{r.bahasa}</dd></div>}
           <div><dt><Ikon nama="book-marked" ukuran={17} />Alamat repo</dt><dd class="patah">{r.repo}</dd></div>
           <div><dt><Ikon nama="user" ukuran={17} />Dikirim oleh</dt><dd><a href={`https://github.com/${r.pengirim}`} rel="nofollow noopener">{r.pengirim}</a></dd></div>
         </dl>
+        {masuk.map((k) => <a class="tautan-ikon" href={`${situs.dasar}koleksi/${k.id}/`}><Ikon nama={k.ikon} ukuran={16} />Koleksi: {k.judul}</a>)}
         <p class="redup">Tercantum di sini bukan jaminan keamanan. Periksa sumbernya sebelum memasang apa pun.</p>
         <a class="tautan-ikon" href={situs.lapor}><Ikon nama="flag" ukuran={16} />Laporkan repo ini</a>
       </aside>

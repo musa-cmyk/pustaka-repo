@@ -1,0 +1,35 @@
+---
+import Ikon from '../../components/Ikon.astro';
+import Dasar from '../../layouts/Dasar.astro';
+import { formatAngka, koleksi } from '../../lib/data.mjs';
+import situs from '../../situs.mjs';
+export const getStaticPaths = () => koleksi.map((k) => ({ params: { id: k.id }, props: { k } }));
+const { k } = Astro.props;
+---
+<Dasar judul={k.judul} deskripsi={k.deskripsi} gambar={`koleksi-${k.id}`}>
+  <article class="wadah satu-koleksi">
+    <a class="kembali" href={`${situs.dasar}koleksi/`}><Ikon nama="arrow-left" ukuran={18} />Koleksi</a>
+    <header>
+      <span class="lambang-kategori"><Ikon nama={k.ikon} ukuran={30} /></span>
+      <h1>{k.judul}</h1>
+      <p class="pengantar">{k.deskripsi}</p>
+    </header>
+    <ol class="daftar">
+      {k.isi.map(({ r, alasan }, i) => (
+        <li>
+          <span class="nomor" aria-hidden="true">{i + 1}</span>
+          <div class="isi-baris">
+            <h2><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h2>
+            <p>{alasan}</p>
+            <ul class="ciri"><li><Ikon nama={r.kat.ikon} ukuran={15} />{r.kat.nama}</li>{r.peringatan.map((p) => <li class="awas"><Ikon nama={p.ikon} ukuran={15} />{p.teks}</li>)}</ul>
+          </div>
+          <span class="bintang"><Ikon nama="star" ukuran={16} label="Bintang" />{formatAngka(r.bintang)}</span>
+          <span class="aksi">
+            <button class="tombol-ikon" type="button" data-favorit={r.slug} aria-pressed="false" aria-label={`Simpan ${r.judul} ke favorit`}><Ikon nama="bookmark" ukuran={18} /></button>
+            <a class="tombol-ikon" href={r.url} target="_blank" rel="noopener" data-buka-repo aria-label={`Buka ${r.judul} di GitHub`} title="Buka di GitHub"><Ikon nama="external-link" ukuran={18} /></a>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Dasar>

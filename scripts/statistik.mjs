@@ -9,13 +9,18 @@ export async function perbaruiStatistik({ gh, dir, sekarang = new Date(), repoPu
   const katalog = bukaKatalog(dir);
   const lama = katalog.statistik();
   const hariIni = sekarang.toISOString().slice(0, 10);
+  const batas = new Date(sekarang.getTime() - 35 * HARI).toISOString().slice(0, 10);
+  const riwayatLama = katalog.riwayat();
+  const riwayat = {};
   const repo = {};
   const ringkasan = { berhasil: 0, hilang: 0, gangguan: 0 };
   for (const entri of katalog.entri()) {
     const sebelumnya = lama.repo?.[entri.slug];
+    const catatan = Object.fromEntries(Object.entries(riwayatLama[entri.slug] ?? {}).filter(([h]) => h >= batas));
     const { status, data } = await gh('GET', entri.id ? `/repositories/${entri.id}` : `/repos/${entri.repo}`);
     if (status === 200 && !data.private) {
       repo[entri.slug] = ringkasRepo(data);
+      catatan[hariIni] = data.stargazers_count;
       ringkasan.berhasil += 1;
       if (entri.id !== data.id || entri.repo !== data.full_name) katalog.simpanEntri({ ...entri, id: data.id, repo: data.full_name });
     } else if (status === 404 || status === 451 || status === 200) {
@@ -32,7 +37,9 @@ export async function perbaruiStatistik({ gh, dir, sekarang = new Date(), repoPu
       if (sebelumnya) repo[entri.slug] = sebelumnya;
       ringkasan.gangguan += 1;
     }
+    if (Object.keys(catatan).length) riwayat[entri.slug] = catatan;
   }
+  katalog.simpanRiwayat(riwayat);
   katalog.simpanStatistik({ diperiksa: ringkasan.berhasil ? sekarang.toISOString() : lama.diperiksa ?? null, repo });
   return ringkasan;
 }

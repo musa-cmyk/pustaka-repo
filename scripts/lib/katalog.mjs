@@ -14,6 +14,10 @@ export function bukaKatalog(dir) {
     kategori: () => bacaJson(join(dir, 'kategori.json')),
     entri: () => readdirSync(dirRepo).filter((f) => f.endsWith('.json')).sort().map((f) => ({ slug: f.slice(0, -5), ...bacaJson(join(dirRepo, f)) })),
     statistik: () => (existsSync(berkasStatistik) ? bacaJson(berkasStatistik) : {}),
+    koleksi: () => (existsSync(join(dir, 'koleksi.json')) ? bacaJson(join(dir, 'koleksi.json')) : []),
+    riwayat: () => (existsSync(join(dir, 'riwayat.json')) ? bacaJson(join(dir, 'riwayat.json')) : {}),
+    /** Satu baris per repo supaya perubahan hariannya kecil. */
+    simpanRiwayat: (isi) => writeFileSync(join(dir, 'riwayat.json'), `{\n${Object.entries(isi).map(([slug, catatan]) => `${JSON.stringify(slug)}: ${JSON.stringify(catatan)}`).join(',\n')}\n}\n`),
     panduan: (slug) => (existsSync(berkasPanduan(slug)) ? readFileSync(berkasPanduan(slug), 'utf8') : ''),
     simpanStatistik: (isi) => tulisJson(berkasStatistik, isi),
     simpanEntri({ slug, ...isi }) { tulisJson(join(dirRepo, `${slug}.json`), isi); },

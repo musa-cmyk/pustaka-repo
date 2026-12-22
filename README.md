@@ -37,6 +37,7 @@ Buka issue-nya, dari HP juga bisa, lalu balas dengan salah satu perintah ini. La
 |---|---|
 | Judul, deskripsi, kategori repo | `data/repos/<pemilik>__<repo>.json` |
 | Panduan | `data/panduan/<pemilik>__<repo>.md` |
+| Koleksi tematik | `data/koleksi.json`; `repo` berisi nama berkas di `data/repos/` tanpa `.json`, dan urutannya diikuti situs |
 | Kategori | `data/kategori.json`, dan pilihan yang sama di `.github/ISSUE_TEMPLATE/1-tambah-repo.yml` |
 | Pengumuman lonceng dan link donasi | `meta/info.json` |
 | Nama, alamat, atribusi | `src/situs.mjs` |
@@ -46,6 +47,8 @@ Untuk menghapus repo, hapus berkas JSON dan panduannya.
 Pengumuman butuh `id` unik (misalnya `2027-01-05-koleksi-baru`), `type` (`info`, `update`, atau `penting`), `title`, `body`, dan `date`; `url` dan `pinned` opsional. Tipe `penting` terbuka sekali secara otomatis.
 
 ### Pembaruan harian
+
+Catatan bintang 35 hari terakhir disimpan di `data/riwayat.json`. Urutan **Sedang naik** muncul sendiri setelah catatannya mencapai 7 hari.
 
 Bintang dan status repo diperiksa setiap hari sekitar pukul 03.17 WIB. Repo yang tidak ditemukan tiga hari berturut-turut disembunyikan dan dilaporkan lewat issue. Kalau repo ini lama tanpa aktivitas, GitHub dapat menonaktifkan jadwalnya. Aktifkan lagi di tab **Actions → Terbitkan situs → Enable workflow**.
 

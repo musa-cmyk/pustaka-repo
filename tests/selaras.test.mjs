@@ -13,3 +13,7 @@ test('setiap entri lengkap', () => {
   const id = new Set(k.kategori().map((x) => x.id));
   for (const e of k.entri()) assert.ok(bacaTautan(`https://github.com/${e.repo}`) && e.judul && e.deskripsi && id.has(e.kategori) && e.pengirim, e.slug);
 });
+test('isi koleksi menunjuk repo yang ada', () => {
+  const slug = new Set(k.entri().map((e) => e.slug));
+  for (const t of k.koleksi()) for (const i of t.isi) assert.ok(slug.has(i.repo) && i.alasan, `${t.id}: ${i.repo}`);
+});

@@ -1,7 +1,7 @@
 ---
 import Ikon from '../components/Ikon.astro';
 import Dasar from '../layouts/Dasar.astro';
-import { daftar, diperiksa, formatAngka, formatTanggal, kategori } from '../lib/data.mjs';
+import { adaTren, daftar, diperiksa, formatAngka, formatTanggal, kategori, koleksi } from '../lib/data.mjs';
 import situs from '../situs.mjs';
 const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
 ---
@@ -21,14 +21,18 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
       {kategori.map((k) => <button class="buku" type="button" data-kategori={k.id} aria-pressed="false"><Ikon nama={k.ikon} /><span>{k.nama}</span><small>{jumlah(k.id)}</small></button>)}
     </div>
   </section>
+  <section class="wadah tema" aria-labelledby="judul-tema">
+    <h2 id="judul-tema">Mulai dari kebutuhan</h2>
+    <ul>{koleksi.map((k) => <li><a href={`${situs.dasar}koleksi/${k.id}/`}><Ikon nama={k.ikon} ukuran={24} /><span><strong>{k.judul}</strong><small>{k.isi.length} repo</small></span><Ikon nama="arrow-right" /></a></li>)}</ul>
+  </section>
   <section class="wadah koleksi">
     <div class="kepala-daftar">
       <h2 id="judul-daftar" aria-live="polite">Semua repo</h2>
-      <label>Urutkan <select id="urut"><option value="populer">Terpopuler</option><option value="baru">Terbaru ditambahkan</option><option value="segar">Terakhir diperbarui</option></select></label>
+      <label>Urutkan <select id="urut"><option value="populer">Terpopuler</option>{adaTren && <option value="naik">Sedang naik</option>}<option value="baru">Terbaru ditambahkan</option><option value="segar">Terakhir diperbarui</option></select></label>
     </div>
     <ol class="daftar" id="daftar">
       {daftar.map((r, i) => (
-        <li data-slug={r.slug} data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
+        <li data-slug={r.slug} data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-naik={r.tren?.skor ?? -9} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
           <span class="nomor" aria-hidden="true">{i + 1}</span>
           <div class="isi-baris">
             <h3><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h3>
@@ -36,6 +40,7 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
             <ul class="ciri">
               <li><Ikon nama={r.kat.ikon} ukuran={15} />{r.kat.nama}</li>
               {r.panduan && <li><Ikon nama="book-open" ukuran={15} />Ada panduan</li>}
+              {r.tren?.naik > 0 && <li><Ikon nama="trending-up" ukuran={15} />+{formatAngka(r.tren.naik)} dalam {r.tren.rentang} hari</li>}
               {r.peringatan.map((p) => <li class="awas"><Ikon nama={p.ikon} ukuran={15} />{p.teks}</li>)}
             </ul>
           </div>

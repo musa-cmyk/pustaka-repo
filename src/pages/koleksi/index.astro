@@ -1,0 +1,13 @@
+---
+import Ikon from '../../components/Ikon.astro';
+import Dasar from '../../layouts/Dasar.astro';
+import { koleksi } from '../../lib/data.mjs';
+import situs from '../../situs.mjs';
+---
+<Dasar judul="Koleksi" deskripsi="Repo GitHub pilihan yang dikelompokkan menurut kebutuhan.">
+  <article class="wadah daftar-koleksi">
+    <h1>Koleksi</h1>
+    <p class="pengantar">Repo pilihan yang dikelompokkan menurut kebutuhan.</p>
+    <div class="tema"><ul>{koleksi.map((k) => <li><a href={`${situs.dasar}koleksi/${k.id}/`}><Ikon nama={k.ikon} ukuran={24} /><span><strong>{k.judul}</strong><small>{k.deskripsi}</small></span><Ikon nama="arrow-right" /></a></li>)}</ul></div>
+  </article>
+</Dasar>

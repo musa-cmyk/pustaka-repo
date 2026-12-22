@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-23-koleksi-favorit",
+      "type": "info",
+      "title": "Baru: koleksi, favorit, dan tombol Bagikan",
+      "body": "Mulai dari kebutuhanmu lewat koleksi, simpan repo favorit di perangkatmu, dan bagikan ke WhatsApp.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/koleksi/",
+      "date": "2026-12-23",
+      "pinned": false
+    },
+    {
       "id": "2026-12-23-selamat-datang",
       "type": "info",
       "title": "Selamat datang di Pustaka Repo",
