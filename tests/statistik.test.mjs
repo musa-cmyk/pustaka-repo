@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { hitungTren } from '../src/lib/tren.mjs';
+import { tanggalWib } from '../scripts/lib/waktu.mjs';
 import { perbaruiStatistik } from '../scripts/statistik.mjs';
 import { dirSementara, ghTiruan, repoContoh } from './bantu.mjs';
 
@@ -53,3 +54,4 @@ test('tren butuh minimal 7 hari dan memberi peluang pada repo kecil', () => {
   assert.ok(kecil.skor > besar.skor);
   assert.equal(hitungTren({ '2026-10-01': 1, '2026-12-01': 50, '2026-12-23': 60 }).naik, 10);
 });
+test('tanggal mengikuti WIB', () => assert.equal(tanggalWib(new Date('2026-12-22T18:25:00Z')), '2026-12-23'));

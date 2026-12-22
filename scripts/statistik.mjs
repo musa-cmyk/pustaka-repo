@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { buatGitHub, ringkasRepo } from './lib/github.mjs';
 import { bukaKatalog } from './lib/katalog.mjs';
+import { tanggalWib } from './lib/waktu.mjs';
 
 const HARI = 86400000;
 
@@ -8,8 +9,8 @@ const HARI = 86400000;
 export async function perbaruiStatistik({ gh, dir, sekarang = new Date(), repoPusat }) {
   const katalog = bukaKatalog(dir);
   const lama = katalog.statistik();
-  const hariIni = sekarang.toISOString().slice(0, 10);
-  const batas = new Date(sekarang.getTime() - 35 * HARI).toISOString().slice(0, 10);
+  const hariIni = tanggalWib(sekarang);
+  const batas = tanggalWib(new Date(sekarang.getTime() - 35 * HARI));
   const riwayatLama = katalog.riwayat();
   const riwayat = {};
   const repo = {};

@@ -5,6 +5,7 @@ import { buatDrafPanduan, pisahkanDraf } from './lib/gemini.mjs';
 import { buatGitHub } from './lib/github.mjs';
 import { bukaKatalog } from './lib/katalog.mjs';
 import { bacaTautan, buatSlug } from './lib/tautan.mjs';
+import { tanggalWib } from './lib/waktu.mjs';
 
 const ROBOT = 'github-actions[bot]';
 const TANDA_PRATINJAU = '<!-- pustaka:pratinjau';
@@ -22,7 +23,7 @@ export function bacaPerintah(isi) {
 }
 const kutip = (teks) => aman(teks).split('\n').map((b) => `> ${b}`).join('\n');
 
-export async function tangani({ kejadian, gh, dir, kunciGemini, modelGemini, buatDraf = buatDrafPanduan, hariIni = new Date().toISOString().slice(0, 10) }) {
+export async function tangani({ kejadian, gh, dir, kunciGemini, modelGemini, buatDraf = buatDrafPanduan, hariIni = tanggalWib() }) {
   const { action, issue, repository, sender, label, comment } = kejadian;
   const form = bacaFormulir(issue?.body);
   if (!form || issue.pull_request) return { aksi: 'abaikan' };
