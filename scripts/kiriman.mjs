@@ -156,7 +156,9 @@ export async function tutupSetelahTerbit({ kejadian, gh, slug, situs }) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const kejadian = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
   const gh = buatGitHub({ token: process.env.GITHUB_TOKEN });
-  if (process.argv[2] === 'selesai') {
+  if (process.argv[2] === 'gagal') {
+    await gh('POST', `/repos/${kejadian.repository.full_name}/issues/${kejadian.issue.number}/comments`, { body: `Proses ini gagal, dan kiriman belum berubah. Pengelola bisa mengulangi perintahnya. [Lihat catatan](${process.env.CATATAN})` });
+  } else if (process.argv[2] === 'selesai') {
     const { default: situs } = await import('../src/situs.mjs');
     await tutupSetelahTerbit({ kejadian, gh, slug: process.env.SLUG, situs: situs.alamat });
   } else {

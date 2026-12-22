@@ -20,9 +20,9 @@ jobs:
     outputs:
       terbit: ${{ steps.robot.outputs.terbit }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { ref: main }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - id: robot
         run: node scripts/kiriman.mjs
@@ -31,7 +31,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - if: steps.robot.outputs.terbit == 'true'
-        run: bash scripts/simpan.sh "Tambah repo dari kiriman #$NOMOR"
+        run: |
+          bash scripts/simpan.sh "Tambah repo dari kiriman #$NOMOR"
         env:
           NOMOR: ${{ github.event.issue.number }}
       - if: steps.robot.outputs.terbit == 'true'
@@ -39,6 +40,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SLUG: ${{ steps.robot.outputs.slug }}
+      - if: failure()
+        run: node scripts/kiriman.mjs gagal
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CATATAN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
   terbitkan:
     needs: periksa
     if: needs.periksa.outputs.terbit == 'true'
