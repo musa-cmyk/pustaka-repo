@@ -3,6 +3,8 @@ import Ikon from '../components/Ikon.astro';
 import Dasar from '../layouts/Dasar.astro';
 import { adaTren, daftar, diperiksa, formatAngka, formatTanggal, jumlahSkill, kategori, koleksi } from '../lib/data.mjs';
 import situs from '../situs.mjs';
+const bahasa = [...new Set(daftar.map((r) => r.bahasa).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const lisensi = [...new Set(daftar.map((r) => r.lisensi).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
 ---
 <Dasar>
@@ -30,9 +32,19 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
       <h2 id="judul-daftar" aria-live="polite">Semua repo</h2>
       <label>Urutkan <select id="urut"><option value="populer">Terpopuler</option>{adaTren && <option value="naik">Sedang naik</option>}<option value="baru">Terbaru ditambahkan</option><option value="segar">Terakhir diperbarui</option></select></label>
     </div>
+    <details class="panel-saring" id="panel-saring">
+      <summary><Ikon nama="sliders-horizontal" ukuran={18} />Filter <b id="jumlah-saring"></b></summary>
+      <div class="isian">
+        <label>Bintang minimal<select data-saring="min"><option value="">Semua</option><option value="1000">1.000</option><option value="5000">5.000</option><option value="10000">10.000</option><option value="50000">50.000</option><option value="100000">100.000</option></select></label>
+        <label>Bahasa kode<select data-saring="bahasa"><option value="">Semua</option>{bahasa.map((b) => <option>{b}</option>)}</select></label>
+        <label>Lisensi<select data-saring="lisensi"><option value="">Semua</option><option value="ada">Ada lisensi</option>{lisensi.map((l) => <option>{l}</option>)}</select></label>
+        <label>Diperbarui<select data-saring="umur"><option value="">Kapan saja</option><option value="31">1 bulan terakhir</option><option value="92">3 bulan terakhir</option><option value="365">1 tahun terakhir</option></select></label>
+      </div>
+      <button class="tombol" id="bersihkan" type="button" hidden><Ikon nama="rotate-ccw" ukuran={16} />Hapus filter</button>
+    </details>
     <ol class="daftar" id="daftar">
       {daftar.map((r, i) => (
-        <li data-slug={r.slug} data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-naik={r.tren?.skor ?? -9} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
+        <li data-slug={r.slug} data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-naik={r.tren?.skor ?? -9} data-bahasa={r.bahasa ?? ''} data-lisensi={r.lisensi ?? ''} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
           <span class="nomor" aria-hidden="true">{i + 1}</span>
           <div class="isi-baris">
             <h3><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h3>
@@ -62,6 +74,7 @@ const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
       <Ikon nama="bookmark" ukuran={32} />
       <p>Belum ada favorit. Tekan ikon penanda di samping repo untuk menyimpannya di perangkat ini.</p>
     </div>
+    <a class="ajak-jelajah" id="ajak-jelajah" href={`${situs.dasar}jelajah/`}><Ikon nama="compass" ukuran={26} /><span><strong>Belum ketemu?</strong> Cari di indeks otomatis berisi repo dan skill berbintang 1.000 ke atas.</span><Ikon nama="arrow-right" /></a>
     <p class="redup catatan"><Ikon nama="clock" ukuran={15} />{diperiksa ? `Jumlah bintang diperbarui ${formatTanggal(diperiksa)}.` : 'Jumlah bintang sedang disiapkan.'}</p>
   </section>
   <script>import '../scripts/beranda.js';</script>

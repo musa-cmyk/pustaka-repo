@@ -39,9 +39,11 @@ const b = situs.dasar;
     <header class="atas wadah">
       <a class="merek" href={b}><Lambang ukuran={34} /><span>{situs.nama}</span></a>
       <nav aria-label="Utama">
+        <a class="tautan-nav" href={`${b}jelajah/`}>Jelajah</a>
         <a class="tautan-nav" href={`${b}koleksi/`}>Koleksi</a>
         <a class="tautan-nav" href={`${b}skill/`}>Skill AI</a>
         <a class="tautan-nav" href={`${b}tentang/`}>Tentang</a>
+        <a class="tombol-ikon hanya-hp" href={`${b}jelajah/`} aria-label="Jelajah" title="Jelajah"><Ikon nama="compass" /></a>
         <a class="tombol-ikon" href={`${b}tentang/#dukung`} aria-label="Dukung pengembang" title="Dukung pengembang"><Ikon nama="coffee" /></a>
         <button class="tombol-ikon" id="lonceng" type="button" aria-label="Pemberitahuan" title="Pemberitahuan"><Ikon nama="bell" /><span class="lencana" id="lencana" hidden></span></button>
         <a class="tombol utama" href={`${b}cara-menambahkan/`}><Ikon nama="plus" ukuran={18} /><span>Tambah repo</span></a>
@@ -51,6 +53,7 @@ const b = situs.dasar;
     <footer class="bawah wadah">
       <p>by {situs.pembuat}</p>
       <ul>
+        <li><a href={`${b}jelajah/`}><Ikon nama="compass" ukuran={16} />Jelajah</a></li>
         <li><a href={`${b}koleksi/`}><Ikon nama="library-big" ukuran={16} />Koleksi</a></li>
         <li><a href={`${b}skill/`}><Ikon nama="wand-sparkles" ukuran={16} />Skill AI</a></li>
         <li><a href={`${b}tentang/`}><Ikon nama="info" ukuran={16} />Tentang</a></li>

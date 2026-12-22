@@ -21,6 +21,7 @@ import situs from '../situs.mjs';
         <DaftarSkill r={r} />
       </section>
     ))}
+    <a class="ajak-jelajah" href={`${situs.dasar}jelajah/?jenis=skill&min=1000`}><Ikon nama="compass" ukuran={26} /><span><strong>Cari lebih banyak skill?</strong> Indeks Jelajah memuat skill dari semua repo berbintang 1.000 ke atas.</span><Ikon nama="arrow-right" /></a>
     <div class="kosong" id="kosong-skill" hidden><Ikon nama="search-x" ukuran={32} /><p>Belum ada skill yang cocok. Coba kata lain, atau kata bahasa Inggrisnya.</p></div>
   </article>
   <script>import '../scripts/skill.js';</script>

@@ -78,3 +78,10 @@ Kode: **GPL-3.0-or-later** ([LICENSE](LICENSE)) dengan ketentuan atribusi di [NO
 | Lucide (ikon) | ISC |
 | Red Hat Display, Red Hat Text | OFL-1.1 |
 | sharp (ikon dan gambar pratinjau) | Apache-2.0 |
+
+## Indeks Jelajah
+
+Halaman `/jelajah/` berisi semua repo publik berbintang 1.000 ke atas dan skill (`SKILL.md`) di dalamnya. Robot **Perbarui indeks Jelajah** mengumpulkannya setiap Minggu dini hari, atau saat dijalankan dari tab Actions. Hasilnya disimpan sebagai berkas rilis `data-jelajah`, bukan di dalam repo, supaya riwayat Git tetap kecil.
+
+- Aturan kategori dan penyaringan konten: `scripts/jelajah/golongan.mjs`
+- Padanan kata Indonesia untuk pencarian: `src/scripts/sinonim.js`

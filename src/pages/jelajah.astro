@@ -1,0 +1,43 @@
+---
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { daftar } from '../lib/data.mjs';
+import situs from '../situs.mjs';
+const lokal = {
+  repo: Object.fromEntries(daftar.map((r) => [r.repo.toLowerCase(), r.slug])),
+  arti: Object.fromEntries(daftar.filter((r) => r.skill.length).map((r) => [r.repo.toLowerCase(), Object.fromEntries(r.skill.filter((s) => s.arti).map((s) => [s.nama, s.arti]))])),
+};
+---
+<Dasar judul="Jelajah" deskripsi="Cari repo GitHub dan skill AI berbintang 1.000 ke atas, lengkap dengan filter." gambar="jelajah">
+  <article class="wadah jelajah">
+    <h1>Jelajah GitHub</h1>
+    <p class="pengantar"><span id="total">Repo dan skill</span> berbintang 1.000 ke atas, dikumpulkan otomatis setiap minggu.</p>
+    <div class="pilih-jenis" role="group" aria-label="Jenis"><button type="button" data-jenis="repo" aria-pressed="true"><Ikon nama="book-marked" ukuran={18} />Repo</button><button type="button" data-jenis="skill" aria-pressed="false"><Ikon nama="wand-sparkles" ukuran={18} />Skill AI</button></div>
+    <form class="cari" role="search" id="form"><Ikon nama="search" /><input id="q" type="search" placeholder="Misalnya: potong video, invoice, quran" aria-label="Cari repo atau skill" autocomplete="off" /></form>
+    <details class="panel-saring" id="panel-saring">
+      <summary><Ikon nama="sliders-horizontal" ukuran={18} />Filter <b id="jumlah-saring"></b></summary>
+      <div class="isian">
+        <label>Bintang minimal<select id="min"><option value="50000">50.000</option><option value="20000">20.000</option><option value="10000" selected>10.000</option><option value="5000">5.000</option><option value="2500">2.500</option><option value="1000">1.000 (semua)</option></select></label>
+        <label data-untuk="repo">Kategori<select id="gol"><option value="">Semua</option></select></label>
+        <label data-untuk="repo">Bahasa kode<select id="bhs"><option value="">Semua</option></select></label>
+        <label data-untuk="repo">Lisensi<select id="lis"><option value="">Semua</option><option value="ada">Ada lisensi</option></select></label>
+        <label data-untuk="skill" hidden>Bidang<select id="bid"><option value="">Semua</option></select></label>
+        <label data-untuk="skill" hidden>Dari repo<input id="sumber" type="text" placeholder="Misalnya: anthropics" autocomplete="off" /></label>
+        <label>Diperbarui<select id="baru"><option value="">Kapan saja</option><option value="1">1 bulan terakhir</option><option value="3">3 bulan terakhir</option><option value="12">1 tahun terakhir</option></select></label>
+        <label>Urutkan<select id="urut"><option value="sesuai">Paling sesuai</option><option value="populer">Bintang terbanyak</option><option value="segar">Terakhir diperbarui</option><option value="nama">Nama A–Z</option></select></label>
+        <label class="centang"><input id="panduan" type="checkbox" />Ada panduan Indonesia</label>
+        <label class="centang" data-untuk="repo"><input id="arsip" type="checkbox" />Tampilkan yang diarsipkan</label>
+      </div>
+      <button class="tombol" id="bersihkan" type="button" hidden><Ikon nama="rotate-ccw" ukuran={16} />Hapus filter</button>
+    </details>
+    <p class="kotak-awas"><Ikon nama="shield-alert" /><span><strong>Belum diperiksa satu per satu.</strong> Banyak bintang bukan jaminan aman. Repo yang sudah dipilih dan dijelaskan ada di <a href={situs.dasar}>pustaka utama</a>.</span></p>
+    <div class="kepala-daftar"><p id="status" role="status">Memuat indeks...</p><button class="tombol" id="perluas" type="button" hidden><Ikon nama="search" ukuran={16} /><span></span></button></div>
+    <ol class="daftar polos-nomor" id="hasil"></ol>
+    <button class="tombol besar lebih" id="lebih" type="button" hidden><Ikon nama="chevron-down" ukuran={18} /><span></span></button>
+    <div class="kosong" id="kosong" hidden><Ikon nama="search-x" ukuran={32} /><p>Tidak ada yang cocok. Kurangi filternya, atau coba kata bahasa Inggris.</p></div>
+    <p class="redup catatan"><Ikon nama="clock" ukuran={15} /><span>Diperbarui <span id="dibuat">–</span>. Konten dewasa, judi, pembajakan, dan alat serangan disaring otomatis. <a href={situs.lapor}>Laporkan</a> kalau ada yang lolos.</span></p>
+  </article>
+  <template id="contoh-baris"><li><div class="isi-baris"><h2><a data-isi="nama" target="_blank" rel="noopener nofollow" data-buka-repo></a></h2><p data-isi="deskripsi"></p><ul class="ciri"><li><Ikon nama="tag" ukuran={15} /><span data-isi="golongan"></span></li><li data-isi="kode"><Ikon nama="code" ukuran={15} /><span></span></li><li data-isi="lisensi"><Ikon nama="scale" ukuran={15} /><span></span></li><li class="awas" data-isi="usia"><Ikon nama="triangle-alert" ukuran={15} /><span></span></li><li><a class="ke-panduan" data-isi="panduan"><Ikon nama="book-open" ukuran={15} />Ada panduan Indonesia</a></li></ul></div><span class="bintang"><Ikon nama="star" ukuran={16} label="Bintang" /><span data-isi="bintang"></span></span></li></template>
+  <script type="application/json" id="data-lokal" is:inline set:html={JSON.stringify(lokal).replace(/</g, '\\u003c')}></script>
+  <script>import '../scripts/jelajah.js';</script>
+</Dasar>

@@ -55,3 +55,7 @@ test('indeks dipecah per tingkat dan skill salinan dihitung sekali', async () =>
   assert.equal(meta.disaring, 1);
   assert.equal(JSON.parse(berkas['sumber.json']).length, 2);
 });
+test('kata Indonesia dicari bersama padanannya', async () => {
+  const { uraikan } = await import('../src/scripts/sinonim.js');
+  assert.deepEqual(uraikan('Potong  video'), [['potong', 'cut', 'trim', 'crop'], ['video']]);
+});
