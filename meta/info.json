@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "announcements": [
+    {
+      "id": "2026-12-23-selamat-datang",
+      "type": "info",
+      "title": "Selamat datang di Pustaka Repo",
+      "body": "Punya repo andalan? Bagikan lewat tombol Tambah repo supaya orang lain ikut terbantu.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/cara-menambahkan/",
+      "date": "2026-12-23",
+      "pinned": false
+    }
+  ],
+  "donation": {
+    "saweria": "https://saweria.co/pixeldev",
+    "trakteer": "",
+    "github": "",
+    "message": "Pustaka Repo gratis, tanpa iklan, dan open source. Kalau terbantu, traktir kopi pengembangnya."
+  }
+}

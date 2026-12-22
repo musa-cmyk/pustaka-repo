@@ -1,0 +1,39 @@
+name: Kiriman
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions: {}
+jobs:
+  periksa:
+    if: github.event.action != 'labeled' || (github.event.sender.login == github.repository_owner && contains(fromJSON('["setuju", "tolak", "buat-panduan"]'), github.event.label.name))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write }
+    concurrency: { group: "kiriman-${{ github.event.issue.number }}", cancel-in-progress: false }
+    outputs:
+      terbit: ${{ steps.robot.outputs.terbit }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: robot
+        run: node scripts/kiriman.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - if: steps.robot.outputs.terbit == 'true'
+        run: bash scripts/simpan.sh "Tambah repo dari kiriman #$NOMOR"
+        env:
+          NOMOR: ${{ github.event.issue.number }}
+      - if: steps.robot.outputs.terbit == 'true'
+        run: node scripts/kiriman.mjs selesai
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.robot.outputs.slug }}
+  terbitkan:
+    needs: periksa
+    if: needs.periksa.outputs.terbit == 'true'
+    permissions: { contents: write, issues: write, pages: write, id-token: write }
+    uses: ./.github/workflows/terbit.yml

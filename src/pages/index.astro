@@ -1,0 +1,54 @@
+---
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { daftar, diperiksa, formatAngka, formatTanggal, kategori } from '../lib/data.mjs';
+import situs from '../situs.mjs';
+const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
+---
+<Dasar>
+  <section class="wadah pembuka">
+    <h1>Cari repo yang tepat, langsung dari raknya.</h1>
+    <p>{daftar.length} repo GitHub pilihan, dengan penjelasan dan panduan berbahasa Indonesia.</p>
+    <form class="cari" role="search" id="form-cari">
+      <Ikon nama="search" />
+      <input id="cari" type="search" name="q" placeholder="Misalnya: potong video" aria-label="Cari repo atau kebutuhan" autocomplete="off" />
+    </form>
+  </section>
+  <section class="rak" aria-label="Kategori">
+    <div class="buku-buku" role="group" aria-label="Pilih kategori">
+      <button class="buku" type="button" data-kategori="" aria-pressed="true"><Ikon nama="library-big" /><span>Semua</span><small>{daftar.length}</small></button>
+      {kategori.map((k) => <button class="buku" type="button" data-kategori={k.id} aria-pressed="false"><Ikon nama={k.ikon} /><span>{k.nama}</span><small>{jumlah(k.id)}</small></button>)}
+    </div>
+  </section>
+  <section class="wadah koleksi">
+    <div class="kepala-daftar">
+      <h2 id="judul-daftar" aria-live="polite">Semua repo</h2>
+      <label>Urutkan <select id="urut"><option value="populer">Terpopuler</option><option value="baru">Terbaru ditambahkan</option><option value="segar">Terakhir diperbarui</option></select></label>
+    </div>
+    <ol class="daftar" id="daftar">
+      {daftar.map((r, i) => (
+        <li data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
+          <span class="nomor" aria-hidden="true">{i + 1}</span>
+          <div class="isi-baris">
+            <h3><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h3>
+            <p>{r.deskripsi}</p>
+            <ul class="ciri">
+              <li><Ikon nama={r.kat.ikon} ukuran={15} />{r.kat.nama}</li>
+              {r.panduan && <li><Ikon nama="book-open" ukuran={15} />Ada panduan</li>}
+              {r.peringatan.map((p) => <li class="awas"><Ikon nama={p.ikon} ukuran={15} />{p.teks}</li>)}
+            </ul>
+          </div>
+          <span class="bintang" title="Bintang di GitHub"><Ikon nama="star" ukuran={16} label="Bintang" />{formatAngka(r.bintang)}</span>
+          <a class="tombol-ikon ke-github" href={r.url} target="_blank" rel="noopener" data-buka-repo aria-label={`Buka ${r.judul} di GitHub`} title="Buka di GitHub"><Ikon nama="external-link" ukuran={18} /></a>
+        </li>
+      ))}
+    </ol>
+    <div class="kosong" id="kosong" hidden>
+      <Ikon nama="search-x" ukuran={32} />
+      <p>Belum ada repo yang cocok. Tahu repo yang pas?</p>
+      <a class="tombol utama" href={situs.tambah}><Ikon nama="plus" ukuran={18} />Tambah repo</a>
+    </div>
+    <p class="redup catatan"><Ikon nama="clock" ukuran={15} />{diperiksa ? `Jumlah bintang diperbarui ${formatTanggal(diperiksa)}.` : 'Jumlah bintang sedang disiapkan.'}</p>
+  </section>
+  <script>import '../scripts/beranda.js';</script>
+</Dasar>

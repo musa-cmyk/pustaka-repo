@@ -1,0 +1,40 @@
+---
+import Ikon from '../../components/Ikon.astro';
+import Dasar from '../../layouts/Dasar.astro';
+import { daftar, formatAngka, formatTanggal } from '../../lib/data.mjs';
+import { jadikanHtml } from '../../lib/panduan.mjs';
+import situs from '../../situs.mjs';
+export const getStaticPaths = () => daftar.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+const { r } = Astro.props;
+---
+<Dasar judul={r.judul} deskripsi={r.deskripsi}>
+  <article class="wadah detail">
+    <a class="kembali" href={`${situs.dasar}?kategori=${r.kategori}`}><Ikon nama="arrow-left" ukuran={18} />{r.kat.nama}</a>
+    <header>
+      <span class="lambang-kategori"><Ikon nama={r.kat.ikon} ukuran={30} /></span>
+      <h1>{r.judul}</h1>
+      <p class="pengantar">{r.deskripsi}</p>
+      <a class="tombol utama besar" href={r.url} target="_blank" rel="noopener" data-buka-repo><Ikon nama="external-link" ukuran={18} />Buka di GitHub</a>
+    </header>
+    {r.peringatan.map((p) => <p class="kotak-awas"><Ikon nama={p.ikon} /><span><strong>{p.teks}.</strong> {p.arti}</span></p>)}
+    <div class="dua-kolom">
+      <div class="prosa">
+        {r.panduan
+          ? <Fragment set:html={jadikanHtml(r.panduan)} />
+          : <><h3>Panduan belum tersedia</h3><p>Baca dulu <a href={`${r.url}#readme`} target="_blank" rel="noopener">README aslinya</a>. Kalau kamu sudah paham cara memakainya, <a href={situs.lapor}>kirim panduan singkat</a> untuk repo ini.</p></>}
+      </div>
+      <aside class="keterangan">
+        <dl>
+          <div><dt><Ikon nama="star" ukuran={17} />Bintang</dt><dd>{formatAngka(r.bintang)}</dd></div>
+          <div><dt><Ikon nama="scale" ukuran={17} />Lisensi</dt><dd>{r.diperbarui ? r.lisensi ?? 'Tidak ada' : 'Belum tercatat'}</dd></div>
+          <div><dt><Ikon nama="clock" ukuran={17} />Diperbarui</dt><dd>{formatTanggal(r.diperbarui)}</dd></div>
+          {r.bahasa && <div><dt><Ikon nama="code" ukuran={17} />Bahasa kode</dt><dd>{r.bahasa}</dd></div>}
+          <div><dt><Ikon nama="book-marked" ukuran={17} />Alamat repo</dt><dd class="patah">{r.repo}</dd></div>
+          <div><dt><Ikon nama="user" ukuran={17} />Dikirim oleh</dt><dd><a href={`https://github.com/${r.pengirim}`} rel="nofollow noopener">{r.pengirim}</a></dd></div>
+        </dl>
+        <p class="redup">Tercantum di sini bukan jaminan keamanan. Periksa sumbernya sebelum memasang apa pun.</p>
+        <a class="tautan-ikon" href={situs.lapor}><Ikon nama="flag" ukuran={16} />Laporkan repo ini</a>
+      </aside>
+    </div>
+  </article>
+</Dasar>

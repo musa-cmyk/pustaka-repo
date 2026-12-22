@@ -1,0 +1,24 @@
+name: Laporkan atau perbaiki
+description: Laporkan repo bermasalah, perbaiki keterangan, atau kirim panduan.
+title: "Laporan: "
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repo yang dimaksud
+      placeholder: Nama atau link repo
+    validations:
+      required: true
+  - type: dropdown
+    id: jenis
+    attributes:
+      label: Jenis laporan
+      options: [Berbahaya atau mencurigakan, Keterangan salah, Kategori kurang tepat, Kirim panduan, Lainnya]
+    validations:
+      required: true
+  - type: textarea
+    id: isi
+    attributes:
+      label: Penjelasan
+    validations:
+      required: true

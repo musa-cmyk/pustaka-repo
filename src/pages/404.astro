@@ -1,0 +1,6 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Ikon from '../components/Ikon.astro';
+import situs from '../situs.mjs';
+---
+<Dasar judul="Halaman tidak ditemukan"><article class="wadah sempit"><h1>Halaman ini tidak ada di rak.</h1><p class="pengantar">Repo-nya mungkin sudah dihapus atau alamatnya salah.</p><a class="tombol utama besar" href={situs.dasar}><Ikon nama="library-big" ukuran={18} />Kembali ke pustaka</a></article></Dasar>

@@ -1,0 +1,25 @@
+---
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import situs from '../situs.mjs';
+const langkah = [
+  ['link', 'Tempel link repo', 'Buka formulir, tempel link GitHub-nya, lalu pilih kategori. Kamu perlu masuk ke akun GitHub.'],
+  ['message-square-text', 'Jelaskan dengan bahasamu', 'Tulis deskripsi singkat dan panduan kalau bisa. Keduanya boleh dikosongkan.'],
+  ['scan-search', 'Link diperiksa otomatis', 'Kalau repo sudah ada atau link-nya salah, kamu langsung mendapat balasan. Edit kiriman untuk memperbaikinya.'],
+  ['check', 'Menunggu persetujuan', 'Setelah disetujui pengelola, repo tampil di sini beberapa menit kemudian.'],
+];
+---
+<Dasar judul="Cara menambahkan repo" deskripsi="Bagikan repo GitHub andalanmu ke Pustaka Repo.">
+  <article class="wadah sempit">
+    <h1>Bagikan repo andalanmu</h1>
+    <p class="pengantar">Siapa pun boleh menambahkan, dan repo-nya tidak harus buatanmu.</p>
+    <ol class="langkah">{langkah.map(([ikon, judul, isi]) => <li><span><Ikon nama={ikon} ukuran={22} /></span><div><h2>{judul}</h2><p>{isi}</p></div></li>)}</ol>
+    <a class="tombol utama besar" href={situs.tambah}><Ikon nama="plus" ukuran={18} />Buka formulir</a>
+    <section class="prosa pisah">
+      <h2>Yang bisa diterima</h2>
+      <ul><li>Repo publik di GitHub yang jelas kegunaannya.</li><li>Bukan repo berisi malware, aplikasi bajakan, atau materi yang melanggar hukum.</li><li>Deskripsi dan panduan ditulis dengan kata-katamu sendiri, dan boleh dipakai ulang dengan lisensi CC BY-SA 4.0.</li></ul>
+      <h2>Pasang di layar utama</h2>
+      <p>Di Android atau laptop, tekan <strong>Pasang aplikasi</strong> di bagian bawah halaman, atau pilih menu pasang di browser. Di iPhone, buka dengan Safari, tekan tombol Bagikan, lalu pilih <strong>Tambah ke Layar Utama</strong>.</p>
+    </section>
+  </article>
+</Dasar>

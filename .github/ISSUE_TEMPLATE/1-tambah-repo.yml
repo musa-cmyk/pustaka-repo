@@ -1,0 +1,36 @@
+name: Tambah repo
+description: Bagikan repo GitHub andalanmu ke pustaka.
+title: "Tambah repo"
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link repo
+      placeholder: https://github.com/pemilik/nama-repo
+    validations:
+      required: true
+  - type: dropdown
+    id: kategori
+    attributes:
+      label: Kategori
+      options: [Video, Gambar & Desain, Audio, AI, Pendidikan, Aplikasi Android, Aplikasi Desktop, Web, Otomasi, Lainnya]
+    validations:
+      required: true
+  - type: textarea
+    id: deskripsi
+    attributes:
+      label: Deskripsi bahasa Indonesia
+      description: Satu kalimat tentang kegunaannya. Boleh dikosongkan.
+      placeholder: Memotong video tanpa menurunkan kualitas.
+  - type: textarea
+    id: panduan
+    attributes:
+      label: Panduan
+      description: "Boleh dikosongkan. Isi yang membantu: untuk apa, cocok untuk siapa, cara memasang, dan cara memakai."
+  - type: checkboxes
+    id: persetujuan
+    attributes:
+      label: Persetujuan
+      options:
+        - label: Tulisan ini buatanku sendiri dan boleh dipakai ulang dengan lisensi CC BY-SA 4.0.
+          required: true
