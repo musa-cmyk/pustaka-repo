@@ -1,1 +1,19 @@
-{}
+{
+"audacity__audacity": {"2026-12-22":19425},
+"excalidraw__excalidraw": {"2026-12-22":137880},
+"genymobile__scrcpy": {"2026-12-22":158857},
+"handbrake__handbrake": {"2026-12-22":25496},
+"localsend__localsend": {"2026-12-22":105604},
+"mifi__lossless-cut": {"2026-12-22":47432},
+"musa-cmyk__ambilin": {"2026-12-22":0},
+"musa-cmyk__artiin": {"2026-12-22":0},
+"musa-cmyk__konverta": {"2026-12-22":0},
+"n8n-io__n8n": {"2026-12-22":214982},
+"obsproject__obs-studio": {"2026-12-22":81469},
+"ollama__ollama": {"2026-12-22":191069},
+"openai__whisper": {"2026-12-22":115343},
+"remotion-dev__remotion": {"2026-12-22":80939},
+"scratchfoundation__scratch-editor": {"2026-12-22":337},
+"upscayl__upscayl": {"2026-12-22":54731},
+"withastro__astro": {"2026-12-22":64814}
+}

@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T18:14:26.314Z",
+  "diperiksa": "2026-12-22T18:16:08.870Z",
   "repo": {
     "audacity__audacity": {
       "nama": "audacity/audacity",
@@ -167,7 +167,7 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:10:16Z"
+      "diperbarui": "2026-12-22T18:15:14Z"
     },
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
