@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-22T18:08:59.116Z",
+  "diperiksa": "2026-12-22T18:14:26.314Z",
   "repo": {
     "audacity__audacity": {
       "nama": "audacity/audacity",
@@ -75,7 +75,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 105603,
+      "bintang": 105604,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -116,7 +116,7 @@
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-22T17:39:35Z"
+      "diperbarui": "2026-12-22T18:09:50Z"
     },
     "musa-cmyk__artiin": {
       "nama": "musa-cmyk/artiin",
@@ -167,7 +167,7 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T18:06:54Z"
+      "diperbarui": "2026-12-22T18:10:16Z"
     },
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
@@ -229,7 +229,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 80937,
+      "bintang": 80939,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
