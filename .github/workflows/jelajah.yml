@@ -1,11 +1,8 @@
-name: Perbarui indeks Jelajah
+name: Kumpulkan repo dan skill
 on:
   schedule:
     - cron: "41 18 * * 6" # Minggu 01.41 WIB
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["scripts/jelajah/**", ".github/workflows/jelajah.yml"]
 permissions: {}
 concurrency: { group: jelajah, cancel-in-progress: false }
 jobs:
@@ -19,18 +16,14 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: node scripts/jelajah/jalankan.mjs jelajah
+      - run: node scripts/jelajah/jalankan.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Simpan sebagai berkas rilis
-        run: |
-          tar -czf jelajah.tar.gz jelajah
-          gh release view data-jelajah >/dev/null 2>&1 || gh release create data-jelajah --title "Data indeks Jelajah" --notes "Diperbarui otomatis oleh robot setiap minggu. Dipakai saat situs dibangun."
-          gh release upload data-jelajah jelajah.tar.gz --clobber
+      - run: gh release upload data-jelajah mentah.json.gz --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-  terbitkan:
+  olah:
     needs: kumpulkan
     permissions: { contents: write, issues: write, pages: write, id-token: write }
-    uses: ./.github/workflows/terbit.yml
+    uses: ./.github/workflows/olah.yml

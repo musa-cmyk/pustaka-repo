@@ -1,0 +1,89 @@
+name: Terjemahkan dan susun indeks
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/jelajah/olah.mjs", "scripts/jelajah/susun.mjs", "scripts/jelajah/golongan.mjs", "scripts/jelajah/bidang.mjs", "scripts/jelajah/terjemah.py", ".github/workflows/olah.yml"]
+  workflow_dispatch:
+  workflow_call:
+permissions: {}
+concurrency: { group: olah-indeks, cancel-in-progress: false }
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Ambil data mentah dan terjemahan lama
+        run: |
+          gh release download data-jelajah -p mentah.json.gz || { gh release download data-jelajah -p jelajah.tar.gz && tar -xzf jelajah.tar.gz; }
+          gh release download data-jelajah -p terjemahan.json.gz || echo "Belum ada terjemahan."
+          node scripts/jelajah/olah.mjs siapkan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - uses: actions/upload-artifact@v4
+        with: { name: teks-simpanan, path: simpanan.json, retention-days: 1 }
+      - uses: actions/upload-artifact@v4
+        with: { name: teks-asli, path: teks.json, retention-days: 1 }
+  terjemah:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: {}
+    strategy:
+      fail-fast: false
+      matrix: { bagian: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v5
+        with: { pattern: "teks*", merge-multiple: true }
+      - id: model
+        uses: actions/cache@v4
+        with:
+          path: |
+            model-*
+            asal-*
+          key: model-terjemah-v1
+      - run: pip install -q ctranslate2 "transformers<5" sentencepiece sacremoses
+      - if: steps.model.outputs.cache-hit != 'true'
+        run: pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+      - run: python scripts/jelajah/terjemah.py teks.json simpanan.json "hasil-$BAGIAN.json" "$BAGIAN/8" 60
+        env:
+          BAGIAN: ${{ matrix.bagian }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "hasil-${{ matrix.bagian }}", path: "hasil-*.json", retention-days: 1 }
+  susun:
+    needs: [siapkan, terjemah]
+    if: ${{ !cancelled() && needs.siapkan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with: { pattern: "hasil-*", merge-multiple: true, path: hasil }
+      - run: |
+          gh release download data-jelajah -p mentah.json.gz || { gh release download data-jelajah -p jelajah.tar.gz && tar -xzf jelajah.tar.gz; }
+          gh release download data-jelajah -p terjemahan.json.gz || echo "Belum ada terjemahan."
+          node scripts/jelajah/olah.mjs susun
+          tar -czf indeks.tar.gz indeks
+          gh release upload data-jelajah terjemahan.json.gz indeks.tar.gz --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+  terbitkan:
+    needs: susun
+    if: ${{ !cancelled() && needs.susun.result == 'success' }}
+    permissions: { contents: write, issues: write, pages: write, id-token: write }
+    uses: ./.github/workflows/terbit.yml

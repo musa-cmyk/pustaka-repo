@@ -5,3 +5,11 @@ public/jelajah/
 jelajah/
 !scripts/jelajah/
 jelajah.tar.gz
+indeks/
+public/indeks/
+mentah.json.gz
+terjemahan.json.gz
+teks.json
+simpanan.json
+hasil/
+__pycache__/

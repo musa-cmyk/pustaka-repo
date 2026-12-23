@@ -3,7 +3,7 @@ import test from 'node:test';
 import { kumpulkanRepo } from '../scripts/jelajah/cari.mjs';
 import { GOLONGAN, golongkan, layak } from '../scripts/jelajah/golongan.mjs';
 import { bacaKepala, kumpulkanSkill } from '../scripts/jelajah/skill.mjs';
-import { susun } from '../scripts/jelajah/susun.mjs';
+import { daftarTeks, saring, susun } from '../scripts/jelajah/susun.mjs';
 
 const buat = (id, bintang, ubah = {}) => ({ id, full_name: `o/r${id}`, description: 'A tool', stargazers_count: bintang, language: 'Go', license: { spdx_id: 'MIT' }, pushed_at: '2026-12-01T00:00:00Z', created_at: `${2010 + (id % 15)}-05-01`, topics: [], archived: false, private: false, ...ubah });
 
@@ -46,14 +46,26 @@ test('kepala SKILL.md dibaca dalam berbagai bentuk', () => {
   assert.equal(bacaKepala('---\ndescription: a <script>x</script> b\n---\n').deskripsi, 'a x b');
   assert.deepEqual(bacaKepala('tanpa kepala'), { nama: '', deskripsi: '' });
 });
-test('indeks dipecah per tingkat dan skill salinan dihitung sekali', async () => {
-  const repo = [buat(1, 30000, { full_name: 'a/skills' }), buat(2, 1200, { full_name: 'b/skills' }), buat(3, 6000), buat(4, 9000, { description: 'porn' })];
-  const skill = await kumpulkanSkill({ repo, catat: () => {}, baca: async (n) => (n === 'a/skills' ? [{ nama: 'pdf', folder: 'pdf', deskripsi: 'Read PDF' }] : [{ nama: 'pdf', folder: 'x/pdf', deskripsi: 'Read PDF' }, { nama: 'seo', folder: 'seo', deskripsi: 'SEO audit' }]) });
-  const { berkas, meta } = susun({ repo, skill });
-  assert.deepEqual(meta.repo.map((p) => p.jumlah), [1, 0, 1, 0, 0, 1]);
-  assert.deepEqual(meta.skill.map((p) => p.jumlah), [1, 0, 1]);
+const mentah = {
+  dibuat: '2026-12-23T00:00:00Z',
+  repo: [['a/skills', 30000, 'Agent skills for Claude', [], null, 'MIT', '2026-12-01', false], ['b/potong', 1200, 'Video cutter', ['video'], 'Go', null, '2026-12-01', false], ['c/ada', 9000, 'Video app', [], 'Go', 'MIT', '2026-12-01', false], ['d/x', 5000, 'porn', [], null, null, '2026-12-01', false]],
+  skill: [['a/skills', 30000, '2026-12-01', [['pdf', 'pdf', 'Read PDF']]], ['b/potong', 1200, '2026-12-01', [['pdf', 'x/pdf', 'Read PDF'], ['seo', 'seo', 'SEO audit']]], ['d/x', 5000, '2026-12-01', [['lain', 'l', 'Other']]]],
+};
+test('indeks disusun per kategori, tanpa repo pilihan, terlarang, dan skill salinan', () => {
+  const bersih = saring(mentah, new Set(['c/ada']));
+  assert.deepEqual(daftarTeks(bersih), ['Agent skills for Claude', 'Video cutter', 'Read PDF', 'SEO audit']);
+  const { berkas, meta } = susun(bersih, { 'Video cutter': 'Pemotong video', 'Read PDF': '' });
   assert.equal(meta.disaring, 1);
-  assert.equal(JSON.parse(berkas['sumber.json']).length, 2);
+  assert.deepEqual(meta.kategori.filter((k) => k.total).map((k) => [k.id, k.total, k.jumlah]), [['skill', 1, 0], ['video', 1, 1]]);
+  assert.deepEqual(JSON.parse(berkas['repo-video.json'])[0].slice(0, 4), ['b/potong', 1200, 'Pemotong video', 'Video cutter']);
+  assert.equal(JSON.parse(berkas['repo-atas.json'])[0][0], 'a/skills');
+  assert.equal(meta.bidang.reduce((n, b) => n + b.jumlah, 0), 2);
+  assert.equal(meta.diterjemahkan, 25);
+});
+test('kategori indeks sama dengan rak di situs', async () => {
+  const { readFileSync } = await import('node:fs');
+  const rak = JSON.parse(readFileSync(new URL('../data/kategori.json', import.meta.url), 'utf8')).map((k) => k.id);
+  assert.deepEqual(GOLONGAN.map(([id]) => id).sort(), rak.sort());
 });
 test('kata Indonesia dicari bersama padanannya', async () => {
   const { uraikan } = await import('../src/scripts/sinonim.js');

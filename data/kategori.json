@@ -5,9 +5,14 @@
   { "id": "ai", "nama": "AI", "ikon": "sparkles" },
   { "id": "skill", "nama": "Skill AI", "ikon": "wand-sparkles" },
   { "id": "pendidikan", "nama": "Pendidikan", "ikon": "graduation-cap" },
-  { "id": "android", "nama": "Aplikasi Android", "ikon": "smartphone" },
+  { "id": "android", "nama": "Aplikasi HP", "ikon": "smartphone" },
   { "id": "desktop", "nama": "Aplikasi Desktop", "ikon": "monitor" },
   { "id": "web", "nama": "Web", "ikon": "globe" },
   { "id": "otomasi", "nama": "Otomasi", "ikon": "workflow" },
+  { "id": "game", "nama": "Game", "ikon": "gamepad-2" },
+  { "id": "keamanan", "nama": "Keamanan", "ikon": "shield-check" },
+  { "id": "data", "nama": "Data & Database", "ikon": "database" },
+  { "id": "server", "nama": "Server & Jaringan", "ikon": "server" },
+  { "id": "pemrograman", "nama": "Pemrograman", "ikon": "code" },
   { "id": "lainnya", "nama": "Lainnya", "ikon": "shapes" }
 ]

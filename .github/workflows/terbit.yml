@@ -26,9 +26,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: bash scripts/simpan.sh "Perbarui statistik repo"
-      - name: Ambil indeks Jelajah
+      - name: Ambil indeks repo dan skill
         run: |
-          if gh release download data-jelajah -p jelajah.tar.gz; then tar -xzf jelajah.tar.gz -C public; else echo "Indeks belum ada."; fi
+          if gh release download data-jelajah -p indeks.tar.gz; then tar -xzf indeks.tar.gz -C public; elif gh release download data-jelajah -p jelajah.tar.gz; then tar -xzf jelajah.tar.gz -C public; else echo "Indeks belum ada."; fi
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
