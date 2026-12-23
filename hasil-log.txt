@@ -1,0 +1,20 @@
+{'en': 2019, 'zh': 192} sudah ada 0
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  7.80it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 19.53it/s]Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  2.39it/s]
+Traceback (most recent call last):
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 83, in <module>
+    main()
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 66, in main
+    en = Penerjemah("en")
+         ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 40, in __init__
+    asal = siapkan(nama, f"asal-{kode}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 30, in siapkan
+    bobot = torch.load(f"{tujuan}/pytorch_model.bin", map_location="cpu", weights_only=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/serialization.py", line 1621, in load
+    return _legacy_load(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/serialization.py", line 1653, in _legacy_load
+    raise pickle.UnpicklingError(
+_pickle.UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with ``weights_only=False`` and re-save it with ``torch.save``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
