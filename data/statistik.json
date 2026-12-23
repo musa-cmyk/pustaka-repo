@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-23T01:08:39.689Z",
+  "diperiksa": "2026-12-23T01:10:41.723Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -151,7 +151,7 @@
     "anthropics__claude-code": {
       "nama": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "bintang": 160144,
+      "bintang": 160145,
       "bahasa": "TypeScript",
       "lisensi": null,
       "topik": [],
@@ -290,7 +290,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 348867,
+      "bintang": 348868,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -506,7 +506,7 @@
     "comfy-org__comfyui": {
       "nama": "Comfy-Org/ComfyUI",
       "url": "https://github.com/Comfy-Org/ComfyUI",
-      "bintang": 152560,
+      "bintang": 152561,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -755,7 +755,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 223131,
+      "bintang": 223132,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -976,7 +976,7 @@
         "vector-graphics"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-23T00:56:50Z"
+      "diperbarui": "2026-12-23T01:10:00Z"
     },
     "h5bp__html5-boilerplate": {
       "nama": "h5bp/html5-boilerplate",
@@ -1741,7 +1741,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 355458,
+      "bintang": 355457,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -2065,7 +2065,7 @@
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-23T01:04:08Z"
+      "diperbarui": "2026-12-23T01:09:36Z"
     },
     "musa-cmyk__artiin": {
       "nama": "musa-cmyk/artiin",
@@ -2193,7 +2193,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 167346,
+      "bintang": 167350,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2295,7 +2295,7 @@
     "node-red__node-red": {
       "nama": "node-red/node-red",
       "url": "https://github.com/node-red/node-red",
-      "bintang": 24010,
+      "bintang": 24011,
       "bahasa": "JavaScript",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -2443,7 +2443,7 @@
     "open-webui__open-webui": {
       "nama": "open-webui/open-webui",
       "url": "https://github.com/open-webui/open-webui",
-      "bintang": 161770,
+      "bintang": 161771,
       "bahasa": "Svelte",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2785,7 +2785,7 @@
     "rikkaapps__shizuku": {
       "nama": "RikkaApps/Shizuku",
       "url": "https://github.com/RikkaApps/Shizuku",
-      "bintang": 37553,
+      "bintang": 37554,
       "bahasa": "Kotlin",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -2923,7 +2923,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 556937,
+      "bintang": 556938,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3061,7 +3061,7 @@
     "sumatrapdfreader__sumatrapdf": {
       "nama": "sumatrapdfreader/sumatrapdf",
       "url": "https://github.com/sumatrapdfreader/sumatrapdf",
-      "bintang": 18328,
+      "bintang": 18329,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3415,7 +3415,7 @@
     "usememos__memos": {
       "nama": "usememos/memos",
       "url": "https://github.com/usememos/memos",
-      "bintang": 65248,
+      "bintang": 65247,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -3440,7 +3440,7 @@
     "ventoy__ventoy": {
       "nama": "ventoy/Ventoy",
       "url": "https://github.com/ventoy/Ventoy",
-      "bintang": 82242,
+      "bintang": 82243,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3604,7 +3604,7 @@
     "withastro__astro": {
       "nama": "withastro/astro",
       "url": "https://github.com/withastro/astro",
-      "bintang": 64821,
+      "bintang": 64822,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
