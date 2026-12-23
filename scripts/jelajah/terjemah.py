@@ -94,6 +94,11 @@ def mutu(asal, hasil):
     return not sama or len(sama & set(kata(hasil))) / len(sama) < 0.6
 
 
+def nama_utuh(asal, hasil):
+    """Nama produk di teks Mandarin harus selamat melewati dua kali terjemahan."""
+    return not CJK.search(asal) or all(k in hasil.lower() for k in penting(asal))
+
+
 def main():
     berkas_teks, berkas_simpanan, berkas_hasil = sys.argv[1:4]
     bagian, jumlah = map(int, (sys.argv[4] if len(sys.argv) > 4 else "0/1").split("/"))
@@ -101,7 +106,7 @@ def main():
     simpanan = json.load(open(berkas_simpanan, encoding="utf8")) if os.path.exists(berkas_simpanan) else {}
     antrean = {"en": [], "zh": []}
     for t in json.load(open(berkas_teks, encoding="utf8")):
-        if not simpanan.get(t) and bahasa(t):
+        if bahasa(t) and not (simpanan.get(t) and nama_utuh(t, simpanan[t])):
             antrean[bahasa(t)].append(t)
     antrean = {k: v[bagian::jumlah] for k, v in antrean.items()}
     print({k: len(v) for k, v in antrean.items()}, "sudah ada", len(simpanan), flush=True)
@@ -123,7 +128,7 @@ def main():
                     ditolak = []
                     for (a, p), h in zip(sisa, en([p for _, p in sisa], teliti) if sisa else []):
                         h = rapikan(h)
-                        lolos = mutu(p, h)
+                        lolos = mutu(p, h) and nama_utuh(a, h)
                         baru[a] = (h.rstrip(" ,.;:-") + "\u2026" if a.endswith("\u2026") else h) if lolos else ""
                         if not lolos:
                             ditolak.append((a, p))
