@@ -1,0 +1,68 @@
+{'en': 2019, 'zh': 192} sudah ada 0
+`torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/modeling_utils.py", line 526, in load_state_dict
+    return torch.load(
+           ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/serialization.py", line 1621, in load
+    return _legacy_load(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/serialization.py", line 1653, in _legacy_load
+    raise pickle.UnpicklingError(
+_pickle.UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with ``weights_only=False`` and re-save it with ``torch.save``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/modeling_utils.py", line 535, in load_state_dict
+    if f.read(7) == "version":
+       ^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/bin/ct2-transformers-converter", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ctranslate2/converters/transformers.py", line 4421, in main
+    converter.convert_from_args(args)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ctranslate2/converters/converter.py", line 50, in convert_from_args
+    return self.convert(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ctranslate2/converters/transformers.py", line 161, in convert
+    output_dir = super().convert(
+                 ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ctranslate2/converters/converter.py", line 89, in convert
+    model_spec = self._load()
+                 ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ctranslate2/converters/transformers.py", line 225, in _load
+    model = self.load_model(
+            ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ctranslate2/converters/transformers.py", line 252, in load_model
+    return model_class.from_pretrained(model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5316, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/modeling_utils.py", line 547, in load_state_dict
+    raise OSError(
+OSError: Unable to load weights from pytorch checkpoint file for '/home/runner/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-en-id/snapshots/6e4c52d61a6b16fe3509b0267cbfec65011b860b/pytorch_model.bin' at '/home/runner/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-en-id/snapshots/6e4c52d61a6b16fe3509b0267cbfec65011b860b/pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True.
+Traceback (most recent call last):
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 72, in <module>
+    main()
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 55, in main
+    en = Penerjemah("en")
+         ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pustaka-repo/pustaka-repo/scripts/jelajah/terjemah.py", line 30, in __init__
+    subprocess.run(["ct2-transformers-converter", "--model", nama, "--output_dir", dir_model, "--quantization", "int8", "--force"], check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ct2-transformers-converter', '--model', 'Helsinki-NLP/opus-mt-en-id', '--output_dir', 'model-en', '--quantization', 'int8', '--force']' returned non-zero exit status 1.
