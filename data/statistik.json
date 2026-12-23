@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-23T01:10:41.723Z",
+  "diperiksa": "2026-12-23T01:12:42.791Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -368,7 +368,7 @@
     "blader__humanizer": {
       "nama": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
-      "bintang": 83596,
+      "bintang": 83597,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1067,7 +1067,7 @@
     "home-assistant__core": {
       "nama": "home-assistant/core",
       "url": "https://github.com/home-assistant/core",
-      "bintang": 93120,
+      "bintang": 93121,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1467,7 +1467,7 @@
     "langchain-ai__langchain": {
       "nama": "langchain-ai/langchain",
       "url": "https://github.com/langchain-ai/langchain",
-      "bintang": 151110,
+      "bintang": 151111,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1784,7 +1784,7 @@
     "microsoft__generative-ai-for-beginners": {
       "nama": "microsoft/generative-ai-for-beginners",
       "url": "https://github.com/microsoft/generative-ai-for-beginners",
-      "bintang": 125844,
+      "bintang": 125845,
       "bahasa": "Jupyter Notebook",
       "lisensi": "MIT",
       "topik": [
@@ -2193,7 +2193,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 167350,
+      "bintang": 167351,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2474,7 +2474,7 @@
       "lisensi": "Apache-2.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-23T00:15:14Z"
+      "diperbarui": "2026-12-23T01:12:50Z"
     },
     "openai__whisper": {
       "nama": "openai/whisper",
@@ -2761,7 +2761,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 80987,
+      "bintang": 80988,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2795,7 +2795,7 @@
     "rustdesk__rustdesk": {
       "nama": "rustdesk/rustdesk",
       "url": "https://github.com/rustdesk/rustdesk",
-      "bintang": 137008,
+      "bintang": 137009,
       "bahasa": "Rust",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2923,7 +2923,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 556938,
+      "bintang": 556939,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3375,7 +3375,7 @@
     "twbs__bootstrap": {
       "nama": "twbs/bootstrap",
       "url": "https://github.com/twbs/bootstrap",
-      "bintang": 175398,
+      "bintang": 175399,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
