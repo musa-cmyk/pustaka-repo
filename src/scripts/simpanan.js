@@ -1,3 +1,5 @@
+import { t } from './bahasa.js';
+
 /** Penyimpanan di perangkat pengunjung. Aman bila browser mematikannya. */
 export const simpanan = {
   baca(kunci, bawaan) { try { return JSON.parse(localStorage.getItem(`pustaka:${kunci}`)) ?? bawaan; } catch { return bawaan; } },
@@ -11,11 +13,11 @@ export function ubahFavorit(slug) {
 }
 export function tandaiFavorit() {
   const f = daftarFavorit();
-  for (const t of document.querySelectorAll('[data-favorit]')) {
-    const ada = f.includes(t.dataset.favorit);
-    t.setAttribute('aria-pressed', String(ada));
-    const teks = t.querySelector('span');
-    if (teks) teks.textContent = ada ? 'Tersimpan' : 'Simpan';
-    else t.title = ada ? 'Hapus dari favorit' : 'Simpan ke favorit';
+  for (const tombol of document.querySelectorAll('[data-favorit]')) {
+    const ada = f.includes(tombol.dataset.favorit);
+    tombol.setAttribute('aria-pressed', String(ada));
+    const teks = tombol.querySelector('span');
+    if (teks) teks.textContent = t(ada ? 'Tersimpan' : 'Simpan');
+    else tombol.title = t(ada ? 'Hapus dari favorit' : 'Simpan ke favorit');
   }
 }

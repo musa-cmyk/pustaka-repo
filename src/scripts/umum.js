@@ -1,3 +1,4 @@
+import { inggris, lokal, t } from './bahasa.js';
 import { simpanan, tandaiFavorit, ubahFavorit } from './simpanan.js';
 
 const { dasar, ajakan: batas } = document.body.dataset;
@@ -16,13 +17,13 @@ function gambarInfo() {
   const baru = semua.filter((i) => !dibaca.includes(i.id)).length;
   $('lencana').hidden = !baru;
   $('lencana').textContent = baru;
-  $('lonceng').setAttribute('aria-label', baru ? `Pemberitahuan, ${baru} belum dibaca` : 'Pemberitahuan');
+  $('lonceng').setAttribute('aria-label', baru ? t('Pemberitahuan, {} belum dibaca', baru) : t('Pemberitahuan'));
   if (!semua.length) return;
   $('daftar-info').replaceChildren(...semua.map((i) => {
     const kotak = elemen('article', '');
-    const waktu = elemen('time', new Date(`${i.date}T00:00:00`).toLocaleDateString('id-ID', { dateStyle: 'long' }));
-    kotak.append(elemen('h3', i.title), elemen('p', i.body), waktu);
-    if (/^https:\/\//.test(i.url ?? '')) kotak.append(Object.assign(elemen('a', 'Buka'), { href: i.url }));
+    const waktu = elemen('time', new Date(`${i.date}T00:00:00`).toLocaleDateString(lokal, { dateStyle: 'long' }));
+    kotak.append(elemen('h3', (inggris && i.en?.title) || i.title), elemen('p', (inggris && i.en?.body) || i.body), waktu);
+    if (/^https:\/\//.test(i.url ?? '')) kotak.append(Object.assign(elemen('a', t('Buka')), { href: i.url }));
     return kotak;
   }));
 }
@@ -49,6 +50,33 @@ ambilInfo().then(() => {
   gambarInfo();
   if (urutkan(info).some((i) => i.type === 'penting' && !simpanan.baca('dibaca', []).includes(i.id))) bukaPanel();
 });
+
+// Tema dan bahasa
+function namaiTema() {
+  const teks = t(document.documentElement.dataset.tema === 'gelap' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
+  $('tema').title = teks;
+  $('tema').setAttribute('aria-label', teks);
+}
+namaiTema();
+$('tema').addEventListener('click', () => {
+  const tema = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap';
+  simpanan.tulis('tema', tema);
+  dispatchEvent(new Event('tema'));
+  document.documentElement.dataset.tema = tema;
+  namaiTema();
+});
+const pilihBahasa = $('pilih-bahasa');
+for (const b of pilihBahasa.querySelectorAll('[data-bahasa]')) {
+  b.setAttribute('aria-pressed', String((b.dataset.bahasa === 'en') === inggris));
+  b.addEventListener('click', () => {
+    simpanan.tulis('bahasa', b.dataset.bahasa);
+    const alamat = new URL(location.href);
+    alamat.searchParams.delete('lang');
+    if (alamat.href === location.href) location.reload(); else location.replace(alamat);
+  });
+}
+document.addEventListener('click', (e) => { if (!pilihBahasa.contains(e.target)) pilihBahasa.open = false; });
+pilihBahasa.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pilihBahasa.open = false; pilihBahasa.querySelector('summary').focus(); } });
 
 // Favorit
 tandaiFavorit();

@@ -3,6 +3,7 @@ import '@fontsource-variable/red-hat-display/wght.css';
 import '@fontsource-variable/red-hat-text/wght.css';
 import '../styles/utama.css';
 import Ikon from '../components/Ikon.astro';
+import Bendera from '../components/Bendera.astro';
 import Lambang from '../components/Lambang.astro';
 import situs from '../situs.mjs';
 const { judul, deskripsi = situs.slogan, gambar = 'beranda' } = Astro.props;
@@ -26,8 +27,8 @@ const b = situs.dasar;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#081326" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F9FC" />
+    <script is:inline src={`${b}awal.js`}></script>
     <link rel="icon" href={`${b}favicon.ico`} sizes="32x32" />
     <link rel="icon" href={`${b}ikon/ikon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${b}ikon/apple-touch-icon.png`} />
@@ -42,8 +43,12 @@ const b = situs.dasar;
         <a class="tautan-nav" href={`${b}koleksi/`}>Koleksi</a>
         <a class="tautan-nav" href={`${b}skill/`}>Skill AI</a>
         <a class="tautan-nav" href={`${b}tentang/`}>Tentang</a>
-        <a class="tombol-ikon hanya-hp" href={`${b}skill/`} aria-label="Skill AI" title="Skill AI"><Ikon nama="wand-sparkles" /></a>
-        <a class="tombol-ikon" href={`${b}tentang/#dukung`} aria-label="Dukung pengembang" title="Dukung pengembang"><Ikon nama="coffee" /></a>
+        <a class="tombol-ikon tidak-di-hp" href={`${b}tentang/#dukung`} aria-label="Dukung pengembang" title="Dukung pengembang"><Ikon nama="coffee" /></a>
+        <details class="pilih-bahasa" id="pilih-bahasa">
+          <summary aria-label="Pilih bahasa" title="Pilih bahasa"><span class="bila-id"><Bendera kode="id" />ID</span><span class="bila-en"><Bendera kode="en" />EN</span></summary>
+          <div><button type="button" data-bahasa="id" lang="id"><Bendera kode="id" /><b>ID</b> Indonesia</button><button type="button" data-bahasa="en" lang="en"><Bendera kode="en" /><b>EN</b> English</button></div>
+        </details>
+        <button class="tombol-ikon" id="tema" type="button" aria-label="Ganti ke tema gelap" title="Ganti ke tema gelap"><span class="bila-terang"><Ikon nama="moon" /></span><span class="bila-gelap"><Ikon nama="sun" /></span></button>
         <button class="tombol-ikon" id="lonceng" type="button" aria-label="Pemberitahuan" title="Pemberitahuan"><Ikon nama="bell" /><span class="lencana" id="lencana" hidden></span></button>
         <a class="tombol utama" href={`${b}cara-menambahkan/`}><Ikon nama="plus" ukuran={18} /><span>Tambah repo</span></a>
       </nav>
@@ -55,6 +60,7 @@ const b = situs.dasar;
         <li><a href={`${b}koleksi/`}><Ikon nama="library-big" ukuran={16} />Koleksi</a></li>
         <li><a href={`${b}skill/`}><Ikon nama="wand-sparkles" ukuran={16} />Skill AI</a></li>
         <li><a href={`${b}tentang/`}><Ikon nama="info" ukuran={16} />Tentang</a></li>
+        <li><a href={`${b}tentang/#dukung`}><Ikon nama="coffee" ukuran={16} />Dukung</a></li>
         <li><a href={situs.lapor}><Ikon nama="flag" ukuran={16} />Laporkan masalah</a></li>
         <li><a href={situs.github}><Ikon nama="code" ukuran={16} />Kode sumber</a></li>
         <li><button id="pasang" type="button" hidden><Ikon nama="download" ukuran={16} />Pasang aplikasi</button></li>

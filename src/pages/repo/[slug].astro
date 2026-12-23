@@ -15,7 +15,7 @@ const masuk = koleksi.filter((k) => k.isi.some((i) => i.repo === r.slug));
     <header>
       <span class="lambang-kategori"><Ikon nama={r.kat.ikon} ukuran={30} /></span>
       <h1>{r.judul}</h1>
-      <p class="pengantar">{r.deskripsi}</p>
+      <p class="pengantar" data-en={r.asli || undefined}>{r.deskripsi}</p>
       <div class="tombol-tombol">
       <a class="tombol utama besar" href={r.url} target="_blank" rel="noopener" data-buka-repo><Ikon nama="external-link" ukuran={18} />Buka di GitHub</a>
       <button class="tombol besar" type="button" data-favorit={r.slug} aria-pressed="false"><Ikon nama="bookmark" ukuran={18} /><span>Simpan</span></button>
@@ -26,7 +26,7 @@ const masuk = koleksi.filter((k) => k.isi.some((i) => i.repo === r.slug));
     <div class="dua-kolom">
       <div class="prosa">
         {r.panduan
-          ? <Fragment set:html={jadikanHtml(r.panduan)} />
+          ? <><p class="kotak-awas" data-hanya="en" hidden><Ikon nama="languages" /><span><span>Panduan ini baru tersedia dalam bahasa Indonesia.</span> <a href={`${r.url}#readme`} target="_blank" rel="noopener">Baca README aslinya</a></span></p><div lang="id" class="panduan" set:html={jadikanHtml(r.panduan)} /></>
           : <><h3>Panduan belum tersedia</h3><p>Baca dulu <a href={`${r.url}#readme`} target="_blank" rel="noopener">README aslinya</a>. Kalau kamu sudah paham cara memakainya, <a href={situs.lapor}>kirim panduan singkat</a> untuk repo ini.</p></>}
         {r.skill.length > 0 && <><h3 id="skill">{r.skill.length} skill di dalamnya</h3><DaftarSkill r={r} /></>}
       </div>

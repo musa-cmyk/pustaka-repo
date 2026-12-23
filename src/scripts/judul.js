@@ -5,7 +5,7 @@ const kata = (k, i) => KHUSUS[k.toLowerCase()] ?? (/[A-Z]/.test(k) ? k : i > 0 &
 export const rapikanNama = (nama) => nama.replace(/[-_]+/g, ' ').trim().split(/\s+/).filter(Boolean).map(kata).join(' ') || nama;
 
 /** "mifi/lossless-cut" menjadi "Lossless Cut". Nama yang terlalu umum diberi nama pemiliknya. */
-export function judulRepo(alamat) {
+export function judulRepo(alamat, dari = 'dari') {
   const [pemilik, nama] = alamat.split('/');
-  return UMUM.has(nama.toLowerCase()) ? `${rapikanNama(nama)} dari ${pemilik}` : rapikanNama(nama);
+  return UMUM.has(nama.toLowerCase()) ? `${rapikanNama(nama)} ${dari} ${pemilik}` : rapikanNama(nama);
 }

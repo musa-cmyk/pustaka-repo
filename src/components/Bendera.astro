@@ -1,0 +1,6 @@
+---
+const { kode } = Astro.props;
+---
+<svg class="bendera" width="22" height="15" viewBox="0 0 60 40" aria-hidden="true">{kode === 'id'
+  ? <><path fill="#fff" d="M0 0h60v40H0z" /><path fill="#E0162B" d="M0 0h60v20H0z" /></>
+  : <><path fill="#012169" d="M0 0h60v40H0z" /><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40" /><path stroke="#C8102E" stroke-width="3" d="m0 0 60 40m0-40L0 40" /><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60" /><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60" /></>}</svg>

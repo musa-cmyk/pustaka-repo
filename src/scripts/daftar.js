@@ -1,3 +1,4 @@
+import { inggris, lokal as wilayah, t } from './bahasa.js';
 import { judulRepo, rapikanNama } from './judul.js';
 import { peringkat, ratakan } from './peringkat.js';
 import { daftarFavorit, simpanan, tandaiFavorit } from './simpanan.js';
@@ -8,7 +9,7 @@ const { dasar } = document.body.dataset;
 const skill = $('penjelajah').dataset.jenis === 'skill';
 const satuan = skill ? 'skill' : 'repo';
 const lokal = JSON.parse($('data-lokal').textContent);
-const angka = new Intl.NumberFormat('id-ID');
+const angka = new Intl.NumberFormat(wilayah);
 const PER_HALAMAN = 30;
 const OTOMATIS = 6 * 1048576;
 const kini = new Date();
@@ -19,7 +20,7 @@ const saringan = [...document.querySelectorAll('[data-saring]')];
 const alamat = new URLSearchParams(location.search);
 const pilihan = new Map((lokal.repo ?? []).map((r) => [r.alamat.toLowerCase(), r]));
 let meta, sumber = [], batas = PER_HALAMAN, hasil = [], giliran = 0, cocokPenuh = 0, tunda, memuat = false;
-let semua = [...pilihan.values()].map((r) => lengkapi({ ...r, pilihan: true }));
+let semua = [...pilihan.values()].map((r) => lengkapi({ ...r, ...(inggris && r.en ? { deskripsi: r.en, lain: r.deskripsi } : {}), pilihan: true }));
 const termuat = new Set();
 const keadaan = { rak: alamat.get('kategori') ?? '', q: alamat.get('q') ?? '' };
 if (!(keadaan.rak in namaRak)) keadaan.rak = '';
@@ -27,15 +28,17 @@ if (!(keadaan.rak in namaRak)) keadaan.rak = '';
 function lengkapi(r) {
   r.kunci = ratakan(`${r.judul} ${r.nama ?? r.alamat.split('/')[1]}`);
   r.arti = ratakan(r.deskripsi);
-  r.cari = ratakan(`${r.asli ?? ''} ${r.topik ?? ''} ${r.alamat} ${namaRak[r.rak] ?? ''}`);
+  r.cari = ratakan(`${r.asli ?? ''} ${r.lain ?? ''} ${r.topik ?? ''} ${r.alamat} ${namaRak[r.rak] ?? ''}`);
   return r;
 }
-const tanpaDeskripsi = (topik) => (topik ? `Topik: ${topik.replaceAll(' ', ', ')}.` : 'Pemiliknya belum menulis deskripsi.');
+/** Judul tulisan tangan yang berupa nama asli ("LosslessCut") juga dipakai di tampilan Inggris. */
+const samaNama = (judul, alamat) => { const n = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ''); return !/ (untuk|dari|dan|di|cara|versi) /i.test(judul) && n(judul).startsWith(n(alamat.split('/')[1])); };
+const tanpaDeskripsi = (topik) => (topik ? t('Topik: {}.', topik.replaceAll(' ', ', ')) : t('Pemiliknya belum menulis deskripsi.'));
 const olahRepo = (id) => ([a, bintang, arti, asli, bhs, lis, bulan, arsip, topik, g]) => {
   if (pilihan.has(a.toLowerCase())) return null;
   const [tulisan, judul] = lokal.tulisan[a.toLowerCase()] ?? [];
   return lengkapi({
-    alamat: a, slug: a.toLowerCase().replace('/', '__'), judul: judul ?? judulRepo(a), bintang, deskripsi: tulisan || arti || asli || tanpaDeskripsi(topik), asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.kategori[g].id,
+    alamat: a, slug: a.toLowerCase().replace('/', '__'), judul: judul && (!inggris || samaNama(judul, a)) ? judul : judulRepo(a, inggris ? 'by' : 'dari'), bintang, deskripsi: (inggris ? asli : tulisan || arti || asli) || tanpaDeskripsi(topik), lain: inggris ? tulisan || arti : '', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.kategori[g].id,
     bahasa: meta.bahasa[bhs] ?? '', lisensi: meta.lisensi[lis] ?? '', bulan, arsip, topik, url: `https://github.com/${a}`,
   });
 };
@@ -43,7 +46,7 @@ const olahSkill = (id) => ([nama, s, folder, arti, asli, b]) => {
   const [a, bintang, bulan] = sumber[s];
   const tulisan = lokal.arti[a.toLowerCase()]?.[nama];
   return lengkapi({
-    alamat: a, nama, judul: rapikanNama(nama), bintang, deskripsi: tulisan || arti || asli || 'Pembuatnya belum menulis deskripsi.', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.bidang[b].id,
+    alamat: a, nama, judul: rapikanNama(nama), bintang, deskripsi: (inggris ? asli : tulisan || arti || asli) || t('Pembuatnya belum menulis deskripsi.'), lain: inggris ? tulisan || arti : '', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.bidang[b].id,
     bahasa: '', lisensi: '', bulan, url: `https://github.com/${a}${folder ? `/tree/HEAD/${folder.split('/').map(encodeURIComponent).join('/')}` : ''}`,
   });
 };
@@ -118,16 +121,16 @@ function jelaskan(konsep, temuan) {
   const ada = keadaan.q.trim() !== '';
   $('contoh-cari').hidden = ada;
   $('paham').hidden = !ada;
-  $('urut').options[0].textContent = temuan ? 'Paling cocok' : 'Terpopuler';
+  $('urut').options[0].textContent = temuan ? t('Paling cocok') : t('Terpopuler');
   if (!ada) return;
   const asing = temuan?.asing ?? [];
   const kata = konsep.map((k) => k.kata).filter((k) => !asing.includes(k));
-  const teks = [kata.length ? `Dicari: ${kata.join(', ')}.` : 'Tuliskan kegunaannya, misalnya "mengubah foto jadi PDF".'];
-  if (asing.length && !memuat) teks.push(`Belum ada yang memuat kata: ${asing.join(', ')}.`);
-  if (temuan && !temuan.penuh && hasil.length) teks.push('Tidak ada yang persis, jadi ini yang paling mendekati.');
+  const teks = [kata.length ? t('Dicari: {}.', kata.join(', ')) : t('Tuliskan kegunaannya, misalnya "mengubah foto jadi PDF".')];
+  if (asing.length && !memuat) teks.push(t('Belum ada yang memuat kata: {}.', asing.join(', ')));
+  if (temuan && !temuan.penuh && hasil.length) teks.push(t('Tidak ada yang persis, jadi ini yang paling mendekati.'));
   $('paham').querySelector('span').textContent = teks.join(' ');
   $('silang').hidden = !kata.length;
-  $('silang').textContent = skill ? 'Cari juga di daftar aplikasi' : 'Cari juga di daftar skill AI';
+  $('silang').textContent = skill ? t('Cari juga di daftar aplikasi') : t('Cari juga di daftar skill AI');
   $('silang').href = `${dasar}${skill ? '' : 'skill/'}?q=${encodeURIComponent(keadaan.q.trim())}`;
 }
 
@@ -173,13 +176,13 @@ function baris(r, i) {
   const tanda = (n, ada, teks) => { if (!ada) isi(n).remove(); else if (teks) isi(n).querySelector('span').textContent = teks; };
   tanda('panduan', r.pilihan);
   tanda('bahasa', r.bahasa, r.bahasa);
-  tanda('naik', r.naik > 0, `+${angka.format(r.naik)} dalam ${r.rentang} hari`);
-  tanda('awas', r.arsip || bulanIni - r.bulan > 12, r.arsip ? 'Diarsipkan' : 'Lama tidak diperbarui');
+  tanda('naik', r.naik > 0, t('+{} dalam {} hari', angka.format(r.naik), r.rentang));
+  tanda('awas', r.arsip || bulanIni - r.bulan > 12, r.arsip ? t('Diarsipkan') : t('Lama tidak diperbarui'));
   isi('bintang').textContent = r.bintang < 0 ? '–' : angka.format(r.bintang);
   const simpan = isi('simpan');
-  if (skill) simpan.remove(); else { simpan.dataset.favorit = r.slug; simpan.setAttribute('aria-label', `Simpan ${r.judul} ke favorit`); }
+  if (skill) simpan.remove(); else { simpan.dataset.favorit = r.slug; simpan.setAttribute('aria-label', t('Simpan {} ke favorit', r.judul)); }
   isi('github').href = r.url;
-  isi('github').setAttribute('aria-label', `Buka ${r.judul} di GitHub`);
+  isi('github').setAttribute('aria-label', t('Buka {} di GitHub', r.judul));
   return b;
 }
 function gambar(tambah, disaring) {
@@ -189,13 +192,13 @@ function gambar(tambah, disaring) {
   if (!skill) tandaiFavorit();
   for (const b of rak) b.setAttribute('aria-pressed', String(b.dataset.kategori === keadaan.rak));
   if (tambah) return isi[0];
-  $('judul-daftar').textContent = keadaan.rak ? namaRak[keadaan.rak] : `Semua ${satuan}`;
+  $('judul-daftar').textContent = keadaan.rak ? namaRak[keadaan.rak] : t(`Semua ${satuan}`);
   const favorit = keadaan.rak === 'favorit';
   const sisa = meta && !favorit ? lingkup() : [];
   const jumlahSisa = sisa.reduce((n, k) => n + k.jumlah - (skill && !termuat.has(`skill-${k.id}.json`) ? Math.min(300, k.jumlah) : 0), 0);
-  $('status').textContent = memuat && !hasil.length ? 'Memuat...' : `${angka.format(hasil.length)} ${satuan}${disaring ? ' cocok' : ''}${memuat ? ', masih memuat...' : jumlahSisa > 0 ? ' dari yang sudah dimuat' : ''}`;
+  $('status').textContent = memuat && !hasil.length ? t('Memuat...') : t(memuat ? '{}, masih memuat...' : jumlahSisa > 0 ? '{} dari yang sudah dimuat' : '{}', t(`{} ${satuan}${disaring ? ' cocok' : ''}`, angka.format(hasil.length)));
   $('muat-semua').hidden = memuat || jumlahSisa <= 0;
-  if (jumlahSisa > 0) $('muat-semua').querySelector('span').textContent = `${disaring ? 'Cari juga di' : 'Muat'} ${angka.format(jumlahSisa)} ${satuan} lainnya (unduh ±${Math.max(1, Math.round(sisa.reduce((n, k) => n + k.ukuran, 0) * 0.42 / 1048576))} MB)`;
+  if (jumlahSisa > 0) $('muat-semua').querySelector('span').textContent = t(`${disaring ? 'Cari juga di' : 'Muat'} {} ${satuan} lainnya (unduh ±{} MB)`, angka.format(jumlahSisa), Math.max(1, Math.round(sisa.reduce((n, k) => n + k.ukuran, 0) * 0.42 / 1048576)));
   $('lebih').hidden = hasil.length <= batas;
   perbaruiLebih();
   $('kosong').hidden = hasil.length > 0 || memuat || favorit;
@@ -206,7 +209,7 @@ function gambar(tambah, disaring) {
 }
 function perbaruiLebih() {
   $('lebih').hidden = hasil.length <= batas;
-  $('lebih').querySelector('span').textContent = `Tampilkan ${Math.min(PER_HALAMAN, Math.max(0, hasil.length - batas))} lagi dari ${angka.format(Math.max(0, hasil.length - batas))}`;
+  $('lebih').querySelector('span').textContent = t('Tampilkan {} lagi dari {}', Math.min(PER_HALAMAN, Math.max(0, hasil.length - batas)), angka.format(Math.max(0, hasil.length - batas)));
 }
 function catatAlamat(aktif) {
   const q = new URLSearchParams();
@@ -225,15 +228,15 @@ function rincian(r) {
   isi('judul').textContent = r.judul;
   isi('alamat').textContent = r.nama ? `${r.nama} · ${r.alamat}` : r.alamat;
   isi('deskripsi').textContent = r.deskripsi;
-  isi('asal').hidden = !r.asli || r.asli === r.deskripsi;
+  isi('asal').hidden = inggris || !r.asli || r.asli === r.deskripsi;
   isi('asli').textContent = r.asli ?? '';
-  isi('cap').textContent = r.otomatis ? 'Diterjemahkan otomatis, jadi bisa kurang tepat. Teks aslinya:' : 'Teks asli:';
-  isi('belum').hidden = !r.asli || r.asli !== r.deskripsi;
+  isi('cap').textContent = r.otomatis ? t('Diterjemahkan otomatis, jadi bisa kurang tepat. Teks aslinya:') : t('Teks asli:');
+  isi('belum').hidden = inggris || !r.asli || r.asli !== r.deskripsi;
   isi('bintang').textContent = angka.format(r.bintang);
   isi('rak').textContent = namaRak[r.rak];
   const usia = bulanIni - r.bulan;
-  isi('usia').textContent = `${r.arsip ? 'Diarsipkan. ' : ''}${usia <= 0 ? 'Bulan ini' : usia < 12 ? `${usia} bulan lalu` : `${Math.floor(usia / 12)} tahun lalu`}`;
-  for (const n of ['bahasa', 'lisensi']) { if (isi(n)) { isi(n).textContent = r[n] || (n === 'lisensi' ? 'Tidak terdeteksi' : ''); isi(n).closest('div').hidden = n === 'bahasa' && !r[n]; } }
+  isi('usia').textContent = t(r.arsip ? 'Diarsipkan. {}' : '{}', usia <= 0 ? t('Bulan ini') : usia < 12 ? t('{} bulan lalu', usia) : t('{} tahun lalu', Math.floor(usia / 12)));
+  for (const n of ['bahasa', 'lisensi']) { if (isi(n)) { isi(n).textContent = (r[n] && t(r[n])) || (n === 'lisensi' ? t('Tidak terdeteksi') : ''); isi(n).closest('div').hidden = n === 'bahasa' && !r[n]; } }
   isi('github').href = r.url;
   isi('readme').href = r.nama ? `https://github.com/${r.alamat}` : `${r.url}#readme`;
   const simpan = isi('simpan');
@@ -286,11 +289,11 @@ document.addEventListener('favorit', () => {
   $('jumlah-favorit') && ($('jumlah-favorit').textContent = daftarFavorit().length);
   if (keadaan.rak === 'favorit') tampilkan(true);
 });
-function gagal() { memuat = false; tampilkan(true); $('status').textContent = 'Sebagian daftar belum bisa dimuat. Periksa internetmu, lalu muat ulang.'; }
+function gagal() { memuat = false; tampilkan(true); $('status').textContent = t('Sebagian daftar belum bisa dimuat. Periksa internetmu, lalu muat ulang.'); }
 
 tampilkan();
 (async () => {
-  try { meta = await ambil('meta.json'); } catch { if (skill) $('status').textContent = 'Daftar sedang disiapkan. Coba lagi nanti.'; return; }
+  try { meta = await ambil('meta.json'); } catch { if (skill) $('status').textContent = t('Daftar sedang disiapkan. Coba lagi nanti.'); return; }
   meta.versi = meta.dibuat + meta.diterjemahkan;
   if (skill) sumber = await ambil(meta.sumber.berkas);
   isiJumlah();

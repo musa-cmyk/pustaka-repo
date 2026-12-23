@@ -24,11 +24,16 @@ const FRASA = [[/tanda tangan/g, 'tandatangan'], [/basis data/g, 'basisdata'], [
 /** Kata pengantar yang tidak menggambarkan kebutuhan. */
 const ABAIKAN = new Set(`aku saya kami kita gue gw ane kamu anda dia mereka ini itu tersebut sini situ yang yg dan atau serta tapi tetapi karena kalau kalo jika bila maka agar supaya biar untuk utk buat bikin membuat membuatkan bikinin guna dengan dgn tanpa di ke dari dr pada dalam dlm oleh sebagai seperti kayak kaya tentang adalah ialah
 pakai pake memakai menggunakan gunakan butuh membutuhkan perlu memerlukan mau ingin pengen pengin kepengen pingin cariin carikan nyari tolong mohon bantu bantuin membantu minta coba kasih beri rekomendasi rekomendasikan sarankan saran bisa dapat dpt bs mampu ada adakah apa apakah apaan gimana bagaimana gmn cara caranya mana kah dong deh sih nih ya yah kak min bang gan
-alat alatnya tool tools aplikasi aplikasinya app apps software perangkat lunak skill skills repo sesuatu hal yaitu yakni punya milik sebuah suatu satu para semua banyak lebih paling sangat banget sekali saja aja juga lagi masih sudah udah telah akan sedang belum tidak tdk gak ga nggak enggak bukan jangan mudah gampang bagus terbaik baik keren simpel sederhana sendiri secara langsung hasil hasilnya jadi menjadi menjadikan dijadikan the a an to for of in i need want app that can my with and or
+alat alatnya tool tools aplikasi aplikasinya app apps software perangkat lunak skill skills repo sesuatu hal yaitu yakni punya milik sebuah suatu satu para semua banyak lebih paling sangat banget sekali saja aja juga lagi masih sudah udah telah akan sedang belum tidak tdk gak ga nggak enggak bukan jangan mudah gampang bagus terbaik baik keren simpel sederhana sendiri secara langsung hasil hasilnya jadi menjadi menjadikan dijadikan the a an to for of in i need want app that can my with and or me make makes making want looking find something anything please how do does is are be get getting use using from into on it this turn write create creating help helps tool's program between any some best good simple easy free
 kemampuan fitur orang pemula awam online offline`.split(/\s+/));
 
 /** Memperjelas kebutuhan, tetapi hasil tanpa kata ini tetap berguna. */
 const PELENGKAP = new Set(['hp', 'android', 'iphone', 'komputer', 'laptop', 'windows', 'mac', 'linux', 'anak', 'sd', 'tk', 'keluarga', 'berkas', 'cepat', 'gratis', 'ubah', 'cari', 'temu', 'atur', 'internet', 'indonesia', 'kerja', 'web', 'aman']);
+
+/** Kata Inggris ikut dipahami lewat padanannya: "cut" menunjuk ke potong. */
+const BALIK = new Map();
+for (const [k, daftar] of PETA) for (const p of daftar) { const kunci = p.replace('$', ''); if (!BALIK.has(kunci)) BALIK.set(kunci, k); }
+const dariInggris = (kata) => [kata, kata.replace(/s$/, ''), kata.replace(/(ing|ed|er|es)$/, ''), kata.replace(/(ing|ed|er)$/, 'e'), kata.replace(/(.)\1(ing|ed|er)$/, '$1')].map((k) => BALIK.get(k)).find(Boolean);
 
 const imbuhan = [[/^meny|^peny|^ny/, 's'], [/^menge|^penge|^nge/, ''], [/^meng|^peng|^ng/, ''], [/^meng|^peng|^ng/, 'k'], [/^mem|^pem|^m(?=[aiueo])/, 'p'], [/^mem|^pem/, ''], [/^men|^pen|^n(?=[aiueo])/, 't'], [/^men|^pen/, ''], [/^(me|pe|di|ber|be|ter|per|ke|se)/, '']];
 /** Kemungkinan kata dasar: "merapikan" menjadi rapi, "memotong" menjadi potong. */
@@ -50,7 +55,7 @@ function akar(kata) {
   if (EJAAN.has(kata)) return EJAAN.get(kata);
   if (PETA.has(kata)) return kata;
   const calon = kataDasar(kata);
-  return calon.map((k) => EJAAN.get(k) ?? k).find((k) => PETA.has(k)) ?? null;
+  return calon.map((k) => EJAAN.get(k) ?? k).find((k) => PETA.has(k)) ?? dariInggris(kata) ?? null;
 }
 
 /**

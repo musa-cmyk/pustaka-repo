@@ -2,13 +2,30 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-23-bahasa-tema",
+      "type": "info",
+      "title": "Bahasa Inggris dan tema gelap",
+      "body": "Pilih bahasa lewat bendera di bagian atas, dan ganti tema lewat ikon bulan atau matahari.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/",
+      "date": "2026-12-23",
+      "pinned": false,
+      "en": {
+        "title": "English and dark theme",
+        "body": "Choose a language with the flag at the top, and switch themes with the moon or sun icon."
+      }
+    },
+    {
       "id": "2026-12-23-cari-kalimat",
       "type": "info",
       "title": "Cari dengan kalimat biasa",
       "body": "Tulis saja kebutuhanmu, misalnya \"aku butuh alat untuk memotong video\". Pustaka mencarikan repo atau skill yang paling cocok.",
       "url": "https://musa-cmyk.github.io/pustaka-repo/",
       "date": "2026-12-23",
-      "pinned": false
+      "pinned": false,
+      "en": {
+        "title": "Search in plain sentences",
+        "body": "Just write what you need, such as \"I need a tool to cut videos\". The library finds the repos or skills that fit best."
+      }
     },
     {
       "id": "2026-12-23-satu-daftar",
@@ -17,7 +34,11 @@
       "body": "Puluhan ribu repo sudah masuk kategori di daftar utama, lengkap dengan judul dan penjelasannya. Skill AI juga punya raknya sendiri.",
       "url": "https://musa-cmyk.github.io/pustaka-repo/",
       "date": "2026-12-23",
-      "pinned": false
+      "pinned": false,
+      "en": {
+        "title": "All repos and skills on one shelf",
+        "body": "Tens of thousands of repos are now sorted into categories in the main list. AI skills have a shelf of their own."
+      }
     },
     {
       "id": "2026-12-23-seratus-repo",
@@ -26,7 +47,11 @@
       "body": "Pustaka kini berisi lebih dari 180 repo pilihan. Ada juga koleksi baru untuk laptop, HP Android, belajar coding, dan keamanan akun.",
       "url": "https://musa-cmyk.github.io/pustaka-repo/koleksi/",
       "date": "2026-12-23",
-      "pinned": false
+      "pinned": false,
+      "en": {
+        "title": "More than 140 new repos",
+        "body": "The library now has over 180 picked repos, plus new collections for laptops, Android, learning to code, and account safety."
+      }
     },
     {
       "id": "2026-12-23-daftar-skill",
@@ -35,7 +60,11 @@
       "body": "Cari skill untuk Claude dan asisten AI lain, lengkap dengan penjelasan bahasa Indonesia. Ada juga 14 repo baru di Audio, Pendidikan, Web, Otomasi, dan Lainnya.",
       "url": "https://musa-cmyk.github.io/pustaka-repo/skill/",
       "date": "2026-12-23",
-      "pinned": false
+      "pinned": false,
+      "en": {
+        "title": "New: AI skills list",
+        "body": "Find skills for Claude and other AI assistants. There are also 14 new repos."
+      }
     },
     {
       "id": "2026-12-23-koleksi-favorit",
@@ -44,7 +73,11 @@
       "body": "Mulai dari kebutuhanmu lewat koleksi, simpan repo favorit di perangkatmu, dan bagikan ke WhatsApp.",
       "url": "https://musa-cmyk.github.io/pustaka-repo/koleksi/",
       "date": "2026-12-23",
-      "pinned": false
+      "pinned": false,
+      "en": {
+        "title": "New: collections, favorites, and sharing",
+        "body": "Start from what you need, save favorites on your device, and share to WhatsApp."
+      }
     },
     {
       "id": "2026-12-23-selamat-datang",
@@ -53,7 +86,11 @@
       "body": "Punya repo andalan? Bagikan lewat tombol Tambah repo supaya orang lain ikut terbantu.",
       "url": "https://musa-cmyk.github.io/pustaka-repo/cara-menambahkan/",
       "date": "2026-12-23",
-      "pinned": false
+      "pinned": false,
+      "en": {
+        "title": "Welcome to Pustaka Repo",
+        "body": "Have a favorite repo? Share it with the Add a repo button."
+      }
     }
   ],
   "donation": {

@@ -1,4 +1,4 @@
-const SIMPANAN = 'pustaka-v2';
+const SIMPANAN = 'pustaka-v3';
 const DASAR = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => e.waitUntil((async () => {
@@ -7,7 +7,7 @@ self.addEventListener('install', (e) => e.waitUntil((async () => {
   const html = await beranda.clone().text();
   await simpanan.put(DASAR, beranda);
   const berkas = [...new Set([...html.matchAll(/(?:href|src)="([^"]*\/_astro\/[^"]+)"/g)].map((m) => m[1]))];
-  await Promise.allSettled([...berkas, `${DASAR}meta/info.json`, `${DASAR}ikon/ikon.svg`].map((b) => simpanan.add(b)));
+  await Promise.allSettled([...berkas, `${DASAR}meta/info.json`, `${DASAR}ikon/ikon.svg`, `${DASAR}awal.js`].map((b) => simpanan.add(b)));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {

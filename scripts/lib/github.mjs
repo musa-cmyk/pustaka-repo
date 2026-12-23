@@ -25,4 +25,5 @@ export const ringkasRepo = (r) => ({
   topik: r.topics ?? [],
   arsip: Boolean(r.archived),
   diperbarui: r.pushed_at,
+  asli: r.description ?? '',
 });
