@@ -29,10 +29,14 @@ function lengkapi(r) {
   return r;
 }
 const tanpaDeskripsi = (topik) => (topik ? `Topik: ${topik.replaceAll(' ', ', ')}.` : 'Pemiliknya belum menulis deskripsi.');
-const olahRepo = (id) => ([a, bintang, arti, asli, bhs, lis, bulan, arsip, topik, g]) => (pilihan.has(a.toLowerCase()) ? null : lengkapi({
-  alamat: a, slug: a.toLowerCase().replace('/', '__'), judul: judulRepo(a), bintang, deskripsi: arti || asli || tanpaDeskripsi(topik), asli, otomatis: Boolean(arti), rak: id ?? meta.kategori[g].id,
-  bahasa: meta.bahasa[bhs] ?? '', lisensi: meta.lisensi[lis] ?? '', bulan, arsip, topik, url: `https://github.com/${a}`,
-}));
+const olahRepo = (id) => ([a, bintang, arti, asli, bhs, lis, bulan, arsip, topik, g]) => {
+  if (pilihan.has(a.toLowerCase())) return null;
+  const [tulisan, judul] = lokal.tulisan[a.toLowerCase()] ?? [];
+  return lengkapi({
+    alamat: a, slug: a.toLowerCase().replace('/', '__'), judul: judul ?? judulRepo(a), bintang, deskripsi: tulisan || arti || asli || tanpaDeskripsi(topik), asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.kategori[g].id,
+    bahasa: meta.bahasa[bhs] ?? '', lisensi: meta.lisensi[lis] ?? '', bulan, arsip, topik, url: `https://github.com/${a}`,
+  });
+};
 const olahSkill = (id) => ([nama, s, folder, arti, asli, b]) => {
   const [a, bintang, bulan] = sumber[s];
   const tulisan = lokal.arti[a.toLowerCase()]?.[nama];

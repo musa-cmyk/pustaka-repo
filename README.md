@@ -90,6 +90,7 @@ Selain repo pilihan di `data/repos/`, rak kategori dan halaman `/skill/` memuat 
 Hasilnya disimpan sebagai berkas rilis `data-jelajah`, bukan di dalam repo, supaya riwayat Git tetap kecil.
 
 - Aturan kategori dan penyaringan konten: `scripts/jelajah/golongan.mjs`
+- Judul, deskripsi, dan kategori yang ditulis tangan untuk repo otomatis: `data/tulisan.json`. Isi `"sembunyi": true` untuk menyembunyikan repo
 - Bidang skill: `scripts/jelajah/bidang.mjs`
 - Terjemahan dan pemeriksaan mutunya: `scripts/jelajah/terjemah.py`
 - Padanan kata Indonesia untuk pencarian: `src/scripts/sinonim.js`

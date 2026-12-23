@@ -2,9 +2,9 @@
 export const GOLONGAN = [
   ['skill', /\bskills?\b(?=.*(agent|claude|codex|cursor|\bai\b|llm))|(agent|claude|codex).*\bskills?\b|claude-code|agentic|ai-agents?\b|\bmcp\b|model context protocol/],
   ['ai', /\bllms?\b|\bgpt\b|chatgpt|openai|gemini|deep[- ]?learning|machine[- ]?learning|neural|diffusion|transformers?\b|artificial[- ]intelligence|\bai\b|\brag\b|pytorch|tensorflow|computer[- ]vision|\bnlp\b|\bocr\b/],
-  ['video', /\bvideos?\b|ffmpeg|youtube|streaming|subtitle|\bmovies?\b|media[- ]player|screen[- ]record|\bgif\b/],
+  ['video', /\bvideos?\b|ffmpeg|youtube|(video|live|media|game)[- ]stream|subtitle|\bmovies?\b|media[- ]player|screen[- ]record|\bgif\b/],
   ['audio', /\baudio\b|\bmusic\b|\bsound\b|speech|\btts\b|\bmidi\b|podcast|spotify|synthesizer/],
-  ['game', /\bgames?\b|gamedev|game[- ]engine|minecraft|\bunity\b|unreal|godot|emulator|nintendo|playstation/],
+  ['game', /\bgames?\b|gamedev|game[- ]engine|minecraft|\bunity\b|unreal|godot|(game|console|playstation|nintendo|gameboy|psp|arcade|3ds|wii|xbox|retro)\w*[- ](\d+ )?emulator|nintendo|playstation/],
   ['android', /\bandroid\b|\bios\b|kotlin|swiftui|react[- ]native|flutter|jetpack|mobile[- ]app|\biphone\b/],
   ['pendidikan', /\btutorials?\b|\bcourses?\b|\blearn(ing)?\b|education|\bbooks?\b|roadmap|interview|awesome|cheat[- ]?sheet|curriculum|\bexamples?\b|leetcode|beginners?/],
   ['keamanan', /security|pentest|\bctf\b|vulnerab|encrypt|crypto(graphy)?\b|password|\bvpn\b|firewall|privacy|malware|forensic|osint|authenticat/],

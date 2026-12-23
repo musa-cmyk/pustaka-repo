@@ -3,7 +3,7 @@ import test from 'node:test';
 import { kumpulkanRepo } from '../scripts/jelajah/cari.mjs';
 import { GOLONGAN, golongkan, layak } from '../scripts/jelajah/golongan.mjs';
 import { bacaKepala, kumpulkanSkill, pendek } from '../scripts/jelajah/skill.mjs';
-import { daftarTeks, saring, susun } from '../scripts/jelajah/susun.mjs';
+import { bacaTulisan, daftarTeks, saring, susun } from '../scripts/jelajah/susun.mjs';
 
 const buat = (id, bintang, ubah = {}) => ({ id, full_name: `o/r${id}`, description: 'A tool', stargazers_count: bintang, language: 'Go', license: { spdx_id: 'MIT' }, pushed_at: '2026-12-01T00:00:00Z', created_at: `${2010 + (id % 15)}-05-01`, topics: [], archived: false, private: false, ...ubah });
 
@@ -85,4 +85,16 @@ test('bidang skill mengikuti namanya', async () => {
   assert.equal(bidang('nano-pdf', 'Edit PDFs with the nano-pdf CLI'), 'dokumen');
   assert.equal(bidang('article-writing', 'Write articles and code samples'), 'dokumen');
   assert.equal(bidang('helper', 'Create an invoice for a customer'), 'pemasaran');
+});
+
+test('tulisan tangan mengatur kategori dan menyembunyikan repo', () => {
+  const tulisan = bacaTulisan({ 'B/Potong': { deskripsi: 'Pemotong.', kategori: 'desktop' }, 'a/skills': { sembunyi: true } });
+  const { meta } = susun(saring(mentah, new Set(['c/ada']), tulisan), {}, tulisan);
+  assert.deepEqual(meta.kategori.filter((k) => k.total).map((k) => k.id), ['desktop']);
+});
+test('isi data/tulisan.json sah', async () => {
+  const { readFileSync } = await import('node:fs');
+  const isi = JSON.parse(readFileSync(new URL('../data/tulisan.json', import.meta.url), 'utf8'));
+  const id = new Set(GOLONGAN.map(([k]) => k));
+  for (const [repo, t] of Object.entries(isi)) assert.ok(t.sembunyi || (t.deskripsi?.length <= 150 && (!t.kategori || id.has(t.kategori))), repo);
 });

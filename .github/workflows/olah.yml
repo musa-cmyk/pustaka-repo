@@ -2,7 +2,7 @@ name: Terjemahkan dan susun indeks
 on:
   push:
     branches: [main]
-    paths: ["scripts/jelajah/olah.mjs", "scripts/jelajah/susun.mjs", "scripts/jelajah/golongan.mjs", "scripts/jelajah/bidang.mjs", "scripts/jelajah/terjemah.py", ".github/workflows/olah.yml"]
+    paths: ["data/tulisan.json", "scripts/jelajah/olah.mjs", "scripts/jelajah/susun.mjs", "scripts/jelajah/golongan.mjs", "scripts/jelajah/bidang.mjs", "scripts/jelajah/terjemah.py", ".github/workflows/olah.yml"]
   workflow_dispatch:
   workflow_call:
 permissions: {}
