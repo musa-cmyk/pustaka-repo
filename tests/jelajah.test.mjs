@@ -77,3 +77,12 @@ test('teks yang terpotong di tengah emoji tetap utuh', () => {
   assert.equal(potong, `${'a'.repeat(8)}…`);
   assert.ok(potong.isWellFormed());
 });
+
+test('bidang skill mengikuti namanya', async () => {
+  const { BIDANG, bidangSkill } = await import('../scripts/jelajah/bidang.mjs');
+  const bidang = (nama, deskripsi) => BIDANG[bidangSkill({ nama, deskripsi })][0];
+  assert.equal(bidang('cpp-testing', 'Use only when writing C++ tests and documentation'), 'kode');
+  assert.equal(bidang('nano-pdf', 'Edit PDFs with the nano-pdf CLI'), 'dokumen');
+  assert.equal(bidang('article-writing', 'Write articles and code samples'), 'dokumen');
+  assert.equal(bidang('helper', 'Create an invoice for a customer'), 'pemasaran');
+});
