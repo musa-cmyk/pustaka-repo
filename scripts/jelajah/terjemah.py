@@ -22,12 +22,23 @@ def bahasa(teks):
     return "en" if re.search(r"[A-Za-z]{2}", teks) else None
 
 
+def siapkan(nama, tujuan):
+    """Mengunduh model dan menyimpan ulang bobot berformat lama supaya bisa dikonversi."""
+    import torch
+    from huggingface_hub import snapshot_download
+    snapshot_download(nama, local_dir=tujuan, allow_patterns=["*.json", "*.spm", "pytorch_model.bin"])
+    bobot = torch.load(f"{tujuan}/pytorch_model.bin", map_location="cpu", weights_only=True)
+    torch.save({k: v.clone() for k, v in bobot.items()}, f"{tujuan}/pytorch_model.bin")
+    return tujuan
+
+
 class Penerjemah:
     def __init__(self, kode):
         nama = MODEL[kode]
         dir_model = f"model-{kode}"
         if not os.path.exists(f"{dir_model}/model.bin"):
-            subprocess.run(["ct2-transformers-converter", "--model", nama, "--output_dir", dir_model, "--quantization", "int8", "--force"], check=True)
+            asal = siapkan(nama, f"asal-{kode}")
+            subprocess.run(["ct2-transformers-converter", "--model", asal, "--output_dir", dir_model, "--quantization", "int8", "--force"], check=True)
         self.tok = AutoTokenizer.from_pretrained(nama)
         self.model = ctranslate2.Translator(dir_model, device="cpu", inter_threads=1, intra_threads=os.cpu_count())
 
