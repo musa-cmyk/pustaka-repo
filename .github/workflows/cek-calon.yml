@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q ctranslate2 "transformers<5" sentencepiece sacremoses
+      - run: pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu && pip install -q ctranslate2 "transformers<5" sentencepiece sacremoses
       - run: python scripts/jelajah/terjemah.py sampel.json hasil-terjemah.json 20 2>&1 | tee hasil-log.txt
       - if: always()
         run: |
