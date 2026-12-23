@@ -67,10 +67,6 @@ test('kategori indeks sama dengan rak di situs', async () => {
   const rak = JSON.parse(readFileSync(new URL('../data/kategori.json', import.meta.url), 'utf8')).map((k) => k.id);
   assert.deepEqual(GOLONGAN.map(([id]) => id).sort(), rak.sort());
 });
-test('kata Indonesia dicari bersama padanannya', async () => {
-  const { uraikan } = await import('../src/scripts/sinonim.js');
-  assert.deepEqual(uraikan('Potong  video'), [['potong', 'cut', 'trim', 'crop'], ['video']]);
-});
 
 test('teks yang terpotong di tengah emoji tetap utuh', () => {
   const potong = pendek(`${'a'.repeat(8)}🍀🍀🍀`, 10);

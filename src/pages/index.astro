@@ -1,5 +1,6 @@
 ---
 import Ikon from '../components/Ikon.astro';
+import Pencarian from '../components/Pencarian.astro';
 import Penjelajah from '../components/Penjelajah.astro';
 import Dasar from '../layouts/Dasar.astro';
 import { daftar, diperiksa, formatAngka, formatTanggal, kategori, koleksi } from '../lib/data.mjs';
@@ -15,9 +16,9 @@ const lokal = { tulisan: Object.fromEntries(Object.entries(tulisan).filter(([, t
 ---
 <Dasar>
   <section class="wadah pembuka">
-    <h1>Cari repo yang tepat, langsung dari raknya.</h1>
+    <h1>Ceritakan kebutuhanmu, temukan alatnya.</h1>
     <p><span id="total">{formatAngka(total)}</span> repo GitHub dalam {kategori.length} kategori, dengan penjelasan berbahasa Indonesia.</p>
-    <form class="cari" role="search" id="form-cari"><Ikon nama="search" /><input id="cari" type="search" name="q" placeholder="Misalnya: potong video" aria-label="Cari repo atau kebutuhan" autocomplete="off" /></form>
+    <Pencarian petunjuk="Aku butuh alat untuk..." contoh={["aku butuh alat untuk memotong video", "hapus latar belakang foto", "aku butuh skill merapikan tulisan", "ubah rekaman suara jadi teks", "aplikasi catatan di hp"]} />
   </section>
   <Penjelajah jenis="repo" rak={rak} lokal={lokal} bahasa={unik('bahasa')} lisensi={unik('lisensi')}>
     <section slot="tema" class="wadah tema geser" aria-labelledby="judul-tema">

@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-23-cari-kalimat",
+      "type": "info",
+      "title": "Cari dengan kalimat biasa",
+      "body": "Tulis saja kebutuhanmu, misalnya \"aku butuh alat untuk memotong video\". Pustaka mencarikan repo atau skill yang paling cocok.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/",
+      "date": "2026-12-23",
+      "pinned": false
+    },
+    {
       "id": "2026-12-23-satu-daftar",
       "type": "info",
       "title": "Semua repo dan skill kini dalam satu rak",

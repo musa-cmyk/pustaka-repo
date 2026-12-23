@@ -1,6 +1,7 @@
 import { judulRepo, rapikanNama } from './judul.js';
+import { peringkat, ratakan } from './peringkat.js';
 import { daftarFavorit, simpanan, tandaiFavorit } from './simpanan.js';
-import { uraikan } from './sinonim.js';
+import { pahami } from './sinonim.js';
 
 const $ = (id) => document.getElementById(id);
 const { dasar } = document.body.dataset;
@@ -17,15 +18,16 @@ const namaRak = Object.fromEntries(rak.map((b) => [b.dataset.kategori, b.querySe
 const saringan = [...document.querySelectorAll('[data-saring]')];
 const alamat = new URLSearchParams(location.search);
 const pilihan = new Map((lokal.repo ?? []).map((r) => [r.alamat.toLowerCase(), r]));
-let meta, sumber = [], batas = PER_HALAMAN, hasil = [], giliran = 0, tunda, memuat = false;
+let meta, sumber = [], batas = PER_HALAMAN, hasil = [], giliran = 0, cocokPenuh = 0, tunda, memuat = false;
 let semua = [...pilihan.values()].map((r) => lengkapi({ ...r, pilihan: true }));
 const termuat = new Set();
 const keadaan = { rak: alamat.get('kategori') ?? '', q: alamat.get('q') ?? '' };
 if (!(keadaan.rak in namaRak)) keadaan.rak = '';
 
 function lengkapi(r) {
-  r.kunci = `${r.judul} ${r.alamat.split('/')[1]} ${r.nama ?? ''}`.toLowerCase();
-  r.cari = `${r.kunci} ${r.alamat} ${r.deskripsi} ${r.asli ?? ''} ${r.topik ?? ''} ${namaRak[r.rak] ?? ''}`.toLowerCase();
+  r.kunci = ratakan(`${r.judul} ${r.nama ?? r.alamat.split('/')[1]}`);
+  r.arti = ratakan(r.deskripsi);
+  r.cari = ratakan(`${r.asli ?? ''} ${r.topik ?? ''} ${r.alamat} ${namaRak[r.rak] ?? ''}`);
   return r;
 }
 const tanpaDeskripsi = (topik) => (topik ? `Topik: ${topik.replaceAll(' ', ', ')}.` : 'Pemiliknya belum menulis deskripsi.');
@@ -89,7 +91,7 @@ const nilai = (s) => (s.type === 'checkbox' ? (s.checked ? '1' : '') : s.value.t
 
 function tampilkan(tetap = false) {
   if (!tetap) batas = PER_HALAMAN;
-  const kata = uraikan(keadaan.q), aktif = saringan.filter(nilai);
+  const { konsep, kalimat } = pahami(keadaan.q), aktif = saringan.filter(nilai);
   const favorit = daftarFavorit();
   let asal = semua;
   if (keadaan.rak === 'favorit') {
@@ -97,15 +99,64 @@ function tampilkan(tetap = false) {
     const ada = new Map(semua.map((r) => [r.slug, r]));
     asal = favorit.map((f) => ada.get(f) ?? (tersimpan[f] && lengkapi({ ...tersimpan[f] }))).filter(Boolean);
   } else if (keadaan.rak) asal = semua.filter((r) => r.rak === keadaan.rak);
-  hasil = asal.filter((r) => aktif.every((s) => lolos[s.dataset.saring](r, nilai(s))) && kata.every((k) => k.some((x) => r.cari.includes(x))));
-  if (kata.length) for (const r of hasil) r.cocok = kata.reduce((n, k) => n + Number(k.some((x) => r.kunci.includes(x))), 0);
+  hasil = asal.filter((r) => aktif.every((s) => lolos[s.dataset.saring](r, nilai(s))));
+  const temuan = konsep.length ? peringkat(hasil, konsep, { awam: kalimat }) : null;
+  if (temuan) hasil = temuan.hasil;
+  cocokPenuh = temuan?.penuh ?? 0;
   const bintang = (a, b) => b.bintang - a.bintang || a.judul.localeCompare(b.judul, 'id');
   hasil.sort({
-    populer: kata.length ? (a, b) => b.cocok - a.cocok || bintang(a, b) : bintang, bintang, naik: (a, b) => (b.skor ?? -9) - (a.skor ?? -9) || bintang(a, b),
+    populer: temuan ? (a, b) => b.cocok - a.cocok || bintang(a, b) : bintang, bintang, naik: (a, b) => (b.skor ?? -9) - (a.skor ?? -9) || bintang(a, b),
     segar: (a, b) => b.bulan - a.bulan || bintang(a, b), baru: (a, b) => (b.baru ?? '').localeCompare(a.baru ?? '') || bintang(a, b), nama: (a, b) => a.judul.localeCompare(b.judul, 'id'),
   }[$('urut').value]);
-  gambar(false, kata.length || aktif.length);
+  gambar(false, konsep.length || aktif.length);
+  jelaskan(konsep, temuan);
   catatAlamat(aktif);
+}
+
+/** Memberi tahu apa yang ditangkap dari kalimat pengunjung, supaya mudah diperbaiki kalau meleset. */
+function jelaskan(konsep, temuan) {
+  const ada = keadaan.q.trim() !== '';
+  $('contoh-cari').hidden = ada;
+  $('paham').hidden = !ada;
+  $('urut').options[0].textContent = temuan ? 'Paling cocok' : 'Terpopuler';
+  if (!ada) return;
+  const asing = temuan?.asing ?? [];
+  const kata = konsep.map((k) => k.kata).filter((k) => !asing.includes(k));
+  const teks = [kata.length ? `Dicari: ${kata.join(', ')}.` : 'Tuliskan kegunaannya, misalnya "mengubah foto jadi PDF".'];
+  if (asing.length && !memuat) teks.push(`Belum ada yang memuat kata: ${asing.join(', ')}.`);
+  if (temuan && !temuan.penuh && hasil.length) teks.push('Tidak ada yang persis, jadi ini yang paling mendekati.');
+  $('paham').querySelector('span').textContent = teks.join(' ');
+  $('silang').hidden = !kata.length;
+  $('silang').textContent = skill ? 'Cari juga di daftar aplikasi' : 'Cari juga di daftar skill AI';
+  $('silang').href = `${dasar}${skill ? '' : 'skill/'}?q=${encodeURIComponent(keadaan.q.trim())}`;
+}
+
+/** Rak yang paling banyak cocok dimuat dulu. Rak lain menyusul hanya kalau hasilnya masih kurang dari lima. */
+async function dalami() {
+  if (!meta || keadaan.rak || !pahami(keadaan.q).konsep.length) return;
+  const nilaiRak = {};
+  hasil.slice(0, 40).forEach((r, i) => { nilaiRak[r.rak] = (nilaiRak[r.rak] ?? 0) + 1 / (i + 4); });
+  const nomor = giliran += 1;
+  const tuju = lingkup().filter((k) => k.ukuran < OTOMATIS).sort((a, b) => (nilaiRak[b.id] ?? 0) - (nilaiRak[a.id] ?? 0));
+  if (!tuju.length) return;
+  memuat = true;
+  tampilkan(true);
+  try {
+    for (let i = 0; i < tuju.length && nomor === giliran && (i < 2 || (cocokPenuh < 5 && !navigator.connection?.saveData)); i += 2) {
+      await Promise.all(tuju.slice(i, i + 2).map(muatBerkas));
+      tampilkan(true);
+    }
+  } finally { if (nomor === giliran) { memuat = false; tampilkan(true); } }
+}
+function kirim() {
+  clearTimeout(tunda);
+  keadaan.q = $('cari').value;
+  const { skill: mintaSkill } = pahami(keadaan.q);
+  if (mintaSkill && !skill) { location.href = `${dasar}skill/?q=${encodeURIComponent(keadaan.q.trim())}`; return; }
+  $('cari').blur();
+  tampilkan();
+  $('judul-daftar').scrollIntoView({ block: 'start' });
+  dalami().catch(gagal);
 }
 
 function baris(r, i) {
@@ -222,7 +273,8 @@ if (saringan.some(nilai)) $('panel-saring').open = true;
 if ([...$('urut').options].some((o) => o.value === alamat.get('urut'))) $('urut').value = alamat.get('urut');
 $('cari').value = keadaan.q;
 $('cari').addEventListener('input', (e) => { clearTimeout(tunda); tunda = setTimeout(() => { keadaan.q = e.target.value; tampilkan(); }, 160); });
-$('form-cari').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(tunda); keadaan.q = $('cari').value; $('cari').blur(); tampilkan(); $('judul-daftar').scrollIntoView({ block: 'start' }); });
+$('form-cari').addEventListener('submit', (e) => { e.preventDefault(); kirim(); });
+for (const b of document.querySelectorAll('[data-contoh]')) b.addEventListener('click', () => { $('cari').value = b.dataset.contoh; kirim(); });
 $('urut').addEventListener('change', () => tampilkan());
 for (const b of rak) b.addEventListener('click', () => { keadaan.rak = b.dataset.kategori; batas = PER_HALAMAN; muat(); });
 $('lebih').addEventListener('click', () => { batas += PER_HALAMAN; const pertama = gambar(true); perbaruiLebih(); pertama?.querySelector('a').focus({ preventScroll: true }); });
@@ -230,7 +282,7 @@ $('muat-semua').addEventListener('click', () => muat(true).catch(gagal));
 $('bersihkan').addEventListener('click', () => { for (const s of saringan) { if (s.type === 'checkbox') s.checked = false; else s.value = ''; } tampilkan(); });
 document.addEventListener('favorit', () => {
   const lama = simpanan.baca('favorit-data', {}), ada = new Map(semua.map((r) => [r.slug, r]));
-  simpanan.tulis('favorit-data', Object.fromEntries(daftarFavorit().map((f) => { const r = ada.get(f); if (!r) return [f, lama[f]]; const { kunci, cari, cocok, ...inti } = r; return [f, inti]; }).filter(([, r]) => r)));
+  simpanan.tulis('favorit-data', Object.fromEntries(daftarFavorit().map((f) => { const r = ada.get(f); if (!r) return [f, lama[f]]; const { kunci, arti, cari, cocok, ...inti } = r; return [f, inti]; }).filter(([, r]) => r)));
   $('jumlah-favorit') && ($('jumlah-favorit').textContent = daftarFavorit().length);
   if (keadaan.rak === 'favorit') tampilkan(true);
 });
@@ -244,4 +296,5 @@ tampilkan();
   isiJumlah();
   isiPilihan();
   await muat();
+  await dalami();
 })().catch(gagal);

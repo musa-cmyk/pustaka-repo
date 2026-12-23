@@ -1,0 +1,7 @@
+---
+import Ikon from './Ikon.astro';
+const { petunjuk, contoh } = Astro.props;
+---
+<form class="cari" role="search" id="form-cari"><Ikon nama="search" /><input id="cari" type="search" name="q" placeholder={petunjuk} aria-label="Ceritakan kebutuhanmu" autocomplete="off" enterkeyhint="search" /><button class="tombol utama" type="submit">Cari</button></form>
+<div class="contoh-cari" id="contoh-cari"><span>Tulis seperti bertanya ke teman. Contohnya:</span><ul>{contoh.map((c) => <li><button type="button" data-contoh={c}>{c}</button></li>)}</ul></div>
+<p class="paham" id="paham" hidden><span></span> <a id="silang" hidden></a></p>
