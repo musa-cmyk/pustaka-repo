@@ -1,0 +1,8 @@
+{'en': 2019, 'zh': 192} sudah ada 0
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  8.55it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 22.12it/s]Fetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  2.30it/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 16.64it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  3.01it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  3.01it/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+en 2000 49 teks/detik
+en 2019 48 teks/detik
+zh 192 37 teks/detik
