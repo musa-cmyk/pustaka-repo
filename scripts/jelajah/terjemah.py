@@ -2,7 +2,7 @@
 
 Pemakaian: terjemah.py teks.json simpanan.json hasil.json [bagian/jumlah] [menit]
 teks.json     daftar teks asli
-simpanan.json {teks asli: terjemahan} dari pengumpulan sebelumnya; tidak dikerjakan lagi
+simpanan.json {teks asli: terjemahan} dari pengumpulan sebelumnya; hanya yang kosong dicoba lagi
 hasil.json    terjemahan baru. Nilai kosong berarti tidak lolos pemeriksaan mutu
 """
 import json, os, re, subprocess, sys, time
@@ -44,9 +44,9 @@ class Penerjemah:
         self.tok = AutoTokenizer.from_pretrained(f"asal-{kode}")
         self.model = ctranslate2.Translator(dir_model, device="cpu", inter_threads=1, intra_threads=os.cpu_count())
 
-    def __call__(self, daftar):
+    def __call__(self, daftar, teliti=False):
         potong = [self.tok.convert_ids_to_tokens(self.tok.encode(t, truncation=True, max_length=200)) for t in daftar]
-        hasil = self.model.translate_batch(potong, beam_size=2, max_batch_size=4096, batch_type="tokens", max_decoding_length=220, repetition_penalty=1.1, no_repeat_ngram_size=4)
+        hasil = self.model.translate_batch(potong, beam_size=6 if teliti else 2, max_batch_size=4096, batch_type="tokens", max_decoding_length=220, repetition_penalty=1 if teliti else 1.1, no_repeat_ngram_size=0 if teliti else 4)
         return [self.tok.decode(self.tok.convert_tokens_to_ids(h.hypotheses[0]), skip_special_tokens=True).strip() for h in hasil]
 
 
@@ -101,7 +101,7 @@ def main():
     simpanan = json.load(open(berkas_simpanan, encoding="utf8")) if os.path.exists(berkas_simpanan) else {}
     antrean = {"en": [], "zh": []}
     for t in json.load(open(berkas_teks, encoding="utf8")):
-        if t not in simpanan and bahasa(t):
+        if not simpanan.get(t) and bahasa(t):
             antrean[bahasa(t)].append(t)
     antrean = {k: v[bagian::jumlah] for k, v in antrean.items()}
     print({k: len(v) for k, v in antrean.items()}, "sudah ada", len(simpanan), flush=True)
@@ -118,12 +118,19 @@ def main():
                 asal = antrean[kode][i:i + 1000]
                 potong = [re.sub(r"\s*\S*\u2026$", "", t) or t for t in asal]
                 sumber = potong if kode == "en" else zh(potong)
-                for a, p, h in zip(asal, sumber, en(sumber)):
-                    h = rapikan(h)
-                    baru[a] = (h.rstrip(" ,.;:-") + "\u2026" if a.endswith("\u2026") else h) if mutu(p, h) else ""
+                sisa = list(zip(asal, sumber))
+                for teliti in (False, True):
+                    ditolak = []
+                    for (a, p), h in zip(sisa, en([p for _, p in sisa], teliti) if sisa else []):
+                        h = rapikan(h)
+                        lolos = mutu(p, h)
+                        baru[a] = (h.rstrip(" ,.;:-") + "\u2026" if a.endswith("\u2026") else h) if lolos else ""
+                        if not lolos:
+                            ditolak.append((a, p))
+                    sisa = ditolak
             print(kode, len(antrean[kode]), f"{len(baru) / (time.time() - mulai):.0f} teks/detik", flush=True)
     print("dipakai", sum(bool(v) for v in baru.values()), "dari", len(baru))
-    json.dump(baru, open(berkas_hasil, "w", encoding="utf8"), ensure_ascii=False)
+    json.dump(baru, open(berkas_hasil, "w", encoding="utf8"))
 
 
 if __name__ == "__main__":

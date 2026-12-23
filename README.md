@@ -77,11 +77,19 @@ Kode: **GPL-3.0-or-later** ([LICENSE](LICENSE)) dengan ketentuan atribusi di [NO
 | satori (gambar pratinjau tautan) | MPL-2.0 |
 | Lucide (ikon) | ISC |
 | Red Hat Display, Red Hat Text | OFL-1.1 |
+| OPUS-MT en-id, zh-en (terjemahan otomatis) | Apache-2.0 / CC-BY-4.0 |
 | sharp (ikon dan gambar pratinjau) | Apache-2.0 |
 
-## Indeks Jelajah
+## Indeks otomatis
 
-Halaman `/jelajah/` berisi semua repo publik berbintang 1.000 ke atas dan skill (`SKILL.md`) di dalamnya. Robot **Perbarui indeks Jelajah** mengumpulkannya setiap Minggu dini hari, atau saat dijalankan dari tab Actions. Hasilnya disimpan sebagai berkas rilis `data-jelajah`, bukan di dalam repo, supaya riwayat Git tetap kecil.
+Selain repo pilihan di `data/repos/`, rak kategori dan halaman `/skill/` memuat semua repo publik berbintang 1.000 ke atas beserta skill (`SKILL.md`) di dalamnya.
+
+1. **Kumpulkan repo dan skill** berjalan setiap Minggu dini hari, atau lewat tab Actions.
+2. **Terjemahkan dan susun indeks** menerjemahkan deskripsi baru di mesin robot (model OPUS-MT dari Helsinki-NLP), memeriksa mutunya, lalu menyusun indeks. Terjemahan lama dipakai ulang.
+
+Hasilnya disimpan sebagai berkas rilis `data-jelajah`, bukan di dalam repo, supaya riwayat Git tetap kecil.
 
 - Aturan kategori dan penyaringan konten: `scripts/jelajah/golongan.mjs`
+- Bidang skill: `scripts/jelajah/bidang.mjs`
+- Terjemahan dan pemeriksaan mutunya: `scripts/jelajah/terjemah.py`
 - Padanan kata Indonesia untuk pencarian: `src/scripts/sinonim.js`

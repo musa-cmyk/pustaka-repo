@@ -1,0 +1,60 @@
+---
+import Ikon from './Ikon.astro';
+import { adaTren } from '../lib/data.mjs';
+import situs from '../situs.mjs';
+const { jenis, rak, lokal, bahasa = [], lisensi = [] } = Astro.props;
+const repo = jenis === 'repo';
+---
+<div id="penjelajah" data-jenis={jenis}>
+  <svg width="0" height="0" class="simbol" aria-hidden="true">{rak.filter((k) => k.id && k.id !== 'favorit').map((k) => <symbol id={`rak-${k.id}`} viewBox="0 0 24 24"><Ikon nama={k.ikon} ukuran={24} /></symbol>)}</svg>
+  <section class="rak" aria-label={repo ? 'Kategori' : 'Bidang'}>
+    <div class="buku-buku" role="group" aria-label={repo ? 'Pilih kategori' : 'Pilih bidang'}>
+      {rak.map((k) => <button class="buku" type="button" data-kategori={k.id} aria-pressed={String(!k.id)}><Ikon nama={k.ikon} /><span>{k.nama}</span><small id={k.id === 'favorit' ? 'jumlah-favorit' : undefined}>{k.jumlah}</small></button>)}
+    </div>
+  </section>
+  <slot name="tema" />
+  <section class="wadah koleksi">
+    <div class="kepala-daftar">
+      <div><h2 id="judul-daftar">Semua {jenis}</h2><p class="redup" id="status" role="status"></p></div>
+      <label>Urutkan <select id="urut"><option value="populer">Terpopuler</option>{repo && adaTren && <option value="naik">Sedang naik</option>}<option value="segar">Terakhir diperbarui</option>{repo && <option value="baru">Terbaru ditambahkan</option>}<option value="nama">Nama A–Z</option></select></label>
+    </div>
+    <details class="panel-saring" id="panel-saring">
+      <summary><Ikon nama="sliders-horizontal" ukuran={18} />Filter <b id="jumlah-saring"></b></summary>
+      <div class="isian">
+        <label>Bintang minimal<select data-saring="min"><option value="">Semua</option>{[1000, 2500, 5000, 10000, 20000, 50000, 100000].filter((n) => n > 1000).map((n) => <option value={n}>{n.toLocaleString('id-ID')}</option>)}</select></label>
+        {repo && <label>Bahasa kode<select data-saring="bahasa"><option value="">Semua</option>{bahasa.map((b) => <option>{b}</option>)}</select></label>}
+        {repo && <label>Lisensi<select data-saring="lisensi"><option value="">Semua</option><option value="ada">Ada lisensi</option>{lisensi.map((l) => <option>{l}</option>)}</select></label>}
+        {!repo && <label>Dari repo<input data-saring="sumber" type="text" placeholder="Misalnya: anthropics" autocomplete="off" /></label>}
+        <label>Diperbarui<select data-saring="umur"><option value="">Kapan saja</option><option value="1">1 bulan terakhir</option><option value="3">3 bulan terakhir</option><option value="12">1 tahun terakhir</option></select></label>
+        {repo && <label class="centang"><input data-saring="panduan" type="checkbox" />Ada panduan lengkap</label>}
+        {repo && <label class="centang"><input data-saring="aktif" type="checkbox" />Sembunyikan yang diarsipkan</label>}
+      </div>
+      <button class="tombol" id="bersihkan" type="button" hidden><Ikon nama="rotate-ccw" ukuran={16} />Hapus filter</button>
+    </details>
+    <ol class="daftar" id="daftar"><slot /></ol>
+    <button class="tombol besar lebih" id="lebih" type="button" hidden><Ikon nama="chevron-down" ukuran={18} /><span></span></button>
+    <button class="tombol besar lebih" id="muat-semua" type="button" hidden><Ikon nama="download" ukuran={18} /><span></span></button>
+    <div class="kosong" id="kosong" hidden><Ikon nama="search-x" ukuran={32} /><p>Belum ada {jenis} yang cocok. Kurangi filternya, atau coba kata lain.</p>{repo && <a class="tombol utama" href={situs.tambah}><Ikon nama="plus" ukuran={18} />Tambah repo</a>}</div>
+    {repo && <div class="kosong" id="kosong-favorit" hidden><Ikon nama="bookmark" ukuran={32} /><p>Belum ada favorit. Tekan ikon penanda di samping repo untuk menyimpannya di perangkat ini.</p></div>}
+    <slot name="akhir" />
+  </section>
+  <template id="contoh-baris"><li>
+    <span class="nomor" aria-hidden="true" data-isi="nomor"></span>
+    <div class="isi-baris"><h3><a data-isi="judul"></a></h3><small class="alamat" data-isi="alamat"></small><p data-isi="deskripsi"></p>
+      <ul class="ciri"><li data-isi="rak"><svg class="ikon" width="15" height="15"><use></use></svg><span></span></li><li data-isi="panduan"><Ikon nama="book-open" ukuran={15} />Ada panduan</li><li data-isi="bahasa"><Ikon nama="code" ukuran={15} /><span></span></li><li data-isi="naik"><Ikon nama="trending-up" ukuran={15} /><span></span></li><li class="awas" data-isi="awas"><Ikon nama="clock-alert" ukuran={15} /><span></span></li></ul></div>
+    <span class="bintang" title="Bintang di GitHub"><Ikon nama="star" ukuran={16} label="Bintang" /><span data-isi="bintang"></span></span>
+    <span class="aksi"><button class="tombol-ikon" type="button" aria-pressed="false" data-isi="simpan"><Ikon nama="bookmark" ukuran={18} /></button><a class="tombol-ikon" target="_blank" rel="noopener nofollow" data-buka-repo title="Buka di GitHub" data-isi="github"><Ikon nama="external-link" ukuran={18} /></a></span>
+  </li></template>
+  <dialog id="rincian" aria-labelledby="judul-rincian">
+    <div class="kepala-dialog"><h2 id="judul-rincian" data-rinci="judul"></h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+    <p class="alamat" data-rinci="alamat"></p>
+    <p class="arti" data-rinci="deskripsi"></p>
+    <p class="redup kecil" data-rinci="belum">Deskripsi ini masih dalam bahasa aslinya karena terjemahan otomatisnya kurang baik.</p>
+    <div class="asal" data-rinci="asal"><small data-rinci="cap"></small><p lang="en" data-rinci="asli"></p></div>
+    <dl class="rinci"><div><dt>Bintang</dt><dd data-rinci="bintang"></dd></div><div><dt>{repo ? 'Kategori' : 'Bidang'}</dt><dd data-rinci="rak"></dd></div>{repo && <div><dt>Bahasa kode</dt><dd data-rinci="bahasa"></dd></div>}{repo && <div><dt>Lisensi</dt><dd data-rinci="lisensi"></dd></div>}<div><dt>Diperbarui</dt><dd data-rinci="usia"></dd></div></dl>
+    <p class="redup kecil">Belum diperiksa pengelola. {repo ? 'Banyak bintang bukan jaminan aman, jadi baca README-nya dulu.' : 'Skill bisa menjalankan perintah di komputermu, jadi baca isinya dulu.'}</p>
+    <div class="tombol-tombol"><a class="tombol utama" target="_blank" rel="noopener nofollow" data-buka-repo data-rinci="github"><Ikon nama="external-link" ukuran={18} />{repo ? 'Buka di GitHub' : 'Buka skill'}</a><a class="tombol" target="_blank" rel="noopener nofollow" data-rinci="readme"><Ikon nama={repo ? 'book-open' : 'book-marked'} ukuran={18} />{repo ? 'Baca README' : 'Repo asalnya'}</a>{repo && <button class="tombol" type="button" aria-pressed="false" data-rinci="simpan"><Ikon nama="bookmark" ukuran={18} /><span>Simpan</span></button>}</div>
+  </dialog>
+  <script type="application/json" id="data-lokal" is:inline set:html={JSON.stringify(lokal).replace(/</g, '\\u003c')}></script>
+</div>
+<script>import '../scripts/daftar.js';</script>

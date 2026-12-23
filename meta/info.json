@@ -2,11 +2,11 @@
   "schema": 1,
   "announcements": [
     {
-      "id": "2026-12-23-jelajah",
+      "id": "2026-12-23-satu-daftar",
       "type": "info",
-      "title": "Baru: Jelajah dan filter pencarian",
-      "body": "Cari di puluhan ribu repo dan skill AI berbintang 1.000 ke atas. Saring menurut bintang, kategori, bahasa kode, lisensi, dan waktu pembaruan.",
-      "url": "https://musa-cmyk.github.io/pustaka-repo/jelajah/",
+      "title": "Semua repo dan skill kini dalam satu rak",
+      "body": "Puluhan ribu repo sudah masuk kategori di daftar utama, lengkap dengan judul dan penjelasannya. Skill AI juga punya raknya sendiri.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/",
       "date": "2026-12-23",
       "pinned": false
     },

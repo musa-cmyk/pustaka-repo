@@ -1,81 +1,29 @@
 ---
 import Ikon from '../components/Ikon.astro';
+import Penjelajah from '../components/Penjelajah.astro';
 import Dasar from '../layouts/Dasar.astro';
-import { adaTren, daftar, diperiksa, formatAngka, formatTanggal, jumlahSkill, kategori, koleksi } from '../lib/data.mjs';
+import { daftar, diperiksa, formatAngka, formatTanggal, kategori, koleksi } from '../lib/data.mjs';
+import { bulanKe, indeks } from '../lib/indeks.mjs';
 import situs from '../situs.mjs';
-const bahasa = [...new Set(daftar.map((r) => r.bahasa).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-const lisensi = [...new Set(daftar.map((r) => r.lisensi).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-const jumlah = (id) => daftar.filter((r) => r.kategori === id).length;
+const unik = (n) => [...new Set(daftar.map((r) => r[n]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const jumlah = (id) => daftar.filter((r) => r.kategori === id).length + (indeks?.kategori.find((k) => k.id === id)?.total ?? 0);
+const total = kategori.reduce((n, k) => n + jumlah(k.id), 0);
+const jumlahSkill = indeks?.bidang.reduce((n, b) => n + b.jumlah, 0) ?? 0;
+const rak = [{ id: '', nama: 'Semua', ikon: 'library-big', jumlah: formatAngka(total) }, { id: 'favorit', nama: 'Favorit', ikon: 'bookmark', jumlah: 0 }, ...kategori.map((k) => ({ ...k, jumlah: formatAngka(jumlah(k.id)) }))];
+const lokal = { repo: daftar.map((r) => ({ slug: r.slug, alamat: r.repo, judul: r.judul, bintang: r.bintang ?? -1, deskripsi: r.deskripsi, rak: r.kategori, bahasa: r.bahasa ?? '', lisensi: r.lisensi ?? '', bulan: r.diperbarui ? bulanKe(r.diperbarui) : 9999, arsip: r.arsip ? 1 : 0, topik: (r.topik ?? []).join(' '), baru: r.ditambahkan, skor: r.tren?.skor, naik: r.tren?.naik ?? 0, rentang: r.tren?.rentang, url: r.url })) };
 ---
 <Dasar>
   <section class="wadah pembuka">
     <h1>Cari repo yang tepat, langsung dari raknya.</h1>
-    <p>{daftar.length} repo GitHub pilihan, dengan penjelasan dan panduan berbahasa Indonesia.</p>
-    <form class="cari" role="search" id="form-cari">
-      <Ikon nama="search" />
-      <input id="cari" type="search" name="q" placeholder="Misalnya: potong video" aria-label="Cari repo atau kebutuhan" autocomplete="off" />
-    </form>
+    <p><span id="total">{formatAngka(total)}</span> repo GitHub dalam {kategori.length} kategori, dengan penjelasan berbahasa Indonesia.</p>
+    <form class="cari" role="search" id="form-cari"><Ikon nama="search" /><input id="cari" type="search" name="q" placeholder="Misalnya: potong video" aria-label="Cari repo atau kebutuhan" autocomplete="off" /></form>
   </section>
-  <section class="rak" aria-label="Kategori">
-    <div class="buku-buku" role="group" aria-label="Pilih kategori">
-      <button class="buku" type="button" data-kategori="" aria-pressed="true"><Ikon nama="library-big" /><span>Semua</span><small>{daftar.length}</small></button>
-      <button class="buku" type="button" data-kategori="favorit" aria-pressed="false"><Ikon nama="bookmark" /><span>Favorit</span><small id="jumlah-favorit">0</small></button>
-      {kategori.map((k) => <button class="buku" type="button" data-kategori={k.id} aria-pressed="false"><Ikon nama={k.ikon} /><span>{k.nama}</span><small>{jumlah(k.id)}</small></button>)}
-    </div>
-  </section>
-  <section class="wadah tema geser" aria-labelledby="judul-tema">
-    <h2 id="judul-tema">Mulai dari kebutuhan</h2>
-    <ul>{koleksi.map((k) => <li><a href={`${situs.dasar}koleksi/${k.id}/`}><Ikon nama={k.ikon} ukuran={24} /><span><strong>{k.judul}</strong><small>{k.isi.length} repo</small></span><Ikon nama="arrow-right" /></a></li>)}{jumlahSkill > 0 && <li><a href={`${situs.dasar}skill/`}><Ikon nama="wand-sparkles" ukuran={24} /><span><strong>Daftar skill AI</strong><small>{formatAngka(jumlahSkill)} skill</small></span><Ikon nama="arrow-right" /></a></li>}</ul>
-  </section>
-  <section class="wadah koleksi">
-    <div class="kepala-daftar">
-      <h2 id="judul-daftar" aria-live="polite">Semua repo</h2>
-      <label>Urutkan <select id="urut"><option value="populer">Terpopuler</option>{adaTren && <option value="naik">Sedang naik</option>}<option value="baru">Terbaru ditambahkan</option><option value="segar">Terakhir diperbarui</option></select></label>
-    </div>
-    <details class="panel-saring" id="panel-saring">
-      <summary><Ikon nama="sliders-horizontal" ukuran={18} />Filter <b id="jumlah-saring"></b></summary>
-      <div class="isian">
-        <label>Bintang minimal<select data-saring="min"><option value="">Semua</option><option value="1000">1.000</option><option value="5000">5.000</option><option value="10000">10.000</option><option value="50000">50.000</option><option value="100000">100.000</option></select></label>
-        <label>Bahasa kode<select data-saring="bahasa"><option value="">Semua</option>{bahasa.map((b) => <option>{b}</option>)}</select></label>
-        <label>Lisensi<select data-saring="lisensi"><option value="">Semua</option><option value="ada">Ada lisensi</option>{lisensi.map((l) => <option>{l}</option>)}</select></label>
-        <label>Diperbarui<select data-saring="umur"><option value="">Kapan saja</option><option value="31">1 bulan terakhir</option><option value="92">3 bulan terakhir</option><option value="365">1 tahun terakhir</option></select></label>
-      </div>
-      <button class="tombol" id="bersihkan" type="button" hidden><Ikon nama="rotate-ccw" ukuran={16} />Hapus filter</button>
-    </details>
-    <ol class="daftar" id="daftar">
-      {daftar.map((r, i) => (
-        <li data-slug={r.slug} data-kategori={r.kategori} data-bintang={r.bintang ?? -1} data-naik={r.tren?.skor ?? -9} data-bahasa={r.bahasa ?? ''} data-lisensi={r.lisensi ?? ''} data-baru={r.ditambahkan} data-segar={r.diperbarui ?? ''} data-judul={r.judul} data-cari={[r.judul, r.repo, r.deskripsi, r.kat.nama, ...(r.topik ?? [])].join(' ').toLowerCase()}>
-          <span class="nomor" aria-hidden="true">{i + 1}</span>
-          <div class="isi-baris">
-            <h3><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h3>
-            <p>{r.deskripsi}</p>
-            <ul class="ciri">
-              <li><Ikon nama={r.kat.ikon} ukuran={15} />{r.kat.nama}</li>
-              {r.panduan && <li><Ikon nama="book-open" ukuran={15} />Ada panduan</li>}
-              {r.tren?.naik > 0 && <li><Ikon nama="trending-up" ukuran={15} />+{formatAngka(r.tren.naik)} dalam {r.tren.rentang} hari</li>}
-              {r.peringatan.map((p) => <li class="awas"><Ikon nama={p.ikon} ukuran={15} />{p.teks}</li>)}
-            </ul>
-          </div>
-          <span class="bintang" title="Bintang di GitHub"><Ikon nama="star" ukuran={16} label="Bintang" />{formatAngka(r.bintang)}</span>
-          <span class="aksi">
-          <button class="tombol-ikon" type="button" data-favorit={r.slug} aria-pressed="false" aria-label={`Simpan ${r.judul} ke favorit`} title="Simpan ke favorit"><Ikon nama="bookmark" ukuran={18} /></button>
-          <a class="tombol-ikon" href={r.url} target="_blank" rel="noopener" data-buka-repo aria-label={`Buka ${r.judul} di GitHub`} title="Buka di GitHub"><Ikon nama="external-link" ukuran={18} /></a>
-          </span>
-        </li>
-      ))}
-    </ol>
-    <button class="tombol besar lebih" id="lebih" type="button" hidden><Ikon nama="chevron-down" ukuran={18} /><span></span></button>
-    <div class="kosong" id="kosong" hidden>
-      <Ikon nama="search-x" ukuran={32} />
-      <p>Belum ada repo yang cocok. Tahu repo yang pas?</p>
-      <a class="tombol utama" href={situs.tambah}><Ikon nama="plus" ukuran={18} />Tambah repo</a>
-    </div>
-    <div class="kosong" id="kosong-favorit" hidden>
-      <Ikon nama="bookmark" ukuran={32} />
-      <p>Belum ada favorit. Tekan ikon penanda di samping repo untuk menyimpannya di perangkat ini.</p>
-    </div>
-    <a class="ajak-jelajah" id="ajak-jelajah" href={`${situs.dasar}jelajah/`}><Ikon nama="compass" ukuran={26} /><span><strong>Belum ketemu?</strong> Cari di indeks otomatis berisi repo dan skill berbintang 1.000 ke atas.</span><Ikon nama="arrow-right" /></a>
-    <p class="redup catatan"><Ikon nama="clock" ukuran={15} />{diperiksa ? `Jumlah bintang diperbarui ${formatTanggal(diperiksa)}.` : 'Jumlah bintang sedang disiapkan.'}</p>
-  </section>
-  <script>import '../scripts/beranda.js';</script>
+  <Penjelajah jenis="repo" rak={rak} lokal={lokal} bahasa={unik('bahasa')} lisensi={unik('lisensi')}>
+    <section slot="tema" class="wadah tema geser" aria-labelledby="judul-tema">
+      <h2 id="judul-tema">Mulai dari kebutuhan</h2>
+      <ul>{koleksi.map((k) => <li><a href={`${situs.dasar}koleksi/${k.id}/`}><Ikon nama={k.ikon} ukuran={24} /><span><strong>{k.judul}</strong><small>{k.isi.length} repo</small></span><Ikon nama="arrow-right" /></a></li>)}<li><a href={`${situs.dasar}skill/`}><Ikon nama="wand-sparkles" ukuran={24} /><span><strong>Daftar skill AI</strong><small>{jumlahSkill ? `${formatAngka(jumlahSkill)} skill` : 'Untuk Claude dan lainnya'}</small></span><Ikon nama="arrow-right" /></a></li></ul>
+    </section>
+    {daftar.slice(0, 30).map((r, i) => <li><span class="nomor" aria-hidden="true">{i + 1}</span><div class="isi-baris"><h3><a href={`${situs.dasar}repo/${r.slug}/`} data-buka-repo>{r.judul}</a></h3><small class="alamat">{r.repo}</small><p>{r.deskripsi}</p></div><span class="bintang"><Ikon nama="star" ukuran={16} label="Bintang" />{formatAngka(r.bintang)}</span></li>)}
+    <p slot="akhir" class="redup catatan"><Ikon nama="clock" ukuran={15} /><span>{diperiksa ? `Diperbarui ${formatTanggal(diperiksa)}.` : 'Data sedang disiapkan.'} Repo bertanda "Ada panduan" dipilih dan dijelaskan pengelola. Lainnya dikumpulkan otomatis dari repo berbintang 1.000 ke atas, dan deskripsinya diterjemahkan mesin. <a href={situs.lapor}>Laporkan</a> kalau ada yang keliru.</span></p>
+  </Penjelajah>
 </Dasar>

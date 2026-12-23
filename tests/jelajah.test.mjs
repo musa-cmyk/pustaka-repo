@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { kumpulkanRepo } from '../scripts/jelajah/cari.mjs';
 import { GOLONGAN, golongkan, layak } from '../scripts/jelajah/golongan.mjs';
-import { bacaKepala, kumpulkanSkill } from '../scripts/jelajah/skill.mjs';
+import { bacaKepala, kumpulkanSkill, pendek } from '../scripts/jelajah/skill.mjs';
 import { daftarTeks, saring, susun } from '../scripts/jelajah/susun.mjs';
 
 const buat = (id, bintang, ubah = {}) => ({ id, full_name: `o/r${id}`, description: 'A tool', stargazers_count: bintang, language: 'Go', license: { spdx_id: 'MIT' }, pushed_at: '2026-12-01T00:00:00Z', created_at: `${2010 + (id % 15)}-05-01`, topics: [], archived: false, private: false, ...ubah });
@@ -70,4 +70,10 @@ test('kategori indeks sama dengan rak di situs', async () => {
 test('kata Indonesia dicari bersama padanannya', async () => {
   const { uraikan } = await import('../src/scripts/sinonim.js');
   assert.deepEqual(uraikan('Potong  video'), [['potong', 'cut', 'trim', 'crop'], ['video']]);
+});
+
+test('teks yang terpotong di tengah emoji tetap utuh', () => {
+  const potong = pendek(`${'a'.repeat(8)}🍀🍀🍀`, 10);
+  assert.equal(potong, `${'a'.repeat(8)}…`);
+  assert.ok(potong.isWellFormed());
 });

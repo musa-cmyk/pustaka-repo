@@ -30,7 +30,9 @@ export function bacaKepala(teks) {
   const bersih = (v) => (typeof v === 'string' ? v : '').replace(/<[^>]*>/g, ' ').replace(/^["']|["']$/g, '').replace(/\s+/g, ' ').trim();
   return { nama: bersih(d?.name).slice(0, 80), deskripsi: pendek(bersih(d?.description), 150) };
 }
-export const pendek = (teks, batas) => (teks.length > batas ? `${teks.slice(0, batas - 1).trimEnd()}…` : teks);
+/** Membuang potongan emoji yang terbelah saat teks dipendekkan. */
+export const utuh = (teks) => teks.replace(/\p{Cs}/gu, '');
+export const pendek = (teks, batas) => (teks.length > batas ? `${utuh(teks.slice(0, batas - 1)).trimEnd()}…` : teks);
 
 /** Hanya mengambil daftar berkas dan isi SKILL.md. Tidak ada kode repo yang dijalankan. */
 async function bacaRepo(nama) {

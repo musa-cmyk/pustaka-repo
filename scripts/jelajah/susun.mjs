@@ -1,5 +1,6 @@
 import { BIDANG, bidangSkill } from './bidang.mjs';
 import { GOLONGAN, golongkan, layak } from './golongan.mjs';
+import { utuh } from './skill.mjs';
 
 const ATAS_REPO = 10000;
 const ATAS_SKILL = 300;
@@ -8,10 +9,10 @@ const bulan = (t) => { const d = new Date(t); return (d.getUTCFullYear() - 2008)
 
 /** Membuang repo terlarang, yang sudah ada di pustaka utama, dan skill salinan. */
 export function saring(mentah, sudahAda = new Set()) {
-  const lolos = mentah.repo.filter(([nama, , deskripsi, topik]) => layak(nama, deskripsi, topik.join(' ')));
+  const lolos = mentah.repo.map((r) => r.with(2, utuh(r[2]))).filter(([nama, , deskripsi, topik]) => layak(nama, deskripsi, topik.join(' ')));
   const boleh = new Set(lolos.map((r) => r[0]));
   const sudah = new Set();
-  const skill = mentah.skill.filter(([nama]) => boleh.has(nama)).map(([nama, bintang, pushed, daftar]) => [nama, bintang, pushed, daftar.filter(([s, , d]) => {
+  const skill = mentah.skill.filter(([nama]) => boleh.has(nama)).map(([nama, bintang, pushed, daftar]) => [nama, bintang, pushed, daftar.map((x) => x.with(2, utuh(x[2]))).filter(([s, , d]) => {
     const kunci = `${s}|${d}`.toLowerCase();
     if (sudah.has(kunci) || !layak(s, d)) return false;
     sudah.add(kunci);
