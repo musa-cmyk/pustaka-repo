@@ -1,4 +1,5 @@
 import { inggris, lokal, t } from './bahasa.js';
+import { layarSelesai } from './layar.js';
 import { simpanan, tandaiFavorit, ubahFavorit } from './simpanan.js';
 
 const { dasar, ajakan: batas } = document.body.dataset;
@@ -46,7 +47,7 @@ $('lonceng').addEventListener('click', bukaPanel);
 $('periksa-info').addEventListener('click', async (e) => { e.currentTarget.disabled = true; await ambilInfo(true); gambarInfo(); $('periksa-info').disabled = false; });
 panel.addEventListener('click', (e) => { if (e.target === panel || e.target.closest('[data-tutup]')) panel.close(); });
 gambarInfo();
-ambilInfo().then(() => {
+ambilInfo().then(() => layarSelesai).then(() => {
   gambarInfo();
   if (urutkan(info).some((i) => i.type === 'penting' && !simpanan.baca('dibaca', []).includes(i.id))) bukaPanel();
 });

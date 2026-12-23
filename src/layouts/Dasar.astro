@@ -4,6 +4,7 @@ import '@fontsource-variable/red-hat-text/wght.css';
 import '../styles/utama.css';
 import Ikon from '../components/Ikon.astro';
 import Bendera from '../components/Bendera.astro';
+import Layar from '../components/Layar.astro';
 import Lambang from '../components/Lambang.astro';
 import situs from '../situs.mjs';
 const { judul, deskripsi = situs.slogan, gambar = 'beranda' } = Astro.props;
@@ -36,6 +37,7 @@ const b = situs.dasar;
     <link rel="manifest" href={`${b}manifest.webmanifest`} />
   </head>
   <body data-dasar={b} data-ajakan={situs.ajakanSetelah} data-saweria={situs.saweria}>
+    <Layar />
     <a class="lompat" href="#isi">Langsung ke isi</a>
     <header class="atas wadah">
       <a class="merek" href={b}><Lambang ukuran={34} /><span>{situs.nama}</span></a>

@@ -1,4 +1,4 @@
-/** Dijalankan sebelum halaman digambar, supaya tema dan bahasa tidak berkedip. */
+/** Dijalankan sebelum halaman digambar, supaya tema, bahasa, dan layar pembuka tidak berkedip. */
 (() => {
   const akar = document.documentElement;
   const baca = (k) => { try { return JSON.parse(localStorage.getItem(`pustaka:${k}`)); } catch { return null; } };
@@ -12,6 +12,13 @@
   gelap.addEventListener('change', pasang);
   addEventListener('storage', pasang);
   addEventListener('tema', pasang);
+  try {
+    if (!sessionStorage.getItem('pustaka:layar')) {
+      sessionStorage.setItem('pustaka:layar', '1');
+      akar.classList.add('ada-layar');
+      setTimeout(() => akar.classList.remove('ada-layar'), 6500);
+    }
+  } catch { /* penyimpanan dimatikan: langsung ke isi */ }
   const diminta = new URLSearchParams(location.search).get('lang');
   if ((['id', 'en'].includes(diminta) ? diminta : baca('bahasa')) === 'en') {
     akar.lang = 'en';

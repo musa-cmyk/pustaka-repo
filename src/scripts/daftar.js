@@ -289,6 +289,8 @@ document.addEventListener('favorit', () => {
   $('jumlah-favorit') && ($('jumlah-favorit').textContent = daftarFavorit().length);
   if (keadaan.rak === 'favorit') tampilkan(true);
 });
+/** Memberi tahu layar pembuka bahwa daftar sudah bisa dilihat. */
+function tandaiSiap() { document.documentElement.dataset.siap = '1'; dispatchEvent(new Event('siap')); }
 function gagal() { memuat = false; tampilkan(true); $('status').textContent = t('Sebagian daftar belum bisa dimuat. Periksa internetmu, lalu muat ulang.'); }
 
 tampilkan();
@@ -299,5 +301,6 @@ tampilkan();
   isiJumlah();
   isiPilihan();
   await muat();
+  tandaiSiap();
   await dalami();
-})().catch(gagal);
+})().catch(gagal).finally(tandaiSiap);
