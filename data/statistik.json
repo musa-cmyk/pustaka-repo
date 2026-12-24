@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-24T18:09:29.876Z",
+  "diperiksa": "2026-12-24T18:11:19.725Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -39,7 +39,7 @@
         "workflows"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T18:06:18Z",
+      "diperbarui": "2026-12-24T18:10:42Z",
       "asli": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents"
     },
     "actualbudget__actual": {
@@ -61,7 +61,7 @@
     "addyosmani__agent-skills": {
       "nama": "addyosmani/agent-skills",
       "url": "https://github.com/addyosmani/agent-skills",
-      "bintang": 126600,
+      "bintang": 126601,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -171,7 +171,7 @@
     "anthropics__skills": {
       "nama": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
-      "bintang": 211721,
+      "bintang": 211722,
       "bahasa": "Python",
       "lisensi": null,
       "topik": [
@@ -388,7 +388,7 @@
     "blader__humanizer": {
       "nama": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
-      "bintang": 84148,
+      "bintang": 84149,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -445,7 +445,7 @@
     "blender__blender": {
       "nama": "blender/blender",
       "url": "https://github.com/blender/blender",
-      "bintang": 24235,
+      "bintang": 24236,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -794,7 +794,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 223700,
+      "bintang": 223701,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2179,7 +2179,7 @@
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-24T15:05:28Z",
+      "diperbarui": "2026-12-24T18:11:38Z",
       "asli": "Artiin: penerjemah dokumen & teks offline untuk Android (PDF, DOCX, EPUB, TXT). by musa-cmyk · Ruang Digital"
     },
     "musa-cmyk__konverta": {
@@ -2190,7 +2190,7 @@
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-24T18:04:42Z",
+      "diperbarui": "2026-12-24T18:11:40Z",
       "asli": "Konverta: konversi file di HP Android (MP3, M4A, MP4, GIF, foto, PDF), terinspirasi Filee"
     },
     "musescore__musescore": {
@@ -2303,7 +2303,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 169649,
+      "bintang": 169651,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2602,7 +2602,7 @@
     "openai__whisper": {
       "nama": "openai/whisper",
       "url": "https://github.com/openai/whisper",
-      "bintang": 115465,
+      "bintang": 115466,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [],
@@ -2613,7 +2613,7 @@
     "opendatalab__mineru": {
       "nama": "opendatalab/MinerU",
       "url": "https://github.com/opendatalab/MinerU",
-      "bintang": 85666,
+      "bintang": 85667,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2854,7 +2854,7 @@
     "public-apis__public-apis": {
       "nama": "public-apis/public-apis",
       "url": "https://github.com/public-apis/public-apis",
-      "bintang": 506175,
+      "bintang": 506177,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2900,7 +2900,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 81323,
+      "bintang": 81324,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3071,7 +3071,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 557874,
+      "bintang": 557875,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3179,7 +3179,7 @@
         "typescript"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T16:57:57Z",
+      "diperbarui": "2026-12-24T18:11:41Z",
       "asli": "🚀 Strapi is the leading open-source headless CMS. It’s 100% JavaScript/TypeScript, fully customizable, and developer-first."
     },
     "streetcomplete__streetcomplete": {
@@ -3350,7 +3350,7 @@
     "tauri-apps__tauri": {
       "nama": "tauri-apps/tauri",
       "url": "https://github.com/tauri-apps/tauri",
-      "bintang": 114103,
+      "bintang": 114104,
       "bahasa": "Rust",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -3693,7 +3693,7 @@
         "vercel"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T17:46:49Z",
+      "diperbarui": "2026-12-24T18:11:44Z",
       "asli": "The React Framework"
     },
     "videolan__vlc": {
