@@ -1,0 +1,29 @@
+{
+  "pemilik": "contoh-pustaka",
+  "pilihan": [
+    ["potong-video", "Potong Video", "video", 18400, "TypeScript", "Potong dan gabung video tanpa menurunkan kualitasnya.", "Memotong bagian video yang tidak diperlukan dalam hitungan detik."],
+    ["hapus-latar", "Hapus Latar", "gambar-desain", 15200, "Python", "Hapus latar belakang foto secara otomatis dengan AI.", "Membuat foto produk atau pas foto berlatar polos."],
+    ["catatan-harian", "Catatan Harian", "desktop", 12900, "Rust", "Aplikasi catatan Markdown yang tersimpan di perangkat sendiri.", "Mencatat pelajaran, rapat, dan ide tanpa akun."],
+    ["suara-ke-teks", "Suara ke Teks", "audio", 11300, "C++", "Ubah rekaman suara menjadi teks, langsung di laptop.", "Membuat transkrip rapat, wawancara, atau pelajaran."],
+    ["rekam-layar", "Rekam Layar", "video", 9700, "Go", "Rekam layar dan suara, lalu simpan sebagai MP4 atau GIF.", "Membuat video tutorial atau bahan ajar."],
+    ["kuis-kelas", "Kuis Kelas", "pendidikan", 8600, "Vue", "Kuis interaktif yang bisa dijalankan di jaringan sekolah.", "Mengadakan kuis bersama siswa tanpa internet."],
+    ["pdf-serbaguna", "PDF Serbaguna", "desktop", 7400, "Java", "Gabung, pisah, dan kompres PDF dari satu tempat.", "Merapikan dokumen sebelum dikirim atau dicetak."],
+    ["subtitle-otomatis", "Subtitle Otomatis", "video", 5200, "Python", "Buat dan selaraskan subtitle dari suara di dalam video.", "Menambahkan teks pada video supaya mudah diikuti."],
+    ["ui-komponen", "UI Komponen", "web", 4800, "TypeScript", "Library komponen React siap pakai dengan dark mode.", "Menyusun tampilan aplikasi web dengan cepat."]
+  ],
+  "panduan": "### Untuk apa\n\n{fungsi} Hasilnya tidak diproses ulang, jadi kualitasnya tetap sama.\n\n### Cocok untuk siapa\n\nGuru, pembuat konten, dan siapa saja yang sering menyiapkan video pendek.\n\n### Cara mulai\n\n1. Unduh pemasangnya dari halaman rilis.\n2. Seret video ke jendelanya, lalu tandai bagian yang mau diambil.\n3. Tekan **Simpan** dan tunggu beberapa detik.\n",
+  "otomatis": [
+    ["video-kilat", "video", 3100, "Rust", "Video cutter for short clips", "Alat ringan untuk memotong klip pendek lewat drag and drop.", "Untuk memotong video sebelum diunggah."],
+    ["cut-timeline", "video", 2600, "TypeScript", "Timeline component for cutting video in the browser", "Komponen timeline untuk memotong video langsung di browser.", "Untuk menambahkan fitur potong video ke aplikasi web."],
+    ["ffmpeg-panel", "video", 1900, "Python", "A GUI wrapper for common FFmpeg tasks", "Wrapper FFmpeg dengan tampilan grafis untuk tugas yang sering dipakai.", "Untuk mengubah format dan memotong video tanpa mengetik perintah."],
+    ["agent-kit", "ai", 24600, "Python", "Open source framework for building AI agents", "Framework open source untuk membuat AI agent dengan workflow yang bisa dipantau.", "Untuk merangkai AI agent yang mengerjakan tugas bertahap."],
+    ["model-ringan", "ai", 13800, "C++", "Run small language models on a laptop", "Menjalankan model bahasa kecil di laptop, tanpa GPU khusus.", "Untuk mencoba AI secara offline."],
+    ["rag-dokumen", "ai", 6700, "Python", "Self-hosted RAG over your own documents", "Server RAG yang bisa di-hosting sendiri untuk dokumen pribadi.", "Untuk bertanya jawab dengan isi dokumen sendiri."],
+    ["prompt-lab", "ai", 3900, "TypeScript", "Compare prompts side by side", "Membandingkan beberapa prompt dan model dalam satu dashboard.", "Untuk mencari prompt yang hasilnya paling baik."],
+    ["bench-llm", "ai", 2200, "Python", "Small benchmark suite for LLMs", "Kumpulan benchmark ringkas untuk menguji LLM.", "Untuk membandingkan kemampuan model sebelum dipakai."]
+  ],
+  "koleksi": [
+    ["alat-untuk-guru", "Alat untuk guru", "school", "Menyiapkan materi dan merekam pelajaran.", ["kuis-kelas", "rekam-layar", "pdf-serbaguna"]],
+    ["mulai-membuat-video", "Mulai membuat video", "clapperboard", "Dari merekam sampai siap dibagikan.", ["rekam-layar", "potong-video", "subtitle-otomatis"]]
+  ]
+}

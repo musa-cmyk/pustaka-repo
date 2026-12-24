@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- Tata letak gambar README. Dirangkai susun.py; #nama menentukan bagiannya. -->
+<style>
+@font-face{font-family:"Red Hat Display";src:url("HURUF/red-hat-display/files/red-hat-display-latin-wght-normal.woff2");font-weight:300 900}
+@font-face{font-family:"Red Hat Text";src:url("HURUF/red-hat-text/files/red-hat-text-latin-wght-normal.woff2");font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;background:transparent;font-family:"Red Hat Text",sans-serif}
+h1,b{font-family:"Red Hat Display",sans-serif}
+#banner{width:1600px;height:800px;background:#0B1B36;position:relative;overflow:hidden;color:#fff}
+#banner .teks{position:absolute;left:96px;top:0;bottom:64px;width:500px;display:flex;flex-direction:column;justify-content:center}
+#banner h1{font-size:92px;line-height:1;margin:34px 0 26px;font-weight:800;letter-spacing:-3px}
+#banner p{font-size:31px;line-height:1.42;margin:0;color:#D5DFF2}#banner .kecil{font-size:22px;margin-top:36px;color:#A3B1CB}
+#banner .papan{position:absolute;left:0;right:0;bottom:0;height:64px;background:#2A4270}
+.laptop{position:absolute;left:650px;top:84px;width:800px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.bar{height:36px;background:#fff;border-bottom:1px solid #DAE1EC;display:flex;align-items:center;gap:8px;padding-left:16px}.bar i{width:11px;height:11px;border-radius:50%;background:#C9D3E3}
+.laptop img,.jendela img,.hp img{display:block;width:100%}
+.hp{border:9px solid #060E1D;border-radius:44px;overflow:hidden;background:#060E1D;outline:1px solid #33486F}.hp img{border-radius:35px}
+#banner .hp{position:absolute;left:1236px;top:176px;width:296px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.satu{display:inline-block;padding:3px}.satu .hp{width:560px;border-width:14px;border-radius:70px}.satu .hp img{border-radius:56px}
+.jendela{display:inline-block;width:1100px;border:1px solid #B9C5D8;border-radius:16px;overflow:hidden}
+.jendela.g{border-color:#33486F}.jendela.g .bar{background:#0F1E3A;border-color:#22345A}.jendela.g .bar i{background:#33486F}
+.tombol{display:inline-flex;align-items:center;gap:22px;height:112px;padding:0 44px 0 36px;border-radius:24px;background:#C8F23C;color:#0B1B36;border:2px solid #A9CF27}
+.tombol.w{background:#0B1B36;color:#fff;border-color:#3C5588}.tombol b{font-size:34px;display:block;line-height:1.2;font-weight:800}.tombol span span{font-size:23px;opacity:.8}.tombol>svg{width:52px;height:52px}
+</style>
+<div id="banner"><div class="teks"><img src="IKON" width="112" height="112" style="border-radius:26px;outline:2px solid #33486F"><h1>Pustaka Repo</h1>
+<p>Ceritakan kebutuhanmu, temukan repo GitHub yang tepat.</p><p class="kecil">Aplikasi web untuk HP dan laptop</p></div>
+<div class="laptop"><div class="bar"><i></i><i></i><i></i></div><img src="IN/laptop-terang.png"></div><div class="papan"></div><div class="hp"><img src="IN/hp-hasil.png"></div></div>
+<div class="satu" id="hp-1-cari"><div class="hp"><img src="IN/hp-cari.png"></div></div>
+<div class="satu" id="hp-2-hasil"><div class="hp"><img src="IN/hp-hasil.png"></div></div>
+<div class="satu" id="hp-3-panduan"><div class="hp"><img src="IN/hp-panduan.png"></div></div>
+<div class="satu" id="hp-4-bagikan"><div class="hp"><img src="IN/hp-bagikan.png"></div></div>
+<div class="jendela" id="laptop-terang"><div class="bar"><i></i><i></i><i></i></div><img src="IN/laptop-terang.png"></div>
+<div class="jendela g" id="laptop-gelap"><div class="bar"><i></i><i></i><i></i></div><img src="IN/laptop-gelap.png"></div>
+<div style="padding:12px"><div class="tombol" id="tombol-buka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">LUCIDE_BUKA</svg><span><b>Buka aplikasi</b><span>Langsung di browser</span></span></div></div>
+<div style="padding:12px"><div class="tombol w" id="tombol-tambah"><svg viewBox="0 0 24 24" fill="none" stroke="#C8F23C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">LUCIDE_TAMBAH</svg><span><b>Tambah repo</b><span>Cukup tempel link-nya</span></span></div></div>
