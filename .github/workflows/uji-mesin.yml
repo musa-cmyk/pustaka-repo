@@ -4,25 +4,20 @@ permissions: { contents: read }
 jobs:
   coba:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { q: Q4_K_M, np: 4, k: "OFF" }
-          - { q: Q4_0, np: 4, k: "OFF" }
-          - { q: Q4_0, np: 4, k: "ON" }
-          - { q: Q4_0, np: 8, k: "ON" }
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
-      - run: git clone -q --depth 1 https://github.com/ggml-org/llama.cpp llama && cd llama && cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_CPU_KLEIDIAI=${{ matrix.k }} >/dev/null && cmake --build build -j4 --target llama-server >/dev/null
       - run: |
-          lscpu | grep 'Model name'
-          curl -sfL -o m.gguf "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-${{ matrix.q }}.gguf"
-          llama/build/bin/llama-server -m m.gguf -c $((${{ matrix.np }} * 5120)) -np ${{ matrix.np }} -t 4 --port 8080 --jinja --reasoning-budget 0 > s.log 2>&1 &
+          mkdir -p mesin && git init -q llama && cd llama
+          git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp 9c6a37dab2ee86d34a054ec69a984fc26c108d56 && git checkout -q FETCH_HEAD
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.6-a+dotprod+i8mm+sve2 -DLLAMA_CURL=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_CPU_KLEIDIAI=ON > /dev/null
+          cmake --build build -j4 --target llama-server > /dev/null
+          cp build/bin/llama-server ../mesin/
+      - run: |
+          curl -sfL -o mesin/m.gguf https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_0.gguf; sha256sum mesin/m.gguf
+          mesin/llama-server -m mesin/m.gguf -c 20480 -np 4 -t 4 --port 8080 --jinja --reasoning-budget 0 > s.log 2>&1 &
           for i in $(seq 90); do curl -sf localhost:8080/health && break; sleep 2; done
-          BERSAMAAN=${{ matrix.np }} python3 scripts/jelajah/tulis.py coba/bahan.json hasil.json 0/1 25
-          grep -E 'prompt eval|  eval time' s.log | tail -6; grep -iE 'system_info|repack|kleidi' s.log | head -5
+          python3 scripts/jelajah/tulis.py coba/bahan.json hasil.json 0/1 25
           python3 -c "
           import json;H=json.load(open('hasil.json'))
-          for k,j,n,t,b,a in json.load(open('coba/bahan.json')): print('*',n,'|',a,'\n   D',*H.get(k,['BELUM']),sep='\n   ')"
+          for k,j,n,t,b,a in json.load(open('coba/bahan.json')): print('@',n,'|',a[:260],'|| D:',H[k][0],'|| F:',H[k][1],'|| E:',H[k][2])"

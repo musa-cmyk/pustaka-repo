@@ -20,33 +20,33 @@ const saringan = [...document.querySelectorAll('[data-saring]')];
 const alamat = new URLSearchParams(location.search);
 const pilihan = new Map((lokal.repo ?? []).map((r) => [r.alamat.toLowerCase(), r]));
 let meta, sumber = [], batas = PER_HALAMAN, hasil = [], giliran = 0, cocokPenuh = 0, tunda, memuat = false;
-let semua = [...pilihan.values()].map((r) => lengkapi({ ...r, ...(inggris && r.en ? { deskripsi: r.en, lain: r.deskripsi } : {}), pilihan: true }));
+let semua = [...pilihan.values()].map((r) => lengkapi({ ...r, ...(inggris && r.en ? { deskripsi: r.en, lain: r.deskripsi } : {}), ...(inggris ? { fungsi: '' } : {}, pilihan: true }));
 const termuat = new Set();
 const keadaan = { rak: alamat.get('kategori') ?? '', q: alamat.get('q') ?? '' };
 if (!(keadaan.rak in namaRak)) keadaan.rak = '';
 
 function lengkapi(r) {
   r.kunci = ratakan(`${r.judul} ${r.nama ?? r.alamat.split('/')[1]}`);
-  r.arti = ratakan(r.deskripsi);
+  r.arti = ratakan(`${r.deskripsi} ${r.fungsi ?? ''}`);
   r.cari = ratakan(`${r.asli ?? ''} ${r.lain ?? ''} ${r.topik ?? ''} ${r.alamat} ${namaRak[r.rak] ?? ''}`);
   return r;
 }
 /** Judul tulisan tangan yang berupa nama asli ("LosslessCut") juga dipakai di tampilan Inggris. */
 const samaNama = (judul, alamat) => { const n = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ''); return !/ (untuk|dari|dan|di|cara|versi) /i.test(judul) && n(judul).startsWith(n(alamat.split('/')[1])); };
 const tanpaDeskripsi = (topik) => (topik ? t('Topik: {}.', topik.replaceAll(' ', ', ')) : t('Pemiliknya belum menulis deskripsi.'));
-const olahRepo = (id) => ([a, bintang, arti, asli, bhs, lis, bulan, arsip, topik, g]) => {
+const olahRepo = (id) => ([a, bintang, arti, asli, bhs, lis, bulan, arsip, topik, fungsi, en, g]) => {
   if (pilihan.has(a.toLowerCase())) return null;
   const [tulisan, judul] = lokal.tulisan[a.toLowerCase()] ?? [];
   return lengkapi({
-    alamat: a, slug: a.toLowerCase().replace('/', '__'), judul: judul && (!inggris || samaNama(judul, a)) ? judul : judulRepo(a, inggris ? 'by' : 'dari'), bintang, deskripsi: (inggris ? asli : tulisan || arti || asli) || tanpaDeskripsi(topik), lain: inggris ? tulisan || arti : '', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.kategori[g].id,
+    alamat: a, slug: a.toLowerCase().replace('/', '__'), judul: judul && (!inggris || samaNama(judul, a)) ? judul : judulRepo(a, inggris ? 'by' : 'dari'), bintang, deskripsi: (inggris ? en || asli : tulisan || arti || asli) || tanpaDeskripsi(topik), fungsi: inggris ? '' : fungsi, lain: inggris ? `${tulisan || arti} ${fungsi}` : '', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.kategori[g].id,
     bahasa: meta.bahasa[bhs] ?? '', lisensi: meta.lisensi[lis] ?? '', bulan, arsip, topik, url: `https://github.com/${a}`,
   });
 };
-const olahSkill = (id) => ([nama, s, folder, arti, asli, b]) => {
+const olahSkill = (id) => ([nama, s, folder, arti, asli, en, b]) => {
   const [a, bintang, bulan] = sumber[s];
   const tulisan = lokal.arti[a.toLowerCase()]?.[nama];
   return lengkapi({
-    alamat: a, nama, judul: rapikanNama(nama), bintang, deskripsi: (inggris ? asli : tulisan || arti || asli) || t('Pembuatnya belum menulis deskripsi.'), lain: inggris ? tulisan || arti : '', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.bidang[b].id,
+    alamat: a, nama, judul: rapikanNama(nama), bintang, deskripsi: (inggris ? en || asli : tulisan || arti || asli) || t('Pembuatnya belum menulis deskripsi.'), lain: inggris ? tulisan || arti : '', asli, otomatis: !tulisan && Boolean(arti), rak: id ?? meta.bidang[b].id,
     bahasa: '', lisensi: '', bulan, url: `https://github.com/${a}${folder ? `/tree/HEAD/${folder.split('/').map(encodeURIComponent).join('/')}` : ''}`,
   });
 };
@@ -171,6 +171,7 @@ function baris(r, i) {
   if (r.pilihan) { judul.href = `${dasar}repo/${r.slug}/`; judul.dataset.bukaRepo = ''; } else { judul.href = r.url; judul.setAttribute('aria-haspopup', 'dialog'); judul.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); rincian(r); }); }
   isi('alamat').textContent = r.alamat;
   isi('deskripsi').textContent = r.deskripsi;
+  if (r.fungsi) isi('fungsi').querySelector('span').textContent = r.fungsi; else isi('fungsi').remove();
   isi('rak').querySelector('use').setAttribute('href', `#rak-${r.rak}`);
   isi('rak').querySelector('span').textContent = namaRak[r.rak] ?? '';
   const tanda = (n, ada, teks) => { if (!ada) isi(n).remove(); else if (teks) isi(n).querySelector('span').textContent = teks; };
@@ -228,9 +229,11 @@ function rincian(r) {
   isi('judul').textContent = r.judul;
   isi('alamat').textContent = r.nama ? `${r.nama} · ${r.alamat}` : r.alamat;
   isi('deskripsi').textContent = r.deskripsi;
+  isi('kotak-fungsi').hidden = !r.fungsi;
+  isi('fungsi').textContent = r.fungsi ?? '';
   isi('asal').hidden = inggris || !r.asli || r.asli === r.deskripsi;
   isi('asli').textContent = r.asli ?? '';
-  isi('cap').textContent = r.otomatis ? t('Diterjemahkan otomatis, jadi bisa kurang tepat. Teks aslinya:') : t('Teks asli:');
+  isi('cap').textContent = r.otomatis ? t('Ditulis otomatis oleh AI dari teks aslinya, jadi bisa kurang tepat. Teks aslinya:') : t('Teks asli:');
   isi('belum').hidden = inggris || !r.asli || r.asli !== r.deskripsi;
   isi('bintang').textContent = angka.format(r.bintang);
   isi('rak').textContent = namaRak[r.rak];
@@ -296,7 +299,7 @@ function gagal() { memuat = false; tampilkan(true); $('status').textContent = t(
 tampilkan();
 (async () => {
   try { meta = await ambil('meta.json'); } catch { if (skill) $('status').textContent = t('Daftar sedang disiapkan. Coba lagi nanti.'); return; }
-  meta.versi = meta.dibuat + meta.diterjemahkan;
+  meta.versi = meta.disusun ?? meta.dibuat;
   if (skill) sumber = await ambil(meta.sumber.berkas);
   isiJumlah();
   isiPilihan();

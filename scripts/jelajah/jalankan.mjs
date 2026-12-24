@@ -2,10 +2,10 @@ import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { buatGitHub } from '../lib/github.mjs';
 import { kumpulkanRepo } from './cari.mjs';
-import { kumpulkanSkill, pendek } from './skill.mjs';
+import { kumpulkanSkill, utuh } from './skill.mjs';
 
-/** Mengumpulkan data mentah. Penyaringan, terjemahan, dan penyusunan dikerjakan olah.mjs. */
-const rapi = (t) => pendek(String(t ?? '').replace(/:[a-z0-9_+-]+:/g, '').replace(/\s+/g, ' ').trim(), 200);
+/** Mengumpulkan data mentah. Penyaringan, penulisan, dan penyusunan dikerjakan olah.mjs dan tulis.py. */
+const rapi = (t) => utuh(String(t ?? '').replace(/:[a-z0-9_+-]+:/g, '').replace(/\s+/g, ' ').trim());
 const repo = await kumpulkanRepo({ gh: buatGitHub({ token: process.env.GITHUB_TOKEN }) });
 if (repo.length < 20000) throw new Error(`Hanya ${repo.length} repo terkumpul. Data lama dipertahankan.`);
 const skill = await kumpulkanSkill({ repo });

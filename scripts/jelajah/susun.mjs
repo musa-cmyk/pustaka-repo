@@ -1,9 +1,12 @@
+import { createHash } from 'node:crypto';
 import { BIDANG, bidangSkill } from './bidang.mjs';
 import { GOLONGAN, golongkan, layak } from './golongan.mjs';
-import { utuh } from './skill.mjs';
+import { kalimatUtuh, utuh } from './skill.mjs';
 
 const ATAS_REPO = 10000;
 const ATAS_SKILL = 300;
+/** Skill sering berdeskripsi sangat panjang. Di daftar cukup kalimat-kalimat awalnya, selalu utuh. */
+const PANJANG_SKILL = 260;
 const kamus = () => { const isi = []; const peta = new Map(); return { isi, nomor(v) { if (!v) return -1; if (!peta.has(v)) { peta.set(v, isi.length); isi.push(v); } return peta.get(v); } }; };
 const bulan = (t) => { const d = new Date(t); return (d.getUTCFullYear() - 2008) * 12 + d.getUTCMonth(); };
 
@@ -24,19 +27,30 @@ export function saring(mentah, sudahAda = new Set(), tulisan = new Map()) {
   return { dibuat: mentah.dibuat, disaring: mentah.repo.length - lolos.length, repo: lolos.filter((r) => !sudahAda.has(r[0].toLowerCase())), skill };
 }
 
-/** Semua deskripsi yang perlu diterjemahkan, urut dari repo berbintang terbanyak. */
-export const daftarTeks = (bersih) => [...new Set([...bersih.repo.map((r) => r[2]), ...bersih.skill.flatMap((s) => s[3].map((x) => x[2]))].filter(Boolean))];
+/** Kunci berubah bila deskripsi aslinya berubah, sehingga tulisan lama tidak dipakai untuk isi baru. */
+const sidik = (...isi) => createHash('sha1').update(isi.join('\n')).digest('hex').slice(0, 14);
+export const kunciRepo = (nama, asli) => `r${sidik(nama.toLowerCase(), asli)}`;
+export const kunciSkill = (nama, asli) => `s${sidik(nama, asli)}`;
+
+/** Bahan untuk tulis.py: semua repo, lalu semua skill, urut dari yang berbintang terbanyak. Yang sudah ditulis dilewati. */
+export function daftarBahan(bersih, sudah = {}) {
+  const bahan = new Map();
+  for (const [nama, , asli, topik, bhs] of bersih.repo) bahan.set(kunciRepo(nama, asli), ['repo', nama, topik.slice(0, 8).join(', '), bhs ?? '', asli]);
+  for (const [, , , daftar] of bersih.skill) for (const [nama, , asli] of daftar) if (asli) bahan.set(kunciSkill(nama, asli), ['skill', nama, '', '', asli]);
+  return [...bahan].filter(([k]) => !sudah[k]).map(([k, isi]) => [k, ...isi]);
+}
 
 /** Menyusun indeks per kategori supaya HP cukup mengunduh rak yang dibuka. */
-export function susun(bersih, terjemahan = {}, tulisan = new Map()) {
+export function susun(bersih, ditulis = {}, tulisan = new Map()) {
   const bahasa = kamus(), lisensi = kamus(), berkas = {};
   const simpan = (nama, isi) => { const teks = JSON.stringify(isi); berkas[nama] = teks; return { berkas: nama, jumlah: isi.length, ukuran: Buffer.byteLength(teks) }; };
-  const arti = (t) => terjemahan[t] || '';
+  const kosong = ['', '', ''];
   const rak = GOLONGAN.map(() => []), atas = [];
   for (const [nama, bintang, deskripsi, topik, bhs, lis, pushed, arsip] of bersih.repo) {
     const pilihan = GOLONGAN.findIndex(([id]) => id === tulisan.get(nama.toLowerCase())?.kategori);
     const g = pilihan >= 0 ? pilihan : golongkan({ nama, deskripsi, topik, bahasa: bhs });
-    const baris = [nama, bintang, arti(deskripsi), deskripsi, bahasa.nomor(bhs), lisensi.nomor(lis), bulan(pushed), arsip ? 1 : 0, topik.slice(0, 4).join(' ')];
+    const [arti, fungsi, inggris] = ditulis[kunciRepo(nama, deskripsi)] ?? kosong;
+    const baris = [nama, bintang, arti, deskripsi, bahasa.nomor(bhs), lisensi.nomor(lis), bulan(pushed), arsip ? 1 : 0, topik.slice(0, 4).join(' '), fungsi, inggris];
     if (bintang >= ATAS_REPO) atas.push([...baris, g]); else rak[g].push(baris);
   }
   const bagian = BIDANG.map(() => []), atasSkill = [], sumber = [];
@@ -44,16 +58,17 @@ export function susun(bersih, terjemahan = {}, tulisan = new Map()) {
     sumber.push([nama, bintang, bulan(pushed)]);
     for (const [s, folder, deskripsi] of daftar) {
       const b = bidangSkill({ nama: s, deskripsi });
-      const baris = [s, sumber.length - 1, folder, arti(deskripsi), deskripsi];
+      const [arti, , inggris] = ditulis[kunciSkill(s, deskripsi)] ?? kosong;
+      const baris = [s, sumber.length - 1, folder, arti, kalimatUtuh(deskripsi, PANJANG_SKILL), inggris];
       if (bagian[b].length < ATAS_SKILL) atasSkill.push([...baris, b]);
       bagian[b].push(baris);
     }
   }
-  const hitungAtas = (g) => atas.filter((r) => r[9] === g).length;
-  const semuaTeks = daftarTeks(bersih);
+  const hitungAtas = (g) => atas.filter((r) => r[11] === g).length;
+  const semua = daftarBahan(bersih);
   const meta = {
-    dibuat: bersih.dibuat, disaring: bersih.disaring, batasAtas: ATAS_REPO, bahasa: bahasa.isi, lisensi: lisensi.isi,
-    diterjemahkan: semuaTeks.length ? Math.round((100 * semuaTeks.filter((t) => terjemahan[t]).length) / semuaTeks.length) : 0,
+    dibuat: bersih.dibuat, disusun: new Date().toISOString(), disaring: bersih.disaring, batasAtas: ATAS_REPO, bahasa: bahasa.isi, lisensi: lisensi.isi,
+    ditulis: semua.length ? Math.floor((100 * semua.filter(([k]) => ditulis[k]?.[0]).length) / semua.length) : 0,
     kategori: GOLONGAN.map(([id], g) => { const b = simpan(`repo-${id}.json`, rak[g]); return { id, total: b.jumlah + hitungAtas(g), ...b }; }),
     atas: simpan('repo-atas.json', atas),
     bidang: BIDANG.map(([id, nama, ikon], b) => ({ id, nama, ikon, ...simpan(`skill-${id}.json`, bagian[b]) })),

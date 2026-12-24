@@ -40,7 +40,7 @@ const repo = jenis === 'repo';
   </section>
   <template id="contoh-baris"><li>
     <span class="nomor" aria-hidden="true" data-isi="nomor"></span>
-    <div class="isi-baris"><h3><a data-isi="judul"></a></h3><small class="alamat" data-isi="alamat"></small><p data-isi="deskripsi"></p>
+    <div class="isi-baris"><h3><a data-isi="judul"></a></h3><small class="alamat" data-isi="alamat"></small><p data-isi="deskripsi"></p><p class="fungsi" data-isi="fungsi"><strong>Fungsi:</strong> <span></span></p>
       <ul class="ciri"><li data-isi="rak"><svg class="ikon" width="15" height="15"><use></use></svg><span></span></li><li data-isi="panduan"><Ikon nama="book-open" ukuran={15} />Ada panduan</li><li data-isi="bahasa"><Ikon nama="code" ukuran={15} /><span></span></li><li data-isi="naik"><Ikon nama="trending-up" ukuran={15} /><span></span></li><li class="awas" data-isi="awas"><Ikon nama="clock-alert" ukuran={15} /><span></span></li></ul></div>
     <span class="bintang" title="Bintang di GitHub"><Ikon nama="star" ukuran={16} label="Bintang" /><span data-isi="bintang"></span></span>
     <span class="aksi"><button class="tombol-ikon" type="button" aria-pressed="false" data-isi="simpan"><Ikon nama="bookmark" ukuran={18} /></button><a class="tombol-ikon" target="_blank" rel="noopener nofollow" data-buka-repo title="Buka di GitHub" data-isi="github"><Ikon nama="external-link" ukuran={18} /></a></span>
@@ -49,7 +49,8 @@ const repo = jenis === 'repo';
     <div class="kepala-dialog"><h2 id="judul-rincian" data-rinci="judul"></h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
     <p class="alamat" data-rinci="alamat"></p>
     <p class="arti" data-rinci="deskripsi"></p>
-    <p class="redup kecil" data-rinci="belum">Deskripsi ini masih dalam bahasa aslinya karena terjemahan otomatisnya kurang baik.</p>
+    <p class="fungsi" data-rinci="kotak-fungsi"><strong>Fungsi:</strong> <span data-rinci="fungsi"></span></p>
+    <p class="redup kecil" data-rinci="belum">Deskripsi ini masih dalam bahasa aslinya.</p>
     <div class="asal" data-rinci="asal"><small data-rinci="cap"></small><p lang="en" data-rinci="asli"></p></div>
     <dl class="rinci"><div><dt>Bintang</dt><dd data-rinci="bintang"></dd></div><div><dt>{repo ? 'Kategori' : 'Bidang'}</dt><dd data-rinci="rak"></dd></div>{repo && <div><dt>Bahasa kode</dt><dd data-rinci="bahasa"></dd></div>}{repo && <div><dt>Lisensi</dt><dd data-rinci="lisensi"></dd></div>}<div><dt>Diperbarui</dt><dd data-rinci="usia"></dd></div></dl>
     <p class="redup kecil">Belum diperiksa pengelola. {repo ? 'Banyak bintang bukan jaminan aman, jadi baca README-nya dulu.' : 'Skill bisa menjalankan perintah di komputermu, jadi baca isinya dulu.'}</p>
