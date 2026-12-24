@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-24T18:04:08.341Z",
+  "diperiksa": "2026-12-24T18:09:29.876Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -39,7 +39,7 @@
         "workflows"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T18:01:04Z",
+      "diperbarui": "2026-12-24T18:06:18Z",
       "asli": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents"
     },
     "actualbudget__actual": {
@@ -55,7 +55,7 @@
         "personal-finance"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-23T22:17:26Z",
+      "diperbarui": "2026-12-24T18:09:16Z",
       "asli": "A local-first personal finance app"
     },
     "addyosmani__agent-skills": {
@@ -210,7 +210,7 @@
         "workflow-orchestration"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T17:52:24Z",
+      "diperbarui": "2026-12-24T18:05:47Z",
       "asli": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows"
     },
     "appflowy-io__appflowy": {
@@ -306,7 +306,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 349412,
+      "bintang": 349413,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -388,7 +388,7 @@
     "blader__humanizer": {
       "nama": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
-      "bintang": 84146,
+      "bintang": 84148,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -551,7 +551,7 @@
     "coreyhaines31__marketingskills": {
       "nama": "coreyhaines31/marketingskills",
       "url": "https://github.com/coreyhaines31/marketingskills",
-      "bintang": 68270,
+      "bintang": 68271,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -583,7 +583,7 @@
     "dani-garcia__vaultwarden": {
       "nama": "dani-garcia/vaultwarden",
       "url": "https://github.com/dani-garcia/vaultwarden",
-      "bintang": 73240,
+      "bintang": 73241,
       "bahasa": "Rust",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -794,7 +794,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 223698,
+      "bintang": 223700,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -876,7 +876,7 @@
     "flutter__flutter": {
       "nama": "flutter/flutter",
       "url": "https://github.com/flutter/flutter",
-      "bintang": 181745,
+      "bintang": 181746,
       "bahasa": "Dart",
       "lisensi": "BSD-3-Clause",
       "topik": [
@@ -945,7 +945,7 @@
     "genymobile__scrcpy": {
       "nama": "Genymobile/scrcpy",
       "url": "https://github.com/Genymobile/scrcpy",
-      "bintang": 159044,
+      "bintang": 159045,
       "bahasa": "C",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -967,7 +967,7 @@
     "ggml-org__llama.cpp": {
       "nama": "ggml-org/llama.cpp",
       "url": "https://github.com/ggml-org/llama.cpp",
-      "bintang": 140523,
+      "bintang": 140524,
       "bahasa": "C++",
       "lisensi": "MIT",
       "topik": [
@@ -1104,7 +1104,7 @@
         "llm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T15:52:52Z",
+      "diperbarui": "2026-12-24T18:07:07Z",
       "asli": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins"
     },
     "hexgrad__kokoro": {
@@ -1262,7 +1262,7 @@
     "immich-app__immich": {
       "nama": "immich-app/immich",
       "url": "https://github.com/immich-app/immich",
-      "bintang": 123853,
+      "bintang": 123854,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1290,7 +1290,7 @@
     "imranr98__obtainium": {
       "nama": "ImranR98/Obtainium",
       "url": "https://github.com/ImranR98/Obtainium",
-      "bintang": 23024,
+      "bintang": 23025,
       "bahasa": "Dart",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1786,7 +1786,7 @@
     "manimcommunity__manim": {
       "nama": "ManimCommunity/manim",
       "url": "https://github.com/ManimCommunity/manim",
-      "bintang": 44840,
+      "bintang": 44841,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1827,7 +1827,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 356808,
+      "bintang": 356809,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -1899,7 +1899,7 @@
     "microsoft__markitdown": {
       "nama": "microsoft/markitdown",
       "url": "https://github.com/microsoft/markitdown",
-      "bintang": 204215,
+      "bintang": 204216,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2303,7 +2303,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 169645,
+      "bintang": 169649,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2469,7 +2469,7 @@
     "obra__superpowers": {
       "nama": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
-      "bintang": 343236,
+      "bintang": 343238,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -2512,7 +2512,7 @@
     "ollama__ollama": {
       "nama": "ollama/ollama",
       "url": "https://github.com/ollama/ollama",
-      "bintang": 191282,
+      "bintang": 191283,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -2564,7 +2564,7 @@
     "open-webui__open-webui": {
       "nama": "open-webui/open-webui",
       "url": "https://github.com/open-webui/open-webui",
-      "bintang": 161954,
+      "bintang": 161955,
       "bahasa": "Svelte",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2915,7 +2915,7 @@
     "remotion-dev__skills": {
       "nama": "remotion-dev/skills",
       "url": "https://github.com/remotion-dev/skills",
-      "bintang": 10178,
+      "bintang": 10179,
       "bahasa": "TypeScript",
       "lisensi": null,
       "topik": [],
@@ -2937,7 +2937,7 @@
     "rustdesk__rustdesk": {
       "nama": "rustdesk/rustdesk",
       "url": "https://github.com/rustdesk/rustdesk",
-      "bintang": 137404,
+      "bintang": 137405,
       "bahasa": "Rust",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2973,7 +2973,7 @@
       "lisensi": "AGPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-24T18:04:33Z",
+      "diperbarui": "2026-12-24T18:07:57Z",
       "asli": "Scratch editor mono-repo"
     },
     "seleniumhq__selenium": {
@@ -3071,7 +3071,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 557872,
+      "bintang": 557874,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3520,7 +3520,7 @@
         "workspace"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-24T18:04:47Z",
+      "diperbarui": "2026-12-24T18:06:22Z",
       "asli": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. "
     },
     "tryghost__ghost": {
@@ -3787,7 +3787,7 @@
     "withastro__astro": {
       "nama": "withastro/astro",
       "url": "https://github.com/withastro/astro",
-      "bintang": 64864,
+      "bintang": 64865,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3821,7 +3821,7 @@
     "yt-dlp__yt-dlp": {
       "nama": "yt-dlp/yt-dlp",
       "url": "https://github.com/yt-dlp/yt-dlp",
-      "bintang": 218062,
+      "bintang": 218063,
       "bahasa": "Python",
       "lisensi": "Unlicense",
       "topik": [
