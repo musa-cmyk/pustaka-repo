@@ -166,7 +166,7 @@ Ikon aplikasi dibuat dari `src/components/Lambang.astro` dengan `npm run ikon`.
 <details>
 <summary><b>Memperbarui gambar di README</b></summary>
 
-Lakukan setiap kali tampilan aplikasi berubah.
+Lakukan setiap kali tampilan aplikasi berubah, supaya gambar di README selalu sama dengan aplikasinya.
 
 ```
 python3 docs/gambar/potret.py /tmp/potret
