@@ -18,10 +18,23 @@ export const GOLONGAN = [
   ['lainnya', /(?:)/],
 ];
 
+const UMUM = new Set(['pemrograman', 'lainnya']);
+// Topik seperti linux dan windows menempel di segala jenis repo, jadi tidak ikut bersuara.
+const TANPA_SUARA = new Set([...UMUM, 'desktop']);
+const nomorGolongan = (id) => GOLONGAN.findIndex(([x]) => x === id);
+// "letsencrypt" hanya urusan sertifikat situs, bukan tanda repo keamanan.
+const rapikan = (t) => t.toLowerCase().replace(/lets-?encrypt/g, ' ');
+
+/** Nama, deskripsi, dan empat topik pertama yang menentukan. Topik selebihnya baru dipakai bila raknya masih umum, dan minimal dua topik harus sepakat. */
 export function golongkan({ nama, deskripsi, topik = [], bahasa }) {
-  const teks = [nama.replace('/', ' ').replace(/[-_]/g, ' '), deskripsi ?? '', topik.join(' '), topik.join(' ').replace(/-/g, ' ')].join(' ').toLowerCase();
+  const awal = topik.slice(0, 4).join(' ');
+  const teks = rapikan([nama.replace('/', ' ').replace(/[-_]/g, ' '), deskripsi ?? '', awal, awal.replace(/-/g, ' ')].join(' '));
   const i = GOLONGAN.findIndex(([, pola]) => pola.test(teks));
-  return GOLONGAN[i][0] === 'lainnya' && bahasa ? GOLONGAN.findIndex(([id]) => id === 'pemrograman') : i;
+  if (!UMUM.has(GOLONGAN[i][0])) return i;
+  const suara = GOLONGAN.map(([id, pola]) => (TANPA_SUARA.has(id) ? 0 : topik.filter((t) => pola.test(rapikan(`${t} ${t.replace(/-/g, ' ')}`))).length));
+  const terbanyak = Math.max(...suara);
+  if (terbanyak >= 2) return suara.indexOf(terbanyak);
+  return GOLONGAN[i][0] === 'lainnya' && bahasa ? nomorGolongan('pemrograman') : i;
 }
 
 const TERLARANG = /porn|\bnsfw\b|hentai|\bxxx\b|\bsex(ual|y)?\b|onlyfans|escort|casino|gambling|\bslots?\b.*\bbet|\bbetting\b|judi online|warez|\bkeygen|cracked?\b.*(software|license|version|activ)|(windows|office|kms|license).*\bactivat(or|ion script)|activation[- ]scripts?|\bkms\b|aimbot|wall-?hack|game[- ]cheats?|\bcheats?\b.*(engine|menu|game|csgo|cs2|valorant)|stealer|\bbotnet|ransomware|\bddos\b|phishing[- ](tool|kit|page)|\bspyware\b|carding|deepfake|face[- ]?swap|\bnudify|undress/i;

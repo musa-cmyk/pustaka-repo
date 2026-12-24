@@ -104,3 +104,11 @@ test('isi data/tulisan.json sah', async () => {
   const id = new Set(GOLONGAN.map(([k]) => k));
   for (const [repo, t] of Object.entries(isi)) assert.ok(t.sembunyi || (t.deskripsi?.length <= 150 && (!t.kategori || id.has(t.kategori))), repo);
 });
+
+test('topik tambahan tidak memindahkan repo ke rak yang salah', () => {
+  const id = (nama, deskripsi, topik) => GOLONGAN[golongkan({ nama, deskripsi, topik, bahasa: 'Go' })][0];
+  assert.equal(id('nginx/nginx', 'The official NGINX Open Source repository.', ['content-cache', 'http', 'http2', 'http3', 'https', 'load-balancer', 'mail-proxy-server', 'reverse-proxy', 'security', 'tcp-proxy-server', 'web-server']), 'server');
+  assert.equal(id('labstack/echo', 'High performance, minimalist Go web framework', ['echo', 'go', 'http2', 'https', 'letsencrypt']), 'web');
+  assert.equal(id('contoh/alat', 'Small helper', ['a', 'b', 'c', 'd', 'security']), 'pemrograman');
+  assert.equal(id('contoh/alat', 'Small helper', ['a', 'b', 'c', 'd', 'linux', 'macos']), 'pemrograman');
+});

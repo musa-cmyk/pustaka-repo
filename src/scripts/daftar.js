@@ -73,7 +73,7 @@ async function muatBerkas(b) {
 }
 /** Rak yang dibuka dimuat otomatis, kecuali yang besar. "Semua" dimulai dari yang berbintang terbanyak. */
 async function muat(lengkap = false) {
-  if (!meta || keadaan.rak === 'favorit') { tampilkan(); return; }
+  if (!meta || keadaan.rak === 'favorit') { if (meta) memuat = false; tampilkan(); return; }
   const nomor = giliran += 1;
   memuat = true;
   tampilkan(true);
@@ -298,9 +298,10 @@ document.addEventListener('favorit', () => {
 function tandaiSiap() { document.documentElement.dataset.siap = '1'; dispatchEvent(new Event('siap')); }
 function gagal() { memuat = false; tampilkan(true); $('status').textContent = t('Sebagian daftar belum bisa dimuat. Periksa internetmu, lalu muat ulang.'); }
 
+memuat = true;
 tampilkan();
 (async () => {
-  try { meta = await ambil('meta.json'); } catch { if (skill) $('status').textContent = t('Daftar sedang disiapkan. Coba lagi nanti.'); return; }
+  try { meta = await ambil('meta.json'); } catch { memuat = false; tampilkan(true); if (skill) $('status').textContent = t('Daftar sedang disiapkan. Coba lagi nanti.'); return; }
   meta.versi = meta.disusun ?? meta.dibuat;
   if (skill) sumber = await ambil(meta.sumber.berkas);
   isiJumlah();
