@@ -1,0 +1,24 @@
+name: Uji mesin
+on: { push: { branches: ["uji/mesin"] } }
+permissions: { contents: read }
+jobs:
+  coba:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { m: [E2B, E4B] } }
+    steps:
+      - uses: actions/checkout@v5
+      - id: c
+        uses: actions/cache@v4
+        with: { path: llama/build/bin, key: llama-arm-1 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: git clone -q --depth 1 https://github.com/ggml-org/llama.cpp llama && cd llama && cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DBUILD_SHARED_LIBS=OFF >/dev/null && cmake --build build -j4 --target llama-server >/dev/null && git log -1 --format=%h
+      - run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2
+          R=unsloth/gemma-4-${{ matrix.m }}-it-GGUF
+          curl -s "https://huggingface.co/api/models/$R/tree/main" | python3 -c "import json,sys;[print(x['path'],round(x['size']/1e9,2)) for x in json.load(sys.stdin) if 'Q4' in x['path'] or 'QAT' in x['path'].upper()]"
+          curl -sfL -o m.gguf "https://huggingface.co/$R/resolve/main/gemma-4-${{ matrix.m }}-it-Q4_K_M.gguf"; ls -la m.gguf
+          llama/build/bin/llama-server -m m.gguf -c 24576 -np 8 -t 4 --port 8080 --jinja --reasoning-budget 0 > s.log 2>&1 &
+          for i in $(seq 90); do curl -sf localhost:8080/health && break; sleep 2; done
+          python3 coba/uji.py 4,8 || tail -40 s.log
+        env: { GH: "${{ github.token }}" }
