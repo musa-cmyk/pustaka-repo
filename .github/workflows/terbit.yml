@@ -2,7 +2,7 @@ name: Terbitkan situs
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "docs/**"] # README tidak menerbitkan situs
+    paths-ignore: ["README.md", "docs/**", ".github/workflows/potret.yml"] # README tidak menerbitkan situs
   schedule:
     - cron: "17 20 * * *" # 03.17 WIB
   workflow_dispatch:
