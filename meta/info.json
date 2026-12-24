@@ -2,6 +2,19 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-25-deskripsi-fungsi",
+      "type": "info",
+      "title": "Deskripsi utuh dan fungsi tiap repo",
+      "body": "Deskripsi tidak lagi terpotong, dan tiap repo diberi penjelasan fungsinya. Istilah teknis seperti framework tetap dalam bahasa Inggris. Penulisannya bertahap, dari repo yang paling populer.",
+      "url": "https://musa-cmyk.github.io/pustaka-repo/",
+      "date": "2026-12-25",
+      "pinned": false,
+      "en": {
+        "title": "Full descriptions for every repo",
+        "body": "Descriptions are no longer cut off. In Indonesian, each repo also gets a short note on what it is for."
+      }
+    },
+    {
       "id": "2026-12-23-bahasa-tema",
       "type": "info",
       "title": "Bahasa Inggris dan tema gelap",

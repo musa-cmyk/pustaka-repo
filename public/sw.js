@@ -1,4 +1,4 @@
-const SIMPANAN = 'pustaka-v4';
+const SIMPANAN = 'pustaka-v5';
 const DASAR = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => e.waitUntil((async () => {

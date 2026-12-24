@@ -25,10 +25,14 @@ export function peringatan(r, sekarang = Date.now()) {
   return hasil;
 }
 
+/** Fungsi repo pilihan sudah ditulis di panduannya: kalimat pertama di bawah "Untuk apa". */
+export const fungsiPanduan = (p) => p?.match(/^#+ Untuk apa\s+(.+)$/m)?.[1].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0] ?? '';
+
 export const daftar = katalog.entri()
   .map((e) => ({ ...e, ...statistik.repo?.[e.slug] }))
   .filter((e) => !e.sembunyi)
   .map((e) => ({ ...e, url: `https://github.com/${e.repo}`, kat: kategori.find((k) => k.id === e.kategori) ?? kategori.at(-1), panduan: katalog.panduan(e.slug), peringatan: peringatan(e), tren: hitungTren(riwayat[e.slug]), skill: (skill[e.slug] ?? []).map((s) => ({ ...s, arti: keterangan[e.slug]?.[s.nama] ?? '', url: `https://github.com/${e.repo}${s.folder ? `/tree/HEAD/${s.folder.split('/').map(encodeURIComponent).join('/')}` : ''}` })) }))
+  .map((e) => ({ ...e, fungsi: fungsiPanduan(e.panduan) }))
   .sort((a, b) => (b.bintang ?? -1) - (a.bintang ?? -1) || a.judul.localeCompare(b.judul, 'id'));
 
 export const adaTren = daftar.some((r) => r.tren?.naik > 0);

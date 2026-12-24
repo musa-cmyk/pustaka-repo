@@ -25,5 +25,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
   olah:
     needs: kumpulkan
-    permissions: { contents: write, issues: write, pages: write, id-token: write }
+    permissions: { contents: write, issues: write, pages: write, id-token: write, actions: write }
     uses: ./.github/workflows/olah.yml

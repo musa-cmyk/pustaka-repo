@@ -28,11 +28,26 @@ export function bacaKepala(teks) {
   let d;
   try { d = parse(kepala, { maxAliasCount: 0 }); } catch { d = { name: kepala.match(/^name:\s*(.+)$/m)?.[1], description: kepala.match(/^description:\s*(.+)$/m)?.[1] }; }
   const bersih = (v) => (typeof v === 'string' ? v : '').replace(/<[^>]*>/g, ' ').replace(/^["']|["']$/g, '').replace(/\s+/g, ' ').trim();
-  return { nama: bersih(d?.name).slice(0, 80), deskripsi: pendek(bersih(d?.description), 150) };
+  return { nama: bersih(d?.name).slice(0, 80), deskripsi: utuh(bersih(d?.description)) };
 }
 /** Membuang potongan emoji yang terbelah saat teks dipendekkan. */
 export const utuh = (teks) => teks.replace(/\p{Cs}/gu, '');
-export const pendek = (teks, batas) => (teks.length > batas ? `${utuh(teks.slice(0, batas - 1)).trimEnd()}…` : teks);
+
+const SINGKATAN = /(?:^|[\s(])(?:e\.g|i\.e|etc|vs|cf|ca|approx|incl|no|mr|dr|st)\.$/i;
+/** Kalimat-kalimat awal sampai sekitar batas. Kalimat tidak pernah dipotong di tengah, jadi kalimat pertama selalu utuh. */
+export function kalimatUtuh(teks, batas) {
+  if (teks.length <= batas) return teks;
+  const kalimat = [''];
+  for (const b of teks.split(/(?<=[.!?]["')]?)\s+|(?<=[。！？])\s*/)) {
+    const akhir = kalimat.at(-1);
+    if (akhir && (!/[.!?。！？]["')]?$/.test(akhir) || SINGKATAN.test(akhir) || /^[a-z]/.test(b))) kalimat[kalimat.length - 1] = `${akhir} ${b}`;
+    else if (akhir) kalimat.push(b);
+    else kalimat[0] = b;
+  }
+  let hasil = kalimat[0];
+  for (const k of kalimat.slice(1)) { if (hasil.length + k.length + 1 > batas) break; hasil += ` ${k}`; }
+  return hasil;
+}
 
 /** Hanya mengambil daftar berkas dan isi SKILL.md. Tidak ada kode repo yang dijalankan. */
 async function bacaRepo(nama) {

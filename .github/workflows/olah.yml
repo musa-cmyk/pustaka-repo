@@ -1,69 +1,91 @@
-name: Terjemahkan dan susun indeks
+name: Tulis deskripsi dan susun indeks
 on:
   push:
     branches: [main]
-    paths: ["data/tulisan.json", "scripts/jelajah/olah.mjs", "scripts/jelajah/susun.mjs", "scripts/jelajah/golongan.mjs", "scripts/jelajah/bidang.mjs", "scripts/jelajah/terjemah.py", ".github/workflows/olah.yml"]
+    paths: ["data/tulisan.json", "scripts/jelajah/olah.mjs", "scripts/jelajah/susun.mjs", "scripts/jelajah/golongan.mjs", "scripts/jelajah/bidang.mjs", "scripts/jelajah/tulis.py", "scripts/jelajah/petunjuk.txt", ".github/workflows/olah.yml"]
   workflow_dispatch:
   workflow_call:
 permissions: {}
 concurrency: { group: olah-indeks, cancel-in-progress: false }
+env:
+  MODEL: gemma-4-E4B-it-Q4_0.gguf
+  LLAMA: 9c6a37dab2ee86d34a054ec69a984fc26c108d56
 jobs:
   siapkan:
     runs-on: ubuntu-latest
     permissions: { contents: read }
+    outputs:
+      jumlah: ${{ steps.bahan.outputs.jumlah }}
+      ada: ${{ steps.bahan.outputs.ada }}
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: Ambil data mentah dan terjemahan lama
+      - id: bahan
+        name: Cari yang belum ditulis
         run: |
-          gh release download data-jelajah -p mentah.json.gz || { gh release download data-jelajah -p jelajah.tar.gz && tar -xzf jelajah.tar.gz; }
-          gh release download data-jelajah -p terjemahan.json.gz || echo "Belum ada terjemahan."
-          node scripts/jelajah/olah.mjs siapkan
+          if ! gh release download data-jelajah -p mentah.json.gz; then echo "Data mentah belum dikumpulkan."; echo "ada=tidak" >> "$GITHUB_OUTPUT"; echo "[]" > bahan.json; exit 0; fi
+          gh release download data-jelajah -p tulisan-mesin.json.gz || echo "Belum ada tulisan."
+          echo "ada=ya" >> "$GITHUB_OUTPUT"
+          node scripts/jelajah/olah.mjs siapkan | tee -a "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
       - uses: actions/upload-artifact@v4
-        with: { name: teks-simpanan, path: simpanan.json, retention-days: 1 }
-      - uses: actions/upload-artifact@v4
-        with: { name: teks-asli, path: teks.json, retention-days: 1 }
-  terjemah:
+        with: { name: bahan, path: bahan.json, retention-days: 1 }
+  mesin:
     needs: siapkan
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+    if: needs.siapkan.outputs.ada == 'ya' && needs.siapkan.outputs.jumlah != '0'
+    runs-on: ubuntu-24.04-arm
+    permissions: {}
+    timeout-minutes: 30
+    steps:
+      - id: simpanan
+        uses: actions/cache@v4
+        with: { path: mesin, key: "mesin-${{ env.LLAMA }}-${{ env.MODEL }}" }
+      - if: steps.simpanan.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p mesin && git init -q llama && cd llama
+          git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$LLAMA" && git checkout -q FETCH_HEAD
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.6-a+dotprod+i8mm+sve2 -DLLAMA_CURL=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_CPU_KLEIDIAI=ON > /dev/null
+          cmake --build build -j4 --target llama-server > /dev/null
+          cp build/bin/llama-server ../mesin/ && cd ..
+          curl -sfL -o "mesin/$MODEL" "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/$MODEL"
+          echo "$SIDIK  mesin/$MODEL" | sha256sum -c
+        env: { SIDIK: 4a403d2e4d80281063e4f517b1c061ded8476b4011a4fc2ba7dbff707075547e }
+  tulis:
+    needs: [siapkan, mesin]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 190
     permissions: {}
     strategy:
       fail-fast: false
-      matrix: { bagian: [0, 1, 2, 3, 4, 5, 6, 7] }
+      matrix: { bagian: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } # sisakan jatah untuk repo lain
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
-      - uses: actions/setup-python@v6
-        with: { python-version: "3.12" }
       - uses: actions/download-artifact@v5
-        with: { pattern: "teks*", merge-multiple: true }
-      - id: model
-        uses: actions/cache@v4
-        with:
-          path: |
-            model-*
-            asal-*
-          key: model-terjemah-v1
-      - run: pip install -q ctranslate2 "transformers<5" sentencepiece sacremoses
-      - if: steps.model.outputs.cache-hit != 'true'
-        run: pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
-      - run: python scripts/jelajah/terjemah.py teks.json simpanan.json "hasil-$BAGIAN.json" "$BAGIAN/8" 60
+        with: { name: bahan }
+      - uses: actions/cache/restore@v4
+        with: { path: mesin, key: "mesin-${{ env.LLAMA }}-${{ env.MODEL }}", fail-on-cache-miss: true }
+      - run: |
+          mesin/llama-server -m "mesin/$MODEL" -c 20480 -np 4 -t 4 --port 8080 --jinja --reasoning-budget 0 > server.log 2>&1 &
+          for i in $(seq 90); do curl -sf localhost:8080/health && break; sleep 2; done
+          python3 scripts/jelajah/tulis.py bahan.json "hasil-$BAGIAN.json" "$BAGIAN/12" 160 || { tail -30 server.log; exit 1; }
         env:
           BAGIAN: ${{ matrix.bagian }}
-      - uses: actions/upload-artifact@v4
-        with: { name: "hasil-${{ matrix.bagian }}", path: "hasil-*.json", retention-days: 1 }
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with: { name: "hasil-${{ matrix.bagian }}", path: "hasil-*.json", retention-days: 1, if-no-files-found: ignore }
   susun:
-    needs: [siapkan, terjemah]
-    if: ${{ !cancelled() && needs.siapkan.result == 'success' }}
+    needs: [siapkan, tulis]
+    if: ${{ !cancelled() && needs.siapkan.outputs.ada == 'ya' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
+    outputs:
+      sisa: ${{ steps.susun.outputs.sisa }}
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
@@ -73,12 +95,13 @@ jobs:
       - uses: actions/download-artifact@v5
         continue-on-error: true
         with: { pattern: "hasil-*", merge-multiple: true, path: hasil }
-      - run: |
-          gh release download data-jelajah -p mentah.json.gz || { gh release download data-jelajah -p jelajah.tar.gz && tar -xzf jelajah.tar.gz; }
-          gh release download data-jelajah -p terjemahan.json.gz || echo "Belum ada terjemahan."
-          node scripts/jelajah/olah.mjs susun
+      - id: susun
+        run: |
+          gh release download data-jelajah -p mentah.json.gz
+          gh release download data-jelajah -p tulisan-mesin.json.gz || echo "Belum ada tulisan."
+          node scripts/jelajah/olah.mjs susun | tee -a "$GITHUB_OUTPUT"
           tar -czf indeks.tar.gz indeks
-          gh release upload data-jelajah terjemahan.json.gz indeks.tar.gz --clobber
+          gh release upload data-jelajah tulisan-mesin.json.gz indeks.tar.gz --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -87,3 +110,14 @@ jobs:
     if: ${{ !cancelled() && needs.susun.result == 'success' }}
     permissions: { contents: write, issues: write, pages: write, id-token: write }
     uses: ./.github/workflows/terbit.yml
+  lanjutkan:
+    needs: [siapkan, susun]
+    # Berhenti sendiri bila semua sudah ditulis, atau bila putaran ini tidak menghasilkan apa pun.
+    if: ${{ !cancelled() && needs.susun.result == 'success' && needs.susun.outputs.sisa != '0' && needs.susun.outputs.sisa != needs.siapkan.outputs.jumlah }}
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - run: gh workflow run olah.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

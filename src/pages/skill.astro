@@ -19,6 +19,6 @@ const lokal = { arti: Object.fromEntries(daftar.filter((r) => r.skill.length).ma
     <Pencarian petunjuk="Aku butuh skill untuk..." contoh={["aku butuh skill merapikan tulisan", "bikin presentasi", "buat soal ujian", "mendesain poster", "meringkas dokumen pdf"]} />
   </section>
   <Penjelajah jenis="skill" rak={rak} lokal={lokal}>
-    <p slot="akhir" class="kotak-awas"><Ikon nama="shield-alert" /><span><strong>Baca dulu sebelum memasang.</strong> Skill bisa berisi skrip yang dijalankan AI di komputermu. Daftar ini dikumpulkan otomatis dari repo berbintang 1.000 ke atas, dan sebagian besar deskripsinya diterjemahkan mesin. <a href={situs.lapor}>Laporkan</a> kalau ada yang bermasalah.</span></p>
+    <p slot="akhir" class="kotak-awas"><Ikon nama="shield-alert" /><span><strong>Baca dulu sebelum memasang.</strong> Skill bisa berisi skrip yang dijalankan AI di komputermu. Daftar ini dikumpulkan otomatis dari repo berbintang 1.000 ke atas, dengan deskripsi yang ditulis AI dari teks aslinya. <a href={situs.lapor}>Laporkan</a> kalau ada yang bermasalah.</span></p>
   </Penjelajah>
 </Dasar>

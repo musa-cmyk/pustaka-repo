@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { kumpulkanRepo } from '../scripts/jelajah/cari.mjs';
 import { GOLONGAN, golongkan, layak } from '../scripts/jelajah/golongan.mjs';
-import { bacaKepala, kumpulkanSkill, pendek } from '../scripts/jelajah/skill.mjs';
-import { bacaTulisan, daftarTeks, saring, susun } from '../scripts/jelajah/susun.mjs';
+import { bacaKepala, kalimatUtuh, kumpulkanSkill, utuh } from '../scripts/jelajah/skill.mjs';
+import { bacaTulisan, daftarBahan, kunciRepo, saring, susun } from '../scripts/jelajah/susun.mjs';
 
 const buat = (id, bintang, ubah = {}) => ({ id, full_name: `o/r${id}`, description: 'A tool', stargazers_count: bintang, language: 'Go', license: { spdx_id: 'MIT' }, pushed_at: '2026-12-01T00:00:00Z', created_at: `${2010 + (id % 15)}-05-01`, topics: [], archived: false, private: false, ...ubah });
 
@@ -53,14 +53,20 @@ const mentah = {
 };
 test('indeks disusun per kategori, tanpa repo pilihan, terlarang, dan skill salinan', () => {
   const bersih = saring(mentah, new Set(['c/ada']));
-  assert.deepEqual(daftarTeks(bersih), ['Agent skills for Claude', 'Video cutter', 'Read PDF', 'SEO audit']);
-  const { berkas, meta } = susun(bersih, { 'Video cutter': 'Pemotong video', 'Read PDF': '' });
+  const bahan = daftarBahan(bersih);
+  assert.deepEqual(bahan.map((b) => [b[1], b[5]]), [['repo', 'Agent skills for Claude'], ['repo', 'Video cutter'], ['skill', 'Read PDF'], ['skill', 'SEO audit']]);
+  const ditulis = { [kunciRepo('b/potong', 'Video cutter')]: ['Pemotong video.', 'Untuk memotong video.', ''], [bahan[2][0]]: ['', '', ''] };
+  assert.deepEqual(daftarBahan(bersih, ditulis).map((b) => b[5]), ['Agent skills for Claude', 'SEO audit']);
+  assert.notEqual(kunciRepo('b/potong', 'Video cutter'), kunciRepo('b/potong', 'Video cutter 2'));
+  const { berkas, meta } = susun(bersih, ditulis);
   assert.equal(meta.disaring, 1);
   assert.deepEqual(meta.kategori.filter((k) => k.total).map((k) => [k.id, k.total, k.jumlah]), [['skill', 1, 0], ['video', 1, 1]]);
-  assert.deepEqual(JSON.parse(berkas['repo-video.json'])[0].slice(0, 4), ['b/potong', 1200, 'Pemotong video', 'Video cutter']);
-  assert.equal(JSON.parse(berkas['repo-atas.json'])[0][0], 'a/skills');
+  const video = JSON.parse(berkas['repo-video.json'])[0];
+  assert.deepEqual([...video.slice(0, 4), video[9]], ['b/potong', 1200, 'Pemotong video.', 'Video cutter', 'Untuk memotong video.']);
+  const atas = JSON.parse(berkas['repo-atas.json'])[0];
+  assert.deepEqual([atas[0], GOLONGAN[atas[11]][0]], ['a/skills', 'skill']);
   assert.equal(meta.bidang.reduce((n, b) => n + b.jumlah, 0), 2);
-  assert.equal(meta.diterjemahkan, 25);
+  assert.equal(meta.ditulis, 25);
 });
 test('kategori indeks sama dengan rak di situs', async () => {
   const { readFileSync } = await import('node:fs');
@@ -68,10 +74,14 @@ test('kategori indeks sama dengan rak di situs', async () => {
   assert.deepEqual(GOLONGAN.map(([id]) => id).sort(), rak.sort());
 });
 
-test('teks yang terpotong di tengah emoji tetap utuh', () => {
-  const potong = pendek(`${'a'.repeat(8)}🍀🍀🍀`, 10);
-  assert.equal(potong, `${'a'.repeat(8)}…`);
-  assert.ok(potong.isWellFormed());
+test('deskripsi panjang tidak pernah dipotong di tengah kalimat', () => {
+  const panjang = `Use when building tools, e.g. a CLI in Node.js v2.0 ${'and more '.repeat(40)}done. Second sentence.`;
+  assert.equal(kalimatUtuh(panjang, 100), panjang.replace(' Second sentence.', ''));
+  assert.equal(kalimatUtuh('Satu dua. Tiga empat! Lima enam? Tujuh.', 24), 'Satu dua. Tiga empat!');
+  assert.equal(kalimatUtuh('第一句。第二句话很长很长。', 6), '第一句。');
+  assert.equal(kalimatUtuh('Pendek', 100), 'Pendek');
+  assert.ok(utuh('a\ud83c').isWellFormed());
+  assert.equal(bacaKepala(`---\nname: x\ndescription: ${'kata '.repeat(100)}akhir.\n---\n`).deskripsi.endsWith('akhir.'), true);
 });
 
 test('bidang skill mengikuti namanya', async () => {
