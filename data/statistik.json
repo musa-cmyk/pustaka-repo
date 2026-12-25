@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-25T07:33:46.719Z",
+  "diperiksa": "2026-12-25T07:35:51.418Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -160,7 +160,7 @@
     "anthropics__claude-code": {
       "nama": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "bintang": 160381,
+      "bintang": 160382,
       "bahasa": "TypeScript",
       "lisensi": null,
       "topik": [],
@@ -171,7 +171,7 @@
     "anthropics__skills": {
       "nama": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
-      "bintang": 212043,
+      "bintang": 212044,
       "bahasa": "Python",
       "lisensi": null,
       "topik": [
@@ -306,7 +306,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 349585,
+      "bintang": 349586,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -515,7 +515,7 @@
     "codecrafters-io__build-your-own-x": {
       "nama": "codecrafters-io/build-your-own-x",
       "url": "https://github.com/codecrafters-io/build-your-own-x",
-      "bintang": 570973,
+      "bintang": 570972,
       "bahasa": "Markdown",
       "lisensi": null,
       "topik": [
@@ -601,7 +601,7 @@
     "danielgatis__rembg": {
       "nama": "danielgatis/rembg",
       "url": "https://github.com/danielgatis/rembg",
-      "bintang": 26377,
+      "bintang": 26378,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -974,7 +974,7 @@
         "ggml"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-25T05:10:19Z",
+      "diperbarui": "2026-12-25T07:35:13Z",
       "asli": "LLM inference in C/C++"
     },
     "gohugoio__hugo": {
@@ -1110,7 +1110,7 @@
     "hexgrad__kokoro": {
       "nama": "hexgrad/kokoro",
       "url": "https://github.com/hexgrad/kokoro",
-      "bintang": 11015,
+      "bintang": 11016,
       "bahasa": "JavaScript",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -1171,7 +1171,7 @@
     "huggingface__transformers": {
       "nama": "huggingface/transformers",
       "url": "https://github.com/huggingface/transformers",
-      "bintang": 170261,
+      "bintang": 170262,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1262,7 +1262,7 @@
     "immich-app__immich": {
       "nama": "immich-app/immich",
       "url": "https://github.com/immich-app/immich",
-      "bintang": 123948,
+      "bintang": 123949,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1596,7 +1596,7 @@
         "workflow"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-25T07:25:05Z",
+      "diperbarui": "2026-12-25T07:35:18Z",
       "asli": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
     },
     "laurent22__joplin": {
@@ -1733,7 +1733,7 @@
         "pkm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-25T07:30:55Z",
+      "diperbarui": "2026-12-25T07:34:43Z",
       "asli": "A privacy-first, open-source platform for knowledge management and collaboration. Download link:  http://github.com/logseq/logseq/releases. roadmap: https://logseq.io/p/NX4mc_ggEV"
     },
     "louislam__uptime-kuma": {
@@ -1785,7 +1785,7 @@
     "manimcommunity__manim": {
       "nama": "ManimCommunity/manim",
       "url": "https://github.com/ManimCommunity/manim",
-      "bintang": 44864,
+      "bintang": 44865,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1826,7 +1826,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 357115,
+      "bintang": 357117,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -1872,7 +1872,7 @@
     "microsoft__generative-ai-for-beginners": {
       "nama": "microsoft/generative-ai-for-beginners",
       "url": "https://github.com/microsoft/generative-ai-for-beginners",
-      "bintang": 125945,
+      "bintang": 125946,
       "bahasa": "Jupyter Notebook",
       "lisensi": "MIT",
       "topik": [
@@ -1986,7 +1986,7 @@
         "windows-11"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-25T07:28:10Z",
+      "diperbarui": "2026-12-25T07:34:44Z",
       "asli": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows"
     },
     "microsoft__terminal": {
@@ -2212,7 +2212,7 @@
     "n8n-io__n8n": {
       "nama": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
-      "bintang": 215459,
+      "bintang": 215458,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2302,7 +2302,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 170640,
+      "bintang": 170643,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2468,7 +2468,7 @@
     "obra__superpowers": {
       "nama": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
-      "bintang": 343440,
+      "bintang": 343441,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -2936,7 +2936,7 @@
     "rustdesk__rustdesk": {
       "nama": "rustdesk/rustdesk",
       "url": "https://github.com/rustdesk/rustdesk",
-      "bintang": 137475,
+      "bintang": 137476,
       "bahasa": "Rust",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -3070,7 +3070,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 558154,
+      "bintang": 558155,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3128,7 +3128,7 @@
     "stirling-tools__stirling-pdf": {
       "nama": "Stirling-Tools/Stirling-PDF",
       "url": "https://github.com/Stirling-Tools/Stirling-PDF",
-      "bintang": 99779,
+      "bintang": 99780,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3564,7 +3564,7 @@
     "upscayl__upscayl": {
       "nama": "upscayl/upscayl",
       "url": "https://github.com/upscayl/upscayl",
-      "bintang": 54865,
+      "bintang": 54866,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -3820,7 +3820,7 @@
     "yt-dlp__yt-dlp": {
       "nama": "yt-dlp/yt-dlp",
       "url": "https://github.com/yt-dlp/yt-dlp",
-      "bintang": 218186,
+      "bintang": 218187,
       "bahasa": "Python",
       "lisensi": "Unlicense",
       "topik": [
