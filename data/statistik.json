@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-25T07:32:01.808Z",
+  "diperiksa": "2026-12-25T07:33:46.719Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -160,7 +160,7 @@
     "anthropics__claude-code": {
       "nama": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "bintang": 160380,
+      "bintang": 160381,
       "bahasa": "TypeScript",
       "lisensi": null,
       "topik": [],
@@ -306,7 +306,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 349584,
+      "bintang": 349585,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -794,7 +794,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 223822,
+      "bintang": 223823,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -945,7 +945,7 @@
     "genymobile__scrcpy": {
       "nama": "Genymobile/scrcpy",
       "url": "https://github.com/Genymobile/scrcpy",
-      "bintang": 159091,
+      "bintang": 159092,
       "bahasa": "C",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1110,7 +1110,7 @@
     "hexgrad__kokoro": {
       "nama": "hexgrad/kokoro",
       "url": "https://github.com/hexgrad/kokoro",
-      "bintang": 11014,
+      "bintang": 11015,
       "bahasa": "JavaScript",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -1700,7 +1700,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 106147,
+      "bintang": 106149,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -2015,7 +2015,7 @@
     "microsoft__vscode": {
       "nama": "microsoft/vscode",
       "url": "https://github.com/microsoft/vscode",
-      "bintang": 194641,
+      "bintang": 194642,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -2302,7 +2302,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 170638,
+      "bintang": 170640,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2468,7 +2468,7 @@
     "obra__superpowers": {
       "nama": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
-      "bintang": 343439,
+      "bintang": 343440,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -3820,7 +3820,7 @@
     "yt-dlp__yt-dlp": {
       "nama": "yt-dlp/yt-dlp",
       "url": "https://github.com/yt-dlp/yt-dlp",
-      "bintang": 218185,
+      "bintang": 218186,
       "bahasa": "Python",
       "lisensi": "Unlicense",
       "topik": [
