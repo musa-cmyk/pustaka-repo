@@ -1,5 +1,5 @@
 {
-  "diperiksa": "2026-12-25T07:35:51.418Z",
+  "diperiksa": "2026-12-25T07:37:39.444Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
@@ -119,7 +119,7 @@
     "ankitects__anki": {
       "nama": "ankitects/anki",
       "url": "https://github.com/ankitects/anki",
-      "bintang": 33718,
+      "bintang": 33719,
       "bahasa": "Rust",
       "lisensi": "Lisensi khusus",
       "topik": [],
@@ -171,7 +171,7 @@
     "anthropics__skills": {
       "nama": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
-      "bintang": 212044,
+      "bintang": 212045,
       "bahasa": "Python",
       "lisensi": null,
       "topik": [
@@ -698,7 +698,7 @@
     "excalidraw__excalidraw": {
       "nama": "excalidraw/excalidraw",
       "url": "https://github.com/excalidraw/excalidraw",
-      "bintang": 138032,
+      "bintang": 138033,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -1110,7 +1110,7 @@
     "hexgrad__kokoro": {
       "nama": "hexgrad/kokoro",
       "url": "https://github.com/hexgrad/kokoro",
-      "bintang": 11016,
+      "bintang": 11017,
       "bahasa": "JavaScript",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -1540,7 +1540,7 @@
     "langchain-ai__langchain": {
       "nama": "langchain-ai/langchain",
       "url": "https://github.com/langchain-ai/langchain",
-      "bintang": 151172,
+      "bintang": 151171,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1572,7 +1572,7 @@
     "langgenius__dify": {
       "nama": "langgenius/dify",
       "url": "https://github.com/langgenius/dify",
-      "bintang": 163694,
+      "bintang": 163692,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1700,7 +1700,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 106149,
+      "bintang": 106150,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1826,7 +1826,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 357117,
+      "bintang": 357118,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -1898,7 +1898,7 @@
     "microsoft__markitdown": {
       "nama": "microsoft/markitdown",
       "url": "https://github.com/microsoft/markitdown",
-      "bintang": 204318,
+      "bintang": 204319,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2074,7 +2074,7 @@
     "mintplex-labs__anything-llm": {
       "nama": "Mintplex-Labs/anything-llm",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
-      "bintang": 69591,
+      "bintang": 69590,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -2212,7 +2212,7 @@
     "n8n-io__n8n": {
       "nama": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
-      "bintang": 215458,
+      "bintang": 215459,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2302,7 +2302,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 170643,
+      "bintang": 170645,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2590,7 +2590,7 @@
     "openai__codex": {
       "nama": "openai/codex",
       "url": "https://github.com/openai/codex",
-      "bintang": 139971,
+      "bintang": 139972,
       "bahasa": "Rust",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -2899,7 +2899,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 81407,
+      "bintang": 81408,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2998,7 +2998,7 @@
     "shadcn-ui__ui": {
       "nama": "shadcn-ui/ui",
       "url": "https://github.com/shadcn-ui/ui",
-      "bintang": 131555,
+      "bintang": 131556,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3310,7 +3310,7 @@
     "systran__faster-whisper": {
       "nama": "SYSTRAN/faster-whisper",
       "url": "https://github.com/SYSTRAN/faster-whisper",
-      "bintang": 27785,
+      "bintang": 27786,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -3780,7 +3780,7 @@
       "lisensi": "MIT",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-25T07:30:21Z",
+      "diperbarui": "2026-12-25T07:37:04Z",
       "asli": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web."
     },
     "withastro__astro": {
