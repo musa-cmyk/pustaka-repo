@@ -23,3 +23,10 @@ test('teks mesin dirapikan', { skip: !python }, () => {
   assert.equal(jalankan('rapi("Klien sumber terbuka untuk agent AI.")'), 'Client open source untuk AI agent.');
   assert.equal(jalankan('rapi("yt-dlp adalah pengunduh video.")'), 'yt-dlp adalah pengunduh video.');
 });
+
+test('istilah yang lebih dikenal dalam bahasa Inggris dikembalikan', async () => {
+  const { istilah } = await import('../scripts/jelajah/susun.mjs');
+  assert.equal(istilah('Kerangka kerja untuk menguji titik akhir (endpoints).'), 'Framework untuk menguji endpoints.');
+  assert.equal(istilah('Sistem Dokumen Sumber Terbuka dan pustaka jaringan.'), 'Sistem Dokumen open source dan library jaringan.');
+  assert.equal(istilah('Untuk mengelola perpustakaan foto.'), 'Untuk mengelola perpustakaan foto.');
+});

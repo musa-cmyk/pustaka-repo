@@ -44,6 +44,16 @@ export function daftarBahan(bersih, sudah = {}) {
   return [...bahan].filter(([k]) => !sudah[k]).map(([k, isi]) => [k, ...isi]);
 }
 
+const besar = (ganti) => (k) => (/^[A-Z]/.test(k) ? ganti[0].toUpperCase() + ganti.slice(1) : ganti);
+/** Istilah yang lebih dikenal dalam bahasa Inggris. Kadang masih lolos terjemahannya dari tulis.py. */
+export const istilah = (t) => t
+  .replace(/titik akhir \((endpoints?)\)/gi, '$1')
+  .replace(/\btitik akhir\b/gi, besar('endpoint'))
+  .replace(/\bkerangka kerja\b/gi, besar('framework'))
+  .replace(/\bpustaka\b/gi, besar('library'))
+  .replace(/\bsumber terbuka\b/gi, 'open source')
+  .replace(/\bagen (AI\w*)\b/g, '$1 agent');
+
 /** Menyusun indeks per kategori supaya HP cukup mengunduh rak yang dibuka. */
 export function susun(bersih, ditulis = {}, tulisan = new Map()) {
   const bahasa = kamus(), lisensi = kamus(), berkas = {};
@@ -53,7 +63,7 @@ export function susun(bersih, ditulis = {}, tulisan = new Map()) {
   for (const [nama, bintang, deskripsi, topik, bhs, lis, pushed, arsip] of bersih.repo) {
     const pilihan = GOLONGAN.findIndex(([id]) => id === tulisan.get(nama.toLowerCase())?.kategori);
     const g = pilihan >= 0 ? pilihan : golongkan({ nama, deskripsi, topik, bahasa: bhs });
-    const [arti, fungsi, inggris] = ditulis[kunciRepo(nama, deskripsi)] ?? kosong;
+    const [d, f, inggris] = ditulis[kunciRepo(nama, deskripsi)] ?? kosong, arti = istilah(d), fungsi = istilah(f);
     const baris = [nama, bintang, arti, deskripsi, bahasa.nomor(bhs), lisensi.nomor(lis), bulan(pushed), arsip ? 1 : 0, topik.slice(0, 4).join(' '), fungsi, inggris];
     if (bintang >= ATAS_REPO) atas.push([...baris, g]); else rak[g].push(baris);
   }
@@ -62,7 +72,7 @@ export function susun(bersih, ditulis = {}, tulisan = new Map()) {
     sumber.push([nama, bintang, bulan(pushed)]);
     for (const [s, folder, deskripsi] of daftar) {
       const b = bidangSkill({ nama: s, deskripsi });
-      const [arti, , inggris] = ditulis[kunciSkill(s, deskripsi)] ?? kosong;
+      const [d, , inggris] = ditulis[kunciSkill(s, deskripsi)] ?? kosong, arti = istilah(d);
       const baris = [s, sumber.length - 1, folder, arti, kalimatUtuh(deskripsi, PANJANG_SKILL), inggris];
       if (bagian[b].length < ATAS_SKILL) atasSkill.push([...baris, b]);
       bagian[b].push(baris);
