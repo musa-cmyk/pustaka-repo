@@ -28,5 +28,6 @@ test('istilah yang lebih dikenal dalam bahasa Inggris dikembalikan', async () =>
   const { istilah } = await import('../scripts/jelajah/susun.mjs');
   assert.equal(istilah('Kerangka kerja untuk menguji titik akhir (endpoints).'), 'Framework untuk menguji endpoints.');
   assert.equal(istilah('Sistem Dokumen Sumber Terbuka dan pustaka jaringan.'), 'Sistem Dokumen open source dan library jaringan.');
+  assert.equal(istilah('Untuk membuat daftar pustaka.'), 'Untuk membuat daftar pustaka.');
   assert.equal(istilah('Untuk mengelola perpustakaan foto.'), 'Untuk mengelola perpustakaan foto.');
 });

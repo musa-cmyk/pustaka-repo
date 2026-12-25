@@ -50,7 +50,7 @@ export const istilah = (t) => t
   .replace(/titik akhir \((endpoints?)\)/gi, '$1')
   .replace(/\btitik akhir\b/gi, besar('endpoint'))
   .replace(/\bkerangka kerja\b/gi, besar('framework'))
-  .replace(/\bpustaka\b/gi, besar('library'))
+  .replace(/(?<!\b(?:daftar|kajian|tinjauan|studi) )\bpustaka\b/gi, besar('library'))
   .replace(/\bsumber terbuka\b/gi, 'open source')
   .replace(/\bagen (AI\w*)\b/g, '$1 agent');
 
