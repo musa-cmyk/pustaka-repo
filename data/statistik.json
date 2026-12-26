@@ -1,10 +1,10 @@
 {
-  "diperiksa": "2026-12-26T23:37:59.365Z",
+  "diperiksa": "2026-12-26T23:43:30.512Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
       "url": "https://github.com/3b1b/manim",
-      "bintang": 98194,
+      "bintang": 98195,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -119,7 +119,7 @@
     "ankitects__anki": {
       "nama": "ankitects/anki",
       "url": "https://github.com/ankitects/anki",
-      "bintang": 33747,
+      "bintang": 33746,
       "bahasa": "Rust",
       "lisensi": "Lisensi khusus",
       "topik": [],
@@ -160,7 +160,7 @@
     "anthropics__claude-code": {
       "nama": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "bintang": 160572,
+      "bintang": 160573,
       "bahasa": "TypeScript",
       "lisensi": null,
       "topik": [],
@@ -171,7 +171,7 @@
     "anthropics__skills": {
       "nama": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
-      "bintang": 212535,
+      "bintang": 212536,
       "bahasa": "Python",
       "lisensi": null,
       "topik": [
@@ -306,7 +306,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 350166,
+      "bintang": 350169,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -388,7 +388,7 @@
     "blader__humanizer": {
       "nama": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
-      "bintang": 84690,
+      "bintang": 84691,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -515,7 +515,7 @@
     "codecrafters-io__build-your-own-x": {
       "nama": "codecrafters-io/build-your-own-x",
       "url": "https://github.com/codecrafters-io/build-your-own-x",
-      "bintang": 571262,
+      "bintang": 571263,
       "bahasa": "Markdown",
       "lisensi": null,
       "topik": [
@@ -533,7 +533,7 @@
     "comfy-org__comfyui": {
       "nama": "Comfy-Org/ComfyUI",
       "url": "https://github.com/Comfy-Org/ComfyUI",
-      "bintang": 153202,
+      "bintang": 153203,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -735,7 +735,7 @@
     "ffmpeg__ffmpeg": {
       "nama": "FFmpeg/FFmpeg",
       "url": "https://github.com/FFmpeg/FFmpeg",
-      "bintang": 70640,
+      "bintang": 70641,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -794,7 +794,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 224317,
+      "bintang": 224318,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -855,7 +855,7 @@
     "flameshot-org__flameshot": {
       "nama": "flameshot-org/flameshot",
       "url": "https://github.com/flameshot-org/flameshot",
-      "bintang": 32026,
+      "bintang": 32027,
       "bahasa": "C++",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1700,7 +1700,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 106522,
+      "bintang": 106523,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1826,7 +1826,7 @@
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 358044,
+      "bintang": 358045,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -1846,13 +1846,13 @@
         "self-hosted"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-26T23:38:15Z",
+      "diperbarui": "2026-12-26T23:39:32Z",
       "asli": "Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and mealie will automatically import the relevant data or add a family recipe with the UI editor"
     },
     "mermaid-js__mermaid": {
       "nama": "mermaid-js/mermaid",
       "url": "https://github.com/mermaid-js/mermaid",
-      "bintang": 91649,
+      "bintang": 91650,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -1898,7 +1898,7 @@
     "microsoft__markitdown": {
       "nama": "microsoft/markitdown",
       "url": "https://github.com/microsoft/markitdown",
-      "bintang": 204636,
+      "bintang": 204638,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2302,7 +2302,7 @@
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 172954,
+      "bintang": 172957,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2488,7 +2488,7 @@
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
       "url": "https://github.com/obsproject/obs-studio",
-      "bintang": 81768,
+      "bintang": 81769,
       "bahasa": "C",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -2563,7 +2563,7 @@
     "open-webui__open-webui": {
       "nama": "open-webui/open-webui",
       "url": "https://github.com/open-webui/open-webui",
-      "bintang": 162187,
+      "bintang": 162188,
       "bahasa": "Svelte",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2601,7 +2601,7 @@
     "openai__whisper": {
       "nama": "openai/whisper",
       "url": "https://github.com/openai/whisper",
-      "bintang": 115781,
+      "bintang": 115782,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [],
@@ -2612,7 +2612,7 @@
     "opendatalab__mineru": {
       "nama": "opendatalab/MinerU",
       "url": "https://github.com/opendatalab/MinerU",
-      "bintang": 86283,
+      "bintang": 86285,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2676,7 +2676,7 @@
         "video-production"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-26T23:30:32Z",
+      "diperbarui": "2026-12-26T23:42:05Z",
       "asli": "OpenShot Video Editor is an award-winning free and open-source video editor for Linux, Mac, and Windows, and is dedicated to delivering high quality video editing and animation solutions to the world."
     },
     "organicmaps__organicmaps": {
@@ -2899,7 +2899,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 81724,
+      "bintang": 81725,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3027,7 +3027,7 @@
     "sharex__sharex": {
       "nama": "ShareX/ShareX",
       "url": "https://github.com/ShareX/ShareX",
-      "bintang": 42710,
+      "bintang": 42711,
       "bahasa": "C#",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3070,7 +3070,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 559032,
+      "bintang": 559036,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3393,7 +3393,7 @@
     "termux__termux-app": {
       "nama": "termux/termux-app",
       "url": "https://github.com/termux/termux-app",
-      "bintang": 67960,
+      "bintang": 67961,
       "bahasa": "Java",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3613,7 +3613,7 @@
     "ventoy__ventoy": {
       "nama": "ventoy/Ventoy",
       "url": "https://github.com/ventoy/Ventoy",
-      "bintang": 82537,
+      "bintang": 82538,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3758,7 +3758,7 @@
     "vscodium__vscodium": {
       "nama": "VSCodium/vscodium",
       "url": "https://github.com/VSCodium/vscodium",
-      "bintang": 34626,
+      "bintang": 34627,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -3833,7 +3833,7 @@
         "yt-dlp"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-22T19:44:16Z",
+      "diperbarui": "2026-12-26T23:39:35Z",
       "asli": "A feature-rich command-line audio/video downloader"
     },
     "zen-browser__desktop": {
