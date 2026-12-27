@@ -57,7 +57,7 @@ const b = situs.dasar;
     </header>
     <main id="isi"><slot /></main>
     <footer class="bawah wadah">
-      <p>by {situs.pembuat}</p>
+      <p>by {situs.pembuat} · <a href={situs.web} target="_blank" rel="noopener">{situs.brand}</a></p>
       <ul>
         <li><a href={`${b}koleksi/`}><Ikon nama="library-big" ukuran={16} />Koleksi</a></li>
         <li><a href={`${b}skill/`}><Ikon nama="wand-sparkles" ukuran={16} />Skill AI</a></li>

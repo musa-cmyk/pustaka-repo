@@ -7,6 +7,7 @@ const situs = {
   dasar: '/pustaka-repo/',
   pembuat: 'musa-cmyk',
   brand: 'Ruang Digital',
+  web: 'https://ruangdigital-id.vercel.app/',
   saweria: 'https://saweria.co/pixeldev',
   ajakanSetelah: 10,
 };
