@@ -1,10 +1,10 @@
 {
-  "diperiksa": "2027-01-01T01:26:41.761Z",
+  "diperiksa": "2027-01-02T01:14:40.105Z",
   "repo": {
     "3b1b__manim": {
       "nama": "3b1b/manim",
       "url": "https://github.com/3b1b/manim",
-      "bintang": 98424,
+      "bintang": 98473,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -20,7 +20,7 @@
     "activepieces__activepieces": {
       "nama": "activepieces/activepieces",
       "url": "https://github.com/activepieces/activepieces",
-      "bintang": 26414,
+      "bintang": 26424,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -39,13 +39,13 @@
         "workflows"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T22:38:15Z",
+      "diperbarui": "2027-01-01T20:41:47Z",
       "asli": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents"
     },
     "actualbudget__actual": {
       "nama": "actualbudget/actual",
       "url": "https://github.com/actualbudget/actual",
-      "bintang": 31157,
+      "bintang": 31187,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -55,13 +55,13 @@
         "personal-finance"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T21:41:38Z",
+      "diperbarui": "2027-01-01T22:16:21Z",
       "asli": "A local-first personal finance app"
     },
     "addyosmani__agent-skills": {
       "nama": "addyosmani/agent-skills",
       "url": "https://github.com/addyosmani/agent-skills",
-      "bintang": 127723,
+      "bintang": 127898,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -79,7 +79,7 @@
     "animate-css__animate.css": {
       "nama": "animate-css/animate.css",
       "url": "https://github.com/animate-css/animate.css",
-      "bintang": 83186,
+      "bintang": 83195,
       "bahasa": "CSS",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -95,7 +95,7 @@
     "anjok07__ultimatevocalremovergui": {
       "nama": "Anjok07/ultimatevocalremovergui",
       "url": "https://github.com/Anjok07/ultimatevocalremovergui",
-      "bintang": 28454,
+      "bintang": 28474,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -119,18 +119,18 @@
     "ankitects__anki": {
       "nama": "ankitects/anki",
       "url": "https://github.com/ankitects/anki",
-      "bintang": 33838,
+      "bintang": 33848,
       "bahasa": "Rust",
       "lisensi": "Lisensi khusus",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T17:29:09Z",
+      "diperbarui": "2027-01-01T12:13:43Z",
       "asli": "Anki is a smart spaced repetition flashcard program"
     },
     "ansible__ansible": {
       "nama": "ansible/ansible",
       "url": "https://github.com/ansible/ansible",
-      "bintang": 72264,
+      "bintang": 72295,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -144,7 +144,7 @@
     "antennapod__antennapod": {
       "nama": "AntennaPod/AntennaPod",
       "url": "https://github.com/AntennaPod/AntennaPod",
-      "bintang": 8520,
+      "bintang": 8521,
       "bahasa": "Java",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -154,24 +154,24 @@
         "podcasting20"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T13:36:40Z",
+      "diperbarui": "2027-01-01T23:04:00Z",
       "asli": "A podcast manager for Android"
     },
     "anthropics__claude-code": {
       "nama": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "bintang": 161132,
+      "bintang": 161203,
       "bahasa": "TypeScript",
       "lisensi": null,
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T21:25:19Z",
+      "diperbarui": "2027-01-01T22:25:34Z",
       "asli": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands."
     },
     "anthropics__skills": {
       "nama": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
-      "bintang": 214057,
+      "bintang": 214300,
       "bahasa": "Python",
       "lisensi": null,
       "topik": [
@@ -184,7 +184,7 @@
     "apache__airflow": {
       "nama": "apache/airflow",
       "url": "https://github.com/apache/airflow",
-      "bintang": 48135,
+      "bintang": 48141,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -210,13 +210,13 @@
         "workflow-orchestration"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:44:34Z",
+      "diperbarui": "2027-01-01T23:09:10Z",
       "asli": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows"
     },
     "appflowy-io__appflowy": {
       "nama": "AppFlowy-IO/AppFlowy",
       "url": "https://github.com/AppFlowy-IO/AppFlowy",
-      "bintang": 81139,
+      "bintang": 81167,
       "bahasa": "Dart",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -240,7 +240,7 @@
     "audacity__audacity": {
       "nama": "audacity/audacity",
       "url": "https://github.com/audacity/audacity",
-      "bintang": 19526,
+      "bintang": 19539,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -253,13 +253,13 @@
         "wxwidgets-applications"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T16:14:22Z",
+      "diperbarui": "2027-01-01T09:08:13Z",
       "asli": "Audio Editor                                     "
     },
     "autohotkey__autohotkey": {
       "nama": "AutoHotkey/AutoHotkey",
       "url": "https://github.com/AutoHotkey/AutoHotkey",
-      "bintang": 13739,
+      "bintang": 13746,
       "bahasa": "C++",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -278,7 +278,7 @@
     "automatic1111__stable-diffusion-webui": {
       "nama": "AUTOMATIC1111/stable-diffusion-webui",
       "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
-      "bintang": 165531,
+      "bintang": 165530,
       "bahasa": "Python",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -306,7 +306,7 @@
     "awesome-selfhosted__awesome-selfhosted": {
       "nama": "awesome-selfhosted/awesome-selfhosted",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "bintang": 351971,
+      "bintang": 352273,
       "bahasa": null,
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -320,13 +320,13 @@
         "selfhosted"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-28T19:39:39Z",
+      "diperbarui": "2027-01-01T12:47:13Z",
       "asli": "A list of Free Software network services and web applications which can be hosted on your own servers"
     },
     "balena-io__etcher": {
       "nama": "balena-io/etcher",
       "url": "https://github.com/balena-io/etcher",
-      "bintang": 35042,
+      "bintang": 35055,
       "bahasa": "TypeScript",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -342,7 +342,7 @@
     "beemdevelopment__aegis": {
       "nama": "beemdevelopment/Aegis",
       "url": "https://github.com/beemdevelopment/Aegis",
-      "bintang": 13986,
+      "bintang": 14001,
       "bahasa": "Java",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -363,7 +363,7 @@
     "bitwarden__clients": {
       "nama": "bitwarden/clients",
       "url": "https://github.com/bitwarden/clients",
-      "bintang": 14587,
+      "bintang": 14596,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -388,7 +388,7 @@
     "blader__humanizer": {
       "nama": "blader/humanizer",
       "url": "https://github.com/blader/humanizer",
-      "bintang": 86320,
+      "bintang": 86552,
       "bahasa": null,
       "lisensi": "MIT",
       "topik": [
@@ -413,7 +413,7 @@
     "bleachbit__bleachbit": {
       "nama": "bleachbit/bleachbit",
       "url": "https://github.com/bleachbit/bleachbit",
-      "bintang": 7952,
+      "bintang": 7969,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -439,13 +439,13 @@
         "windows-cleaner"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T21:12:00Z",
+      "diperbarui": "2027-01-01T21:46:34Z",
       "asli": "Free, open source CCleaner alternative for Windows and Linux. Free up disk space, protect your privacy, and shred sensitive files. No ads or telemetry."
     },
     "blender__blender": {
       "nama": "blender/blender",
       "url": "https://github.com/blender/blender",
-      "bintang": 24748,
+      "bintang": 24811,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -457,24 +457,24 @@
         "rendering"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T11:55:50Z",
+      "diperbarui": "2027-01-01T09:10:50Z",
       "asli": "Official mirror of Blender"
     },
     "breezy-weather__breezy-weather": {
       "nama": "breezy-weather/breezy-weather",
       "url": "https://github.com/breezy-weather/breezy-weather",
-      "bintang": 12647,
+      "bintang": 12662,
       "bahasa": "Kotlin",
       "lisensi": "LGPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T19:45:56Z",
+      "diperbarui": "2027-01-02T01:12:03Z",
       "asli": "A feature-rich weather app with good visualizations and more than 50 sources."
     },
     "browser-use__browser-use": {
       "nama": "browser-use/browser-use",
       "url": "https://github.com/browser-use/browser-use",
-      "bintang": 124776,
+      "bintang": 124847,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -504,7 +504,7 @@
     "cline__cline": {
       "nama": "cline/cline",
       "url": "https://github.com/cline/cline",
-      "bintang": 72475,
+      "bintang": 72488,
       "bahasa": "TypeScript",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -515,7 +515,7 @@
     "codecrafters-io__build-your-own-x": {
       "nama": "codecrafters-io/build-your-own-x",
       "url": "https://github.com/codecrafters-io/build-your-own-x",
-      "bintang": 572637,
+      "bintang": 572889,
       "bahasa": "Markdown",
       "lisensi": null,
       "topik": [
@@ -533,7 +533,7 @@
     "comfy-org__comfyui": {
       "nama": "Comfy-Org/ComfyUI",
       "url": "https://github.com/Comfy-Org/ComfyUI",
-      "bintang": 154135,
+      "bintang": 154294,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -545,13 +545,13 @@
         "stable-diffusion"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T22:21:33Z",
+      "diperbarui": "2027-01-02T01:05:18Z",
       "asli": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
     },
     "coreyhaines31__marketingskills": {
       "nama": "coreyhaines31/marketingskills",
       "url": "https://github.com/coreyhaines31/marketingskills",
-      "bintang": 70401,
+      "bintang": 70597,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -583,7 +583,7 @@
     "dani-garcia__vaultwarden": {
       "nama": "dani-garcia/vaultwarden",
       "url": "https://github.com/dani-garcia/vaultwarden",
-      "bintang": 73634,
+      "bintang": 73664,
       "bahasa": "Rust",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -601,7 +601,7 @@
     "danielgatis__rembg": {
       "nama": "danielgatis/rembg",
       "url": "https://github.com/danielgatis/rembg",
-      "bintang": 26513,
+      "bintang": 26536,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -616,18 +616,18 @@
     "darktable-org__darktable": {
       "nama": "darktable-org/darktable",
       "url": "https://github.com/darktable-org/darktable",
-      "bintang": 13902,
+      "bintang": 13916,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:33:07Z",
+      "diperbarui": "2027-01-02T00:45:16Z",
       "asli": "darktable is an open source photography workflow application and raw developer"
     },
     "deezer__spleeter": {
       "nama": "deezer/spleeter",
       "url": "https://github.com/deezer/spleeter",
-      "bintang": 28593,
+      "bintang": 28596,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -649,7 +649,7 @@
     "dgtlmoon__changedetection.io": {
       "nama": "dgtlmoon/changedetection.io",
       "url": "https://github.com/dgtlmoon/changedetection.io",
-      "bintang": 36794,
+      "bintang": 36803,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -675,13 +675,13 @@
         "website-watcher"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:33:35Z",
+      "diperbarui": "2027-01-01T21:23:49Z",
       "asli": "Best and simplest tool for website change detection, web page monitoring, and website change alerts. Perfect for tracking content changes, price drops, restock alerts, and website defacement monitoring— MCP included! all for free or enjoy our SaaS plan!"
     },
     "ebookfoundation__free-programming-books": {
       "nama": "EbookFoundation/free-programming-books",
       "url": "https://github.com/EbookFoundation/free-programming-books",
-      "bintang": 404646,
+      "bintang": 404682,
       "bahasa": "Python",
       "lisensi": "CC-BY-4.0",
       "topik": [
@@ -698,7 +698,7 @@
     "excalidraw__excalidraw": {
       "nama": "excalidraw/excalidraw",
       "url": "https://github.com/excalidraw/excalidraw",
-      "bintang": 138409,
+      "bintang": 138453,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -717,7 +717,7 @@
     "facebook__react": {
       "nama": "react/react",
       "url": "https://github.com/react/react",
-      "bintang": 251787,
+      "bintang": 251832,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -735,7 +735,7 @@
     "ffmpeg__ffmpeg": {
       "nama": "FFmpeg/FFmpeg",
       "url": "https://github.com/FFmpeg/FFmpeg",
-      "bintang": 71379,
+      "bintang": 71528,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -756,13 +756,13 @@
         "webm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T21:31:19Z",
+      "diperbarui": "2027-01-01T22:38:42Z",
       "asli": "Mirror of https://git.ffmpeg.org/ffmpeg.git"
     },
     "files-community__files": {
       "nama": "files-community/Files",
       "url": "https://github.com/files-community/Files",
-      "bintang": 47641,
+      "bintang": 47662,
       "bahasa": "C#",
       "lisensi": "MIT",
       "topik": [
@@ -794,7 +794,7 @@
     "firecrawl__firecrawl": {
       "nama": "firecrawl/firecrawl",
       "url": "https://github.com/firecrawl/firecrawl",
-      "bintang": 227385,
+      "bintang": 228366,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -819,13 +819,13 @@
         "webscraping"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T20:42:32Z",
+      "diperbarui": "2027-01-01T23:22:11Z",
       "asli": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
     },
     "firefly-iii__firefly-iii": {
       "nama": "firefly-iii/firefly-iii",
       "url": "https://github.com/firefly-iii/firefly-iii",
-      "bintang": 25630,
+      "bintang": 25634,
       "bahasa": "PHP",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -849,13 +849,13 @@
         "php7"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T14:16:04Z",
+      "diperbarui": "2027-01-01T20:16:35Z",
       "asli": "Firefly III: a personal finances manager"
     },
     "flameshot-org__flameshot": {
       "nama": "flameshot-org/flameshot",
       "url": "https://github.com/flameshot-org/flameshot",
-      "bintang": 32055,
+      "bintang": 32068,
       "bahasa": "C++",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -876,7 +876,7 @@
     "flutter__flutter": {
       "nama": "flutter/flutter",
       "url": "https://github.com/flutter/flutter",
-      "bintang": 181982,
+      "bintang": 182003,
       "bahasa": "Dart",
       "lisensi": "BSD-3-Clause",
       "topik": [
@@ -907,7 +907,7 @@
     "freecodecamp__freecodecamp": {
       "nama": "freeCodeCamp/freeCodeCamp",
       "url": "https://github.com/freeCodeCamp/freeCodeCamp",
-      "bintang": 460762,
+      "bintang": 460801,
       "bahasa": "TypeScript",
       "lisensi": "BSD-3-Clause",
       "topik": [
@@ -939,13 +939,13 @@
       "lisensi": null,
       "topik": [],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:00:06Z",
+      "diperbarui": "2027-01-02T01:00:06Z",
       "asli": "GCompris in Qt Quick - Mirror of https://invent.kde.org/education/gcompris"
     },
     "genymobile__scrcpy": {
       "nama": "Genymobile/scrcpy",
       "url": "https://github.com/Genymobile/scrcpy",
-      "bintang": 159832,
+      "bintang": 159945,
       "bahasa": "C",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -961,26 +961,26 @@
         "virtualdisplay"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T14:24:50Z",
+      "diperbarui": "2027-01-01T17:28:35Z",
       "asli": "Display and control your Android device"
     },
     "ggml-org__llama.cpp": {
       "nama": "ggml-org/llama.cpp",
       "url": "https://github.com/ggml-org/llama.cpp",
-      "bintang": 141453,
+      "bintang": 141582,
       "bahasa": "C++",
       "lisensi": "MIT",
       "topik": [
         "ggml"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:06:35Z",
+      "diperbarui": "2027-01-01T22:43:51Z",
       "asli": "LLM inference in C/C++"
     },
     "gohugoio__hugo": {
       "nama": "gohugoio/hugo",
       "url": "https://github.com/gohugoio/hugo",
-      "bintang": 91119,
+      "bintang": 91117,
       "bahasa": "Go",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -993,13 +993,13 @@
         "static-site-generator"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T16:15:44Z",
+      "diperbarui": "2027-01-01T14:41:11Z",
       "asli": "The world’s fastest framework for building websites."
     },
     "graphiteeditor__graphite": {
       "nama": "GraphiteEditor/Graphite",
       "url": "https://github.com/GraphiteEditor/Graphite",
-      "bintang": 28513,
+      "bintang": 28549,
       "bahasa": "Rust",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1024,13 +1024,13 @@
         "vector-graphics"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:23:26Z",
+      "diperbarui": "2027-01-01T18:16:11Z",
       "asli": "Community-built comprehensive 2D content creation appplication for graphic design, digital art, and interactive real-time motion graphics powered by a node-based procedural graphics engine"
     },
     "h5bp__html5-boilerplate": {
       "nama": "h5bp/html5-boilerplate",
       "url": "https://github.com/h5bp/html5-boilerplate",
-      "bintang": 57734,
+      "bintang": 57735,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -1043,13 +1043,13 @@
         "robust"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T13:43:46Z",
+      "diperbarui": "2027-01-01T08:44:48Z",
       "asli": "A professional front-end template for building fast, robust, and adaptable web apps or sites."
     },
     "hakimel__reveal.js": {
       "nama": "hakimel/reveal.js",
       "url": "https://github.com/hakimel/reveal.js",
-      "bintang": 72839,
+      "bintang": 72836,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -1064,7 +1064,7 @@
     "handbrake__handbrake": {
       "nama": "HandBrake/HandBrake",
       "url": "https://github.com/HandBrake/HandBrake",
-      "bintang": 25698,
+      "bintang": 25727,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1073,13 +1073,13 @@
         "video-transcoding"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T15:35:09Z",
+      "diperbarui": "2027-01-01T16:25:17Z",
       "asli": "HandBrake's development repository "
     },
     "hesreallyhim__awesome-claude-code": {
       "nama": "hesreallyhim/awesome-claude-code",
       "url": "https://github.com/hesreallyhim/awesome-claude-code",
-      "bintang": 61172,
+      "bintang": 61237,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1104,13 +1104,13 @@
         "llm"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:16:52Z",
+      "diperbarui": "2027-01-02T00:14:07Z",
       "asli": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins"
     },
     "hexgrad__kokoro": {
       "nama": "hexgrad/kokoro",
       "url": "https://github.com/hexgrad/kokoro",
-      "bintang": 11288,
+      "bintang": 11312,
       "bahasa": "JavaScript",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -1121,7 +1121,7 @@
     "home-assistant__core": {
       "nama": "home-assistant/core",
       "url": "https://github.com/home-assistant/core",
-      "bintang": 93490,
+      "bintang": 93527,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1135,13 +1135,13 @@
         "raspberry-pi"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:21:59Z",
+      "diperbarui": "2027-01-02T00:59:52Z",
       "asli": ":house_with_garden: Open source home automation that puts local control and privacy first."
     },
     "hoppscotch__hoppscotch": {
       "nama": "hoppscotch/hoppscotch",
       "url": "https://github.com/hoppscotch/hoppscotch",
-      "bintang": 81286,
+      "bintang": 81297,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -1171,7 +1171,7 @@
     "huggingface__transformers": {
       "nama": "huggingface/transformers",
       "url": "https://github.com/huggingface/transformers",
-      "bintang": 170564,
+      "bintang": 170623,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1196,13 +1196,13 @@
         "vlm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:50:19Z",
+      "diperbarui": "2027-01-01T22:52:30Z",
       "asli": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. "
     },
     "huginn__huginn": {
       "nama": "huginn/huginn",
       "url": "https://github.com/huginn/huginn",
-      "bintang": 50963,
+      "bintang": 50975,
       "bahasa": "Ruby",
       "lisensi": "MIT",
       "topik": [
@@ -1218,13 +1218,13 @@
         "webscraping"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:19:47Z",
+      "diperbarui": "2027-01-01T17:52:12Z",
       "asli": "Create agents that monitor and act on your behalf.  Your agents are standing by!"
     },
     "iina__iina": {
       "nama": "iina/iina",
       "url": "https://github.com/iina/iina",
-      "bintang": 47781,
+      "bintang": 47794,
       "bahasa": "Swift",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1236,13 +1236,13 @@
         "video-player"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T20:11:31Z",
+      "diperbarui": "2027-01-01T23:08:57Z",
       "asli": "The modern video player for macOS."
     },
     "imagemagick__imagemagick": {
       "nama": "ImageMagick/ImageMagick",
       "url": "https://github.com/ImageMagick/ImageMagick",
-      "bintang": 18197,
+      "bintang": 18204,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1256,13 +1256,13 @@
         "open-source-software"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:18:22Z",
+      "diperbarui": "2027-01-02T00:57:07Z",
       "asli": "ImageMagick is a free, open-source software suite for creating, editing, converting, and displaying images. It supports 200+ formats and offers powerful command-line tools and APIs for automation, scripting, and integration across platforms."
     },
     "immich-app__immich": {
       "nama": "immich-app/immich",
       "url": "https://github.com/immich-app/immich",
-      "bintang": 124961,
+      "bintang": 125043,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1284,13 +1284,13 @@
         "videos"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T22:30:54Z",
+      "diperbarui": "2027-01-01T23:55:26Z",
       "asli": "High performance self-hosted photo and video management solution."
     },
     "imranr98__obtainium": {
       "nama": "ImranR98/Obtainium",
       "url": "https://github.com/ImranR98/Obtainium",
-      "bintang": 23359,
+      "bintang": 23401,
       "bahasa": "Dart",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1318,7 +1318,7 @@
     "janhq__jan": {
       "nama": "janhq/jan",
       "url": "https://github.com/janhq/jan",
-      "bintang": 46997,
+      "bintang": 47015,
       "bahasa": "Rust",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1338,7 +1338,7 @@
     "jellyfin__jellyfin": {
       "nama": "jellyfin/jellyfin",
       "url": "https://github.com/jellyfin/jellyfin",
-      "bintang": 61195,
+      "bintang": 61243,
       "bahasa": "C#",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -1354,7 +1354,7 @@
     "jgraph__drawio-desktop": {
       "nama": "jgraph/drawio-desktop",
       "url": "https://github.com/jgraph/drawio-desktop",
-      "bintang": 64700,
+      "bintang": 64706,
       "bahasa": "JavaScript",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1370,7 +1370,7 @@
     "jupyter__notebook": {
       "nama": "jupyter/notebook",
       "url": "https://github.com/jupyter/notebook",
-      "bintang": 13518,
+      "bintang": 13517,
       "bahasa": "Jupyter Notebook",
       "lisensi": "BSD-3-Clause",
       "topik": [
@@ -1386,7 +1386,7 @@
     "jwasham__coding-interview-university": {
       "nama": "jwasham/coding-interview-university",
       "url": "https://github.com/jwasham/coding-interview-university",
-      "bintang": 366382,
+      "bintang": 366424,
       "bahasa": null,
       "lisensi": "CC-BY-SA-4.0",
       "topik": [
@@ -1410,29 +1410,29 @@
     "kde__kdenlive": {
       "nama": "KDE/kdenlive",
       "url": "https://github.com/KDE/kdenlive",
-      "bintang": 6462,
+      "bintang": 6472,
       "bahasa": "C++",
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T04:03:53Z",
+      "diperbarui": "2027-01-01T14:25:44Z",
       "asli": "Free and open source video editor, based on MLT Framework and KDE Frameworks"
     },
     "kde__krita": {
       "nama": "KDE/krita",
       "url": "https://github.com/KDE/krita",
-      "bintang": 11124,
+      "bintang": 11140,
       "bahasa": "C++",
       "lisensi": "GPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T04:02:45Z",
+      "diperbarui": "2027-01-01T02:15:17Z",
       "asli": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Qt frameworks."
     },
     "keepassxreboot__keepassxc": {
       "nama": "keepassxreboot/keepassxc",
       "url": "https://github.com/keepassxreboot/keepassxc",
-      "bintang": 31031,
+      "bintang": 31057,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1456,7 +1456,7 @@
     "koodo-reader__koodo-reader": {
       "nama": "koodo-reader/koodo-reader",
       "url": "https://github.com/koodo-reader/koodo-reader",
-      "bintang": 29369,
+      "bintang": 29411,
       "bahasa": "JavaScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1486,7 +1486,7 @@
     "koreader__koreader": {
       "nama": "koreader/koreader",
       "url": "https://github.com/koreader/koreader",
-      "bintang": 32205,
+      "bintang": 32224,
       "bahasa": "Lua",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1512,13 +1512,13 @@
         "ubuntu-touch"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:48:50Z",
+      "diperbarui": "2027-01-01T20:05:03Z",
       "asli": "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats, running on Cervantes, Kindle, Kobo, PocketBook and Android devices"
     },
     "kovidgoyal__calibre": {
       "nama": "kovidgoyal/calibre",
       "url": "https://github.com/kovidgoyal/calibre",
-      "bintang": 26929,
+      "bintang": 26930,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1534,13 +1534,13 @@
         "python"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T11:42:44Z",
+      "diperbarui": "2027-01-01T16:09:56Z",
       "asli": "The official source code repository for the calibre ebook manager"
     },
     "langchain-ai__langchain": {
       "nama": "langchain-ai/langchain",
       "url": "https://github.com/langchain-ai/langchain",
-      "bintang": 151409,
+      "bintang": 151438,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1566,13 +1566,13 @@
         "typescript"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T08:10:10Z",
+      "diperbarui": "2027-01-01T09:08:41Z",
       "asli": "The agent engineering platform."
     },
     "langgenius__dify": {
       "nama": "langgenius/dify",
       "url": "https://github.com/langgenius/dify",
-      "bintang": 164048,
+      "bintang": 164093,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1602,7 +1602,7 @@
     "laurent22__joplin": {
       "nama": "laurent22/joplin",
       "url": "https://github.com/laurent22/joplin",
-      "bintang": 57904,
+      "bintang": 57913,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1626,13 +1626,13 @@
         "webdav"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:30:47Z",
+      "diperbarui": "2027-01-01T23:24:43Z",
       "asli": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS."
     },
     "lawnchairlauncher__lawnchair": {
       "nama": "LawnchairLauncher/lawnchair",
       "url": "https://github.com/LawnchairLauncher/lawnchair",
-      "bintang": 14394,
+      "bintang": 14417,
       "bahasa": "Java",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1651,7 +1651,7 @@
     "learningequality__kolibri": {
       "nama": "learningequality/kolibri",
       "url": "https://github.com/learningequality/kolibri",
-      "bintang": 1230,
+      "bintang": 1231,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1663,13 +1663,13 @@
         "sdg-4"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:03:46Z",
+      "diperbarui": "2027-01-01T22:19:12Z",
       "asli": "Kolibri Learning Platform: the offline app for universal education"
     },
     "libreoffice__core": {
       "nama": "LibreOffice/core",
       "url": "https://github.com/LibreOffice/core",
-      "bintang": 4872,
+      "bintang": 4877,
       "bahasa": "C++",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -1677,13 +1677,13 @@
         "tdf"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:22:37Z",
+      "diperbarui": "2027-01-02T00:41:17Z",
       "asli": "Read-only LibreOffice core repo - no pull request (use gerrit instead https://gerrit.libreoffice.org/) - don't download zip, use https://dev-www.libreoffice.org/bundles/  instead"
     },
     "lmms__lmms": {
       "nama": "LMMS/lmms",
       "url": "https://github.com/LMMS/lmms",
-      "bintang": 10916,
+      "bintang": 10924,
       "bahasa": "C++",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -1700,7 +1700,7 @@
     "localsend__localsend": {
       "nama": "localsend/localsend",
       "url": "https://github.com/localsend/localsend",
-      "bintang": 107634,
+      "bintang": 107851,
       "bahasa": "Dart",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1716,7 +1716,7 @@
     "logseq__logseq": {
       "nama": "logseq/logseq",
       "url": "https://github.com/logseq/logseq",
-      "bintang": 46121,
+      "bintang": 46127,
       "bahasa": "Clojure",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1733,13 +1733,13 @@
         "pkm"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T22:36:27Z",
+      "diperbarui": "2027-01-01T22:43:29Z",
       "asli": "A privacy-first, open-source platform for knowledge management and collaboration. Download link:  http://github.com/logseq/logseq/releases. roadmap: https://logseq.io/p/NX4mc_ggEV"
     },
     "louislam__uptime-kuma": {
       "nama": "louislam/uptime-kuma",
       "url": "https://github.com/louislam/uptime-kuma",
-      "bintang": 96136,
+      "bintang": 96174,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -1757,13 +1757,13 @@
         "websocket"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:04:34Z",
+      "diperbarui": "2027-01-02T00:04:25Z",
       "asli": "A fancy self-hosted monitoring tool"
     },
     "lucide-icons__lucide": {
       "nama": "lucide-icons/lucide",
       "url": "https://github.com/lucide-icons/lucide",
-      "bintang": 26915,
+      "bintang": 26944,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -1785,7 +1785,7 @@
     "manimcommunity__manim": {
       "nama": "ManimCommunity/manim",
       "url": "https://github.com/ManimCommunity/manim",
-      "bintang": 45276,
+      "bintang": 45313,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1796,13 +1796,13 @@
         "python"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:54:50Z",
+      "diperbarui": "2027-01-01T04:04:31Z",
       "asli": "A community-maintained Python framework for creating mathematical animations. "
     },
     "marktext__marktext": {
       "nama": "marktext/marktext",
       "url": "https://github.com/marktext/marktext",
-      "bintang": 65506,
+      "bintang": 65525,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -1820,13 +1820,13 @@
         "windows"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-16T03:27:17Z",
+      "diperbarui": "2027-01-01T03:31:52Z",
       "asli": "📝A simple and elegant markdown editor, available for Linux, macOS and Windows."
     },
     "mattpocock__skills": {
       "nama": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
-      "bintang": 363617,
+      "bintang": 364854,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [],
@@ -1837,7 +1837,7 @@
     "mealie-recipes__mealie": {
       "nama": "mealie-recipes/mealie",
       "url": "https://github.com/mealie-recipes/mealie",
-      "bintang": 14350,
+      "bintang": 14361,
       "bahasa": "Python",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -1846,13 +1846,13 @@
         "self-hosted"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:24:36Z",
+      "diperbarui": "2027-01-01T22:22:06Z",
       "asli": "Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and mealie will automatically import the relevant data or add a family recipe with the UI editor"
     },
     "mermaid-js__mermaid": {
       "nama": "mermaid-js/mermaid",
       "url": "https://github.com/mermaid-js/mermaid",
-      "bintang": 91731,
+      "bintang": 91742,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -1866,13 +1866,13 @@
         "uml-diagrams"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T18:00:42Z",
+      "diperbarui": "2027-01-01T16:22:50Z",
       "asli": "Generation of diagrams like flowcharts or sequence diagrams from text in a similar manner as markdown"
     },
     "microsoft__generative-ai-for-beginners": {
       "nama": "microsoft/generative-ai-for-beginners",
       "url": "https://github.com/microsoft/generative-ai-for-beginners",
-      "bintang": 126328,
+      "bintang": 126371,
       "bahasa": "Jupyter Notebook",
       "lisensi": "MIT",
       "topik": [
@@ -1898,7 +1898,7 @@
     "microsoft__markitdown": {
       "nama": "microsoft/markitdown",
       "url": "https://github.com/microsoft/markitdown",
-      "bintang": 205831,
+      "bintang": 206037,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -1917,7 +1917,7 @@
     "microsoft__ml-for-beginners": {
       "nama": "microsoft/ML-For-Beginners",
       "url": "https://github.com/microsoft/ML-For-Beginners",
-      "bintang": 93154,
+      "bintang": 93168,
       "bahasa": "Jupyter Notebook",
       "lisensi": "MIT",
       "topik": [
@@ -1941,7 +1941,7 @@
     "microsoft__playwright": {
       "nama": "microsoft/playwright",
       "url": "https://github.com/microsoft/playwright",
-      "bintang": 104055,
+      "bintang": 104157,
       "bahasa": "TypeScript",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -1962,13 +1962,13 @@
         "webkit"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:32:23Z",
+      "diperbarui": "2027-01-01T23:56:57Z",
       "asli": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
     },
     "microsoft__powertoys": {
       "nama": "microsoft/PowerToys",
       "url": "https://github.com/microsoft/PowerToys",
-      "bintang": 143357,
+      "bintang": 143417,
       "bahasa": "C",
       "lisensi": "MIT",
       "topik": [
@@ -1986,7 +1986,7 @@
         "windows-11"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:08:29Z",
+      "diperbarui": "2027-01-02T00:17:33Z",
       "asli": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows"
     },
     "microsoft__terminal": {
@@ -2015,7 +2015,7 @@
     "microsoft__vscode": {
       "nama": "microsoft/vscode",
       "url": "https://github.com/microsoft/vscode",
-      "bintang": 194941,
+      "bintang": 194992,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -2026,13 +2026,13 @@
         "visual-studio-code"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:25:36Z",
+      "diperbarui": "2027-01-01T17:37:38Z",
       "asli": "Visual Studio Code"
     },
     "microsoft__web-dev-for-beginners": {
       "nama": "microsoft/Web-Dev-For-Beginners",
       "url": "https://github.com/microsoft/Web-Dev-For-Beginners",
-      "bintang": 97377,
+      "bintang": 97381,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -2052,7 +2052,7 @@
     "mifi__lossless-cut": {
       "nama": "mifi/lossless-cut",
       "url": "https://github.com/mifi/lossless-cut",
-      "bintang": 47859,
+      "bintang": 47900,
       "bahasa": "TypeScript",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -2074,7 +2074,7 @@
     "mintplex-labs__anything-llm": {
       "nama": "Mintplex-Labs/anything-llm",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
-      "bintang": 69846,
+      "bintang": 69888,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -2095,13 +2095,13 @@
         "vector-database"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:53:19Z",
+      "diperbarui": "2027-01-02T00:57:26Z",
       "asli": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience "
     },
     "mltframework__shotcut": {
       "nama": "mltframework/shotcut",
       "url": "https://github.com/mltframework/shotcut",
-      "bintang": 16127,
+      "bintang": 16139,
       "bahasa": "C++",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -2112,13 +2112,13 @@
         "video-editor"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:23:22Z",
+      "diperbarui": "2027-01-02T01:06:25Z",
       "asli": "cross-platform (Qt), open-source (GPLv3) video editor"
     },
     "monkeytypegame__monkeytype": {
       "nama": "monkeytypegame/monkeytype",
       "url": "https://github.com/monkeytypegame/monkeytype",
-      "bintang": 21280,
+      "bintang": 21288,
       "bahasa": "TypeScript",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -2126,13 +2126,13 @@
         "typingtest"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:12:25Z",
+      "diperbarui": "2027-01-01T22:24:14Z",
       "asli": "The most customizable typing website with a minimalistic design and a ton of features. Test yourself in various modes, track your progress and improve your speed."
     },
     "moodle__moodle": {
       "nama": "moodle/moodle",
       "url": "https://github.com/moodle/moodle",
-      "bintang": 7753,
+      "bintang": 7755,
       "bahasa": "PHP",
       "lisensi": "GPL-3.0",
       "topik": [],
@@ -2143,7 +2143,7 @@
     "mpv-player__mpv": {
       "nama": "mpv-player/mpv",
       "url": "https://github.com/mpv-player/mpv",
-      "bintang": 38912,
+      "bintang": 38943,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2156,7 +2156,7 @@
         "video"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-30T10:00:22Z",
+      "diperbarui": "2027-01-01T12:18:33Z",
       "asli": "🎥 Command line media player"
     },
     "musa-cmyk__ambilin": {
@@ -2195,7 +2195,7 @@
     "musescore__musescore": {
       "nama": "musescore/MuseScore",
       "url": "https://github.com/musescore/MuseScore",
-      "bintang": 15729,
+      "bintang": 15738,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2206,13 +2206,13 @@
         "sheetmusic"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T17:39:20Z",
+      "diperbarui": "2027-01-01T16:47:08Z",
       "asli": "MuseScore is an open source and free music notation software. For support, contribution, bug reports, visit MuseScore.org. Fork and make pull requests!"
     },
     "n8n-io__n8n": {
       "nama": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
-      "bintang": 216160,
+      "bintang": 216243,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2238,13 +2238,13 @@
         "workflow-automation"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:14:13Z",
+      "diperbarui": "2027-01-01T17:05:06Z",
       "asli": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
     },
     "navidrome__navidrome": {
       "nama": "navidrome/navidrome",
       "url": "https://github.com/navidrome/navidrome",
-      "bintang": 25694,
+      "bintang": 25722,
       "bahasa": "Go",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -2264,13 +2264,13 @@
         "subsonic-server"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T10:09:18Z",
+      "diperbarui": "2027-01-01T10:09:42Z",
       "asli": "🎧 Your Personal Streaming Service "
     },
     "nextcloud__server": {
       "nama": "nextcloud/server",
       "url": "https://github.com/nextcloud/server",
-      "bintang": 38122,
+      "bintang": 38140,
       "bahasa": "PHP",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2296,13 +2296,13 @@
         "ux"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:17:01Z",
+      "diperbarui": "2027-01-02T00:17:06Z",
       "asli": "☁️ Nextcloud server, a safe home for all your data"
     },
     "nextlevelbuilder__ui-ux-pro-max-skill": {
       "nama": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "bintang": 177370,
+      "bintang": 177985,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2327,13 +2327,13 @@
         "windsurf-ai"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-29T04:06:52Z",
+      "diperbarui": "2027-01-01T22:04:35Z",
       "asli": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
     },
     "nickemanarin__screentogif": {
       "nama": "NickeManarin/ScreenToGif",
       "url": "https://github.com/NickeManarin/ScreenToGif",
-      "bintang": 28157,
+      "bintang": 28162,
       "bahasa": "C#",
       "lisensi": "MS-PL",
       "topik": [
@@ -2352,7 +2352,7 @@
     "nilbuild__developer-roadmap": {
       "nama": "nilbuild/developer-roadmap",
       "url": "https://github.com/nilbuild/developer-roadmap",
-      "bintang": 374869,
+      "bintang": 374908,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2382,7 +2382,7 @@
     "nocodb__nocodb": {
       "nama": "nocodb/nocodb",
       "url": "https://github.com/nocodb/nocodb",
-      "bintang": 65877,
+      "bintang": 65883,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2408,7 +2408,7 @@
     "node-red__node-red": {
       "nama": "node-red/node-red",
       "url": "https://github.com/node-red/node-red",
-      "bintang": 24061,
+      "bintang": 24067,
       "bahasa": "JavaScript",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -2426,7 +2426,7 @@
     "notepad-plus-plus__notepad-plus-plus": {
       "nama": "notepad-plus-plus/notepad-plus-plus",
       "url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
-      "bintang": 30333,
+      "bintang": 30338,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2442,7 +2442,7 @@
     "nukeop__nuclear": {
       "nama": "nukeop/nuclear",
       "url": "https://github.com/nukeop/nuclear",
-      "bintang": 19260,
+      "bintang": 19263,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2468,7 +2468,7 @@
     "obra__superpowers": {
       "nama": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
-      "bintang": 346587,
+      "bintang": 346999,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -2488,7 +2488,7 @@
     "obsproject__obs-studio": {
       "nama": "obsproject/obs-studio",
       "url": "https://github.com/obsproject/obs-studio",
-      "bintang": 82071,
+      "bintang": 82161,
       "bahasa": "C",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -2511,7 +2511,7 @@
     "ollama__ollama": {
       "nama": "ollama/ollama",
       "url": "https://github.com/ollama/ollama",
-      "bintang": 192066,
+      "bintang": 192156,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -2531,13 +2531,13 @@
         "qwen"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:27:15Z",
+      "diperbarui": "2027-01-01T21:07:00Z",
       "asli": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
     },
     "onlyoffice__desktopeditors": {
       "nama": "ONLYOFFICE/DesktopEditors",
       "url": "https://github.com/ONLYOFFICE/DesktopEditors",
-      "bintang": 6105,
+      "bintang": 6108,
       "bahasa": null,
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2563,7 +2563,7 @@
     "open-webui__open-webui": {
       "nama": "open-webui/open-webui",
       "url": "https://github.com/open-webui/open-webui",
-      "bintang": 162622,
+      "bintang": 162691,
       "bahasa": "Svelte",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2584,13 +2584,13 @@
         "webui"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:24:08Z",
+      "diperbarui": "2027-01-02T00:49:24Z",
       "asli": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
     },
     "openai__codex": {
       "nama": "openai/codex",
       "url": "https://github.com/openai/codex",
-      "bintang": 140869,
+      "bintang": 141001,
       "bahasa": "Rust",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -2601,7 +2601,7 @@
     "openai__whisper": {
       "nama": "openai/whisper",
       "url": "https://github.com/openai/whisper",
-      "bintang": 117153,
+      "bintang": 117278,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [],
@@ -2612,7 +2612,7 @@
     "opendatalab__mineru": {
       "nama": "opendatalab/MinerU",
       "url": "https://github.com/opendatalab/MinerU",
-      "bintang": 90598,
+      "bintang": 91015,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2636,13 +2636,13 @@
         "xlsx"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:40:21Z",
+      "diperbarui": "2027-01-02T00:34:47Z",
       "asli": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows."
     },
     "openhands__openhands": {
       "nama": "OpenHands/OpenHands",
       "url": "https://github.com/OpenHands/OpenHands",
-      "bintang": 96795,
+      "bintang": 96838,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -2657,13 +2657,13 @@
         "openai"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:43:38Z",
+      "diperbarui": "2027-01-02T00:20:59Z",
       "asli": "🙌 OpenHands: AI-Driven Development"
     },
     "openshot__openshot-qt": {
       "nama": "OpenShot/openshot-qt",
       "url": "https://github.com/OpenShot/openshot-qt",
-      "bintang": 7011,
+      "bintang": 7015,
       "bahasa": "Python",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2678,13 +2678,13 @@
         "video-production"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T05:45:54Z",
+      "diperbarui": "2027-01-01T21:24:44Z",
       "asli": "OpenShot Video Editor is an award-winning free and open-source video editor for Linux, Mac, and Windows, and is dedicated to delivering high quality video editing and animation solutions to the world."
     },
     "organicmaps__organicmaps": {
       "nama": "organicmaps/organicmaps",
       "url": "https://github.com/organicmaps/organicmaps",
-      "bintang": 16546,
+      "bintang": 16563,
       "bahasa": "C++",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2710,13 +2710,13 @@
         "travelers"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:39:25Z",
+      "diperbarui": "2027-01-01T22:06:17Z",
       "asli": "🍃 Organic Maps is a free Android & iOS offline maps app for more than 12M travelers, tourists, hikers, and cyclists. It uses crowd-sourced OpenStreetMap data and is developed with love by the community. No ads, no tracking, no data collection, no crapware. Please donate to support the development!"
     },
     "ossu__computer-science": {
       "nama": "ossu/computer-science",
       "url": "https://github.com/ossu/computer-science",
-      "bintang": 214187,
+      "bintang": 214223,
       "bahasa": "HTML",
       "lisensi": "MIT",
       "topik": [
@@ -2732,7 +2732,7 @@
     "paddlepaddle__paddleocr": {
       "nama": "PaddlePaddle/PaddleOCR",
       "url": "https://github.com/PaddlePaddle/PaddleOCR",
-      "bintang": 95250,
+      "bintang": 95280,
       "bahasa": "Python",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -2757,7 +2757,7 @@
     "paperless-ngx__paperless-ngx": {
       "nama": "paperless-ngx/paperless-ngx",
       "url": "https://github.com/paperless-ngx/paperless-ngx",
-      "bintang": 50182,
+      "bintang": 50218,
       "bahasa": "Python",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -2778,13 +2778,13 @@
         "pdf"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:33:05Z",
+      "diperbarui": "2027-01-02T00:56:02Z",
       "asli": "A community-supported open-source document management system: scan, index and archive all your documents"
     },
     "pbatard__rufus": {
       "nama": "pbatard/rufus",
       "url": "https://github.com/pbatard/rufus",
-      "bintang": 38913,
+      "bintang": 38922,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -2816,7 +2816,7 @@
     "penpot__penpot": {
       "nama": "penpot/penpot",
       "url": "https://github.com/penpot/penpot",
-      "bintang": 64003,
+      "bintang": 64043,
       "bahasa": "Clojure",
       "lisensi": "MPL-2.0",
       "topik": [
@@ -2829,13 +2829,13 @@
         "ux-experience"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T21:26:24Z",
+      "diperbarui": "2027-01-01T19:02:52Z",
       "asli": "Penpot: The open-source design platform for Product teams that need scalable collaboration."
     },
     "photoprism__photoprism": {
       "nama": "photoprism/photoprism",
       "url": "https://github.com/photoprism/photoprism",
-      "bintang": 40607,
+      "bintang": 40611,
       "bahasa": "Go",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2849,13 +2849,13 @@
         "tensorflow"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T14:54:35Z",
+      "diperbarui": "2027-01-01T20:40:12Z",
       "asli": "AI-Powered Photos App 🌈💎✨"
     },
     "public-apis__public-apis": {
       "nama": "public-apis/public-apis",
       "url": "https://github.com/public-apis/public-apis",
-      "bintang": 507598,
+      "bintang": 507833,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -2874,13 +2874,13 @@
         "software"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-27T07:32:06Z",
+      "diperbarui": "2027-01-01T19:20:01Z",
       "asli": "A collective list of free APIs"
     },
     "puppeteer__puppeteer": {
       "nama": "puppeteer/puppeteer",
       "url": "https://github.com/puppeteer/puppeteer",
-      "bintang": 96024,
+      "bintang": 96030,
       "bahasa": "TypeScript",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -2901,7 +2901,7 @@
     "remotion-dev__remotion": {
       "nama": "remotion-dev/remotion",
       "url": "https://github.com/remotion-dev/remotion",
-      "bintang": 82773,
+      "bintang": 82941,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -2910,13 +2910,13 @@
         "video"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T14:14:11Z",
+      "diperbarui": "2027-01-01T12:38:17Z",
       "asli": "🎥      Make videos programmatically with React"
     },
     "remotion-dev__skills": {
       "nama": "remotion-dev/skills",
       "url": "https://github.com/remotion-dev/skills",
-      "bintang": 10703,
+      "bintang": 10757,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [],
@@ -2927,7 +2927,7 @@
     "rikkaapps__shizuku": {
       "nama": "RikkaApps/Shizuku",
       "url": "https://github.com/RikkaApps/Shizuku",
-      "bintang": 38477,
+      "bintang": 38602,
       "bahasa": "Kotlin",
       "lisensi": "Apache-2.0",
       "topik": [],
@@ -2938,7 +2938,7 @@
     "rustdesk__rustdesk": {
       "nama": "rustdesk/rustdesk",
       "url": "https://github.com/rustdesk/rustdesk",
-      "bintang": 138953,
+      "bintang": 139113,
       "bahasa": "Rust",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -2963,7 +2963,7 @@
         "windows"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T15:44:52Z",
+      "diperbarui": "2027-01-01T16:15:34Z",
       "asli": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer."
     },
     "scratchfoundation__scratch-editor": {
@@ -2974,13 +2974,13 @@
       "lisensi": "AGPL-3.0",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T17:58:47Z",
+      "diperbarui": "2027-01-01T23:55:32Z",
       "asli": "Scratch editor mono-repo"
     },
     "seleniumhq__selenium": {
       "nama": "SeleniumHQ/selenium",
       "url": "https://github.com/SeleniumHQ/selenium",
-      "bintang": 34695,
+      "bintang": 34697,
       "bahasa": "Java",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -2994,13 +2994,13 @@
         "webdriver"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:13:34Z",
+      "diperbarui": "2027-01-02T00:14:31Z",
       "asli": "A browser automation framework and ecosystem."
     },
     "shadcn-ui__ui": {
       "nama": "shadcn-ui/ui",
       "url": "https://github.com/shadcn-ui/ui",
-      "bintang": 132173,
+      "bintang": 132260,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3023,13 +3023,13 @@
         "vite"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T18:17:48Z",
+      "diperbarui": "2027-01-01T19:46:46Z",
       "asli": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own."
     },
     "sharex__sharex": {
       "nama": "ShareX/ShareX",
       "url": "https://github.com/ShareX/ShareX",
-      "bintang": 42915,
+      "bintang": 42952,
       "bahasa": "C#",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3055,13 +3055,13 @@
         "url-shortener"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-28T23:25:24Z",
+      "diperbarui": "2027-01-01T22:21:26Z",
       "asli": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations."
     },
     "signalapp__signal-android": {
       "nama": "signalapp/Signal-Android",
       "url": "https://github.com/signalapp/Signal-Android",
-      "bintang": 29886,
+      "bintang": 29890,
       "bahasa": "Kotlin",
       "lisensi": "AGPL-3.0",
       "topik": [],
@@ -3072,7 +3072,7 @@
     "sindresorhus__awesome": {
       "nama": "sindresorhus/awesome",
       "url": "https://github.com/sindresorhus/awesome",
-      "bintang": 562006,
+      "bintang": 562611,
       "bahasa": null,
       "lisensi": "CC0-1.0",
       "topik": [
@@ -3089,7 +3089,7 @@
     "slidevjs__slidev": {
       "nama": "slidevjs/slidev",
       "url": "https://github.com/slidevjs/slidev",
-      "bintang": 50019,
+      "bintang": 50034,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3107,7 +3107,7 @@
     "stellarium__stellarium": {
       "nama": "Stellarium/stellarium",
       "url": "https://github.com/Stellarium/stellarium",
-      "bintang": 10299,
+      "bintang": 10311,
       "bahasa": "C++",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -3124,13 +3124,13 @@
         "universe"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T16:42:03Z",
+      "diperbarui": "2027-01-01T21:17:29Z",
       "asli": "Stellarium is a free GPL software which renders realistic skies in real time with OpenGL. It is available for Linux/Unix, Windows, macOS and Haiku. With Stellarium, you really see what you can see with your eyes, binoculars or a small telescope."
     },
     "stirling-tools__stirling-pdf": {
       "nama": "Stirling-Tools/Stirling-PDF",
       "url": "https://github.com/Stirling-Tools/Stirling-PDF",
-      "bintang": 100413,
+      "bintang": 100477,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3149,13 +3149,13 @@
         "self-hosted"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T17:19:47Z",
+      "diperbarui": "2027-01-02T00:46:07Z",
       "asli": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere"
     },
     "strapi__strapi": {
       "nama": "strapi/strapi",
       "url": "https://github.com/strapi/strapi",
-      "bintang": 73663,
+      "bintang": 73660,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3180,13 +3180,13 @@
         "typescript"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T19:57:32Z",
+      "diperbarui": "2027-01-01T02:05:10Z",
       "asli": "🚀 Strapi is the leading open-source headless CMS. It’s 100% JavaScript/TypeScript, fully customizable, and developer-first."
     },
     "streetcomplete__streetcomplete": {
       "nama": "streetcomplete/StreetComplete",
       "url": "https://github.com/streetcomplete/StreetComplete",
-      "bintang": 5220,
+      "bintang": 5222,
       "bahasa": "Kotlin",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3206,18 +3206,18 @@
     "subtitleedit__subtitleedit": {
       "nama": "SubtitleEdit/subtitleedit",
       "url": "https://github.com/SubtitleEdit/subtitleedit",
-      "bintang": 15538,
+      "bintang": 15549,
       "bahasa": "C#",
       "lisensi": "MIT",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:39:02Z",
+      "diperbarui": "2027-01-01T19:55:17Z",
       "asli": "the subtitle editor :)"
     },
     "sumatrapdfreader__sumatrapdf": {
       "nama": "sumatrapdfreader/sumatrapdf",
       "url": "https://github.com/sumatrapdfreader/sumatrapdf",
-      "bintang": 18420,
+      "bintang": 18425,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3228,13 +3228,13 @@
         "win32"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T20:51:05Z",
+      "diperbarui": "2027-01-01T18:30:50Z",
       "asli": "SumatraPDF reader"
     },
     "supabase__agent-skills": {
       "nama": "supabase/agent-skills",
       "url": "https://github.com/supabase/agent-skills",
-      "bintang": 3329,
+      "bintang": 3335,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3250,7 +3250,7 @@
     "supabase__supabase": {
       "nama": "supabase/supabase",
       "url": "https://github.com/supabase/supabase",
-      "bintang": 116723,
+      "bintang": 116776,
       "bahasa": "TypeScript",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -3275,13 +3275,13 @@
         "websockets"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T20:31:19Z",
+      "diperbarui": "2027-01-01T17:46:22Z",
       "asli": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications."
     },
     "sveltejs__svelte": {
       "nama": "sveltejs/svelte",
       "url": "https://github.com/sveltejs/svelte",
-      "bintang": 90655,
+      "bintang": 90683,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -3290,13 +3290,13 @@
         "ui"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T22:38:04Z",
+      "diperbarui": "2027-01-01T23:57:19Z",
       "asli": "web development for the rest of us"
     },
     "syncthing__syncthing": {
       "nama": "syncthing/syncthing",
       "url": "https://github.com/syncthing/syncthing",
-      "bintang": 92406,
+      "bintang": 92435,
       "bahasa": "Go",
       "lisensi": "MPL-2.0",
       "topik": [
@@ -3306,13 +3306,13 @@
         "synchronization"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-29T13:01:20Z",
+      "diperbarui": "2027-01-02T01:03:23Z",
       "asli": "Open Source Continuous File Synchronization"
     },
     "systran__faster-whisper": {
       "nama": "SYSTRAN/faster-whisper",
       "url": "https://github.com/SYSTRAN/faster-whisper",
-      "bintang": 27993,
+      "bintang": 28013,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -3332,7 +3332,7 @@
     "tailwindlabs__tailwindcss": {
       "nama": "tailwindlabs/tailwindcss",
       "url": "https://github.com/tailwindlabs/tailwindcss",
-      "bintang": 99429,
+      "bintang": 99459,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3345,13 +3345,13 @@
         "utility-classes"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-09T17:44:28Z",
+      "diperbarui": "2027-01-02T00:52:04Z",
       "asli": "A utility-first CSS framework for rapid UI development."
     },
     "tauri-apps__tauri": {
       "nama": "tauri-apps/tauri",
       "url": "https://github.com/tauri-apps/tauri",
-      "bintang": 114433,
+      "bintang": 114466,
       "bahasa": "Rust",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -3366,13 +3366,13 @@
         "webview"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T15:12:49Z",
+      "diperbarui": "2027-01-01T04:44:10Z",
       "asli": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend."
     },
     "teamnewpipe__newpipe": {
       "nama": "TeamNewPipe/NewPipe",
       "url": "https://github.com/TeamNewPipe/NewPipe",
-      "bintang": 41743,
+      "bintang": 41759,
       "bahasa": "Java",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3389,13 +3389,13 @@
         "youtube-video"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T17:33:09Z",
+      "diperbarui": "2027-01-01T17:07:38Z",
       "asli": "A libre lightweight streaming front-end for Android."
     },
     "termux__termux-app": {
       "nama": "termux/termux-app",
       "url": "https://github.com/termux/termux-app",
-      "bintang": 68350,
+      "bintang": 68424,
       "bahasa": "Java",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3412,7 +3412,7 @@
     "tesseract-ocr__tesseract": {
       "nama": "tesseract-ocr/tesseract",
       "url": "https://github.com/tesseract-ocr/tesseract",
-      "bintang": 78183,
+      "bintang": 78189,
       "bahasa": "C++",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -3425,13 +3425,13 @@
         "tesseract-ocr"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T16:36:36Z",
+      "diperbarui": "2027-01-01T16:57:12Z",
       "asli": "Tesseract Open Source OCR Engine (main repository)"
     },
     "thealgorithms__python": {
       "nama": "TheAlgorithms/Python",
       "url": "https://github.com/TheAlgorithms/Python",
-      "bintang": 227075,
+      "bintang": 227095,
       "bahasa": "Python",
       "lisensi": "MIT",
       "topik": [
@@ -3457,7 +3457,7 @@
     "thunderbird__thunderbird-android": {
       "nama": "thunderbird/thunderbird-android",
       "url": "https://github.com/thunderbird/thunderbird-android",
-      "bintang": 14493,
+      "bintang": 14498,
       "bahasa": "Kotlin",
       "lisensi": "Apache-2.0",
       "topik": [
@@ -3473,7 +3473,7 @@
     "tldraw__tldraw": {
       "nama": "tldraw/tldraw",
       "url": "https://github.com/tldraw/tldraw",
-      "bintang": 52011,
+      "bintang": 52018,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3497,7 +3497,7 @@
     "toeverything__affine": {
       "nama": "toeverything/AFFiNE",
       "url": "https://github.com/toeverything/AFFiNE",
-      "bintang": 83514,
+      "bintang": 83533,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3521,13 +3521,13 @@
         "workspace"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:12:12Z",
+      "diperbarui": "2027-01-02T00:51:42Z",
       "asli": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. "
     },
     "tryghost__ghost": {
       "nama": "TryGhost/Ghost",
       "url": "https://github.com/TryGhost/Ghost",
-      "bintang": 56120,
+      "bintang": 56125,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3541,13 +3541,13 @@
         "web-application"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:59:55Z",
+      "diperbarui": "2027-01-02T00:36:37Z",
       "asli": "Independent technology for modern publishing, memberships, subscriptions and newsletters."
     },
     "twbs__bootstrap": {
       "nama": "twbs/bootstrap",
       "url": "https://github.com/twbs/bootstrap",
-      "bintang": 175702,
+      "bintang": 175709,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -3566,7 +3566,7 @@
     "upscayl__upscayl": {
       "nama": "upscayl/upscayl",
       "url": "https://github.com/upscayl/upscayl",
-      "bintang": 55373,
+      "bintang": 55434,
       "bahasa": "TypeScript",
       "lisensi": "AGPL-3.0",
       "topik": [
@@ -3583,13 +3583,13 @@
         "upscayl"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-28T03:20:20Z",
+      "diperbarui": "2027-01-01T13:29:30Z",
       "asli": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows."
     },
     "usememos__memos": {
       "nama": "usememos/memos",
       "url": "https://github.com/usememos/memos",
-      "bintang": 65412,
+      "bintang": 65419,
       "bahasa": "Go",
       "lisensi": "MIT",
       "topik": [
@@ -3609,13 +3609,13 @@
         "timeline"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T02:33:13Z",
+      "diperbarui": "2027-01-02T01:00:44Z",
       "asli": "Memos is an open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline. Your data stays yours, and you choose what to keep private or share."
     },
     "ventoy__ventoy": {
       "nama": "ventoy/Ventoy",
       "url": "https://github.com/ventoy/Ventoy",
-      "bintang": 82780,
+      "bintang": 82809,
       "bahasa": "C",
       "lisensi": "GPL-3.0",
       "topik": [
@@ -3645,7 +3645,7 @@
     "veracrypt__veracrypt": {
       "nama": "veracrypt/VeraCrypt",
       "url": "https://github.com/veracrypt/VeraCrypt",
-      "bintang": 12532,
+      "bintang": 12548,
       "bahasa": "C",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3663,7 +3663,7 @@
     "vercel-labs__agent-skills": {
       "nama": "vercel-labs/agent-skills",
       "url": "https://github.com/vercel-labs/agent-skills",
-      "bintang": 36603,
+      "bintang": 36630,
       "bahasa": "JavaScript",
       "lisensi": null,
       "topik": [],
@@ -3674,7 +3674,7 @@
     "vercel__next.js": {
       "nama": "vercel/next.js",
       "url": "https://github.com/vercel/next.js",
-      "bintang": 144232,
+      "bintang": 144254,
       "bahasa": "JavaScript",
       "lisensi": "MIT",
       "topik": [
@@ -3694,13 +3694,13 @@
         "vercel"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T23:41:12Z",
+      "diperbarui": "2027-01-02T00:30:10Z",
       "asli": "The React Framework"
     },
     "videolan__vlc": {
       "nama": "videolan/vlc",
       "url": "https://github.com/videolan/vlc",
-      "bintang": 21032,
+      "bintang": 21043,
       "bahasa": "C",
       "lisensi": "GPL-2.0",
       "topik": [
@@ -3713,13 +3713,13 @@
         "vlc"
       ],
       "arsip": false,
-      "diperbarui": "2027-01-01T00:40:26Z",
+      "diperbarui": "2027-01-01T17:03:35Z",
       "asli": "VLC media player - plays everything, runs anywhere. Code here: https://code.videolan.org/videolan/vlc"
     },
     "vitejs__vite": {
       "nama": "vitejs/vite",
       "url": "https://github.com/vitejs/vite",
-      "bintang": 85199,
+      "bintang": 85221,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [
@@ -3736,7 +3736,7 @@
     "voltagent__awesome-agent-skills": {
       "nama": "VoltAgent/claude-code-skills",
       "url": "https://github.com/VoltAgent/claude-code-skills",
-      "bintang": 38749,
+      "bintang": 38771,
       "bahasa": null,
       "lisensi": "MIT",
       "topik": [
@@ -3760,7 +3760,7 @@
     "vscodium__vscodium": {
       "nama": "VSCodium/vscodium",
       "url": "https://github.com/VSCodium/vscodium",
-      "bintang": 34661,
+      "bintang": 34668,
       "bahasa": "Shell",
       "lisensi": "MIT",
       "topik": [
@@ -3777,18 +3777,18 @@
     "vuejs__core": {
       "nama": "vuejs/core",
       "url": "https://github.com/vuejs/core",
-      "bintang": 55641,
+      "bintang": 55677,
       "bahasa": "TypeScript",
       "lisensi": "MIT",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:23:19Z",
+      "diperbarui": "2027-01-01T11:16:24Z",
       "asli": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web."
     },
     "withastro__astro": {
       "nama": "withastro/astro",
       "url": "https://github.com/withastro/astro",
-      "bintang": 65115,
+      "bintang": 65158,
       "bahasa": "TypeScript",
       "lisensi": "Lisensi khusus",
       "topik": [
@@ -3805,24 +3805,24 @@
         "universal"
       ],
       "arsip": false,
-      "diperbarui": "2026-12-31T22:36:51Z",
+      "diperbarui": "2027-01-01T23:56:53Z",
       "asli": "The web framework for content-driven websites."
     },
     "wordpress__wordpress": {
       "nama": "WordPress/WordPress",
       "url": "https://github.com/WordPress/WordPress",
-      "bintang": 21618,
+      "bintang": 21616,
       "bahasa": "PHP",
       "lisensi": "Lisensi khusus",
       "topik": [],
       "arsip": false,
-      "diperbarui": "2027-01-01T01:13:06Z",
+      "diperbarui": "2027-01-01T19:57:07Z",
       "asli": "WordPress, Git-ified. This repository is just a mirror of the WordPress subversion repository. Please do not send pull requests. Submit pull requests to https://github.com/WordPress/wordpress-develop and patches to https://core.trac.wordpress.org/ instead."
     },
     "yt-dlp__yt-dlp": {
       "nama": "yt-dlp/yt-dlp",
       "url": "https://github.com/yt-dlp/yt-dlp",
-      "bintang": 219895,
+      "bintang": 220133,
       "bahasa": "Python",
       "lisensi": "Unlicense",
       "topik": [
@@ -3841,7 +3841,7 @@
     "zen-browser__desktop": {
       "nama": "zen-browser/desktop",
       "url": "https://github.com/zen-browser/desktop",
-      "bintang": 46692,
+      "bintang": 46704,
       "bahasa": "C++",
       "lisensi": "MPL-2.0",
       "topik": [
